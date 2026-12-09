@@ -38,3 +38,16 @@ import "./blocks/text-marquee/index.js";
 
 // Before/After Comparison Slider.
 import "./blocks/before-after-slider/index.js";
+
+// Lottie Animation (plays a Lottie JSON animation; player = lottie-web, MIT).
+import "./blocks/lottie/index.js";
+
+// Content Filter (parent) + Content Filter Item (child). Child registers first.
+import "./blocks/content-filter-item/index.js";
+import "./blocks/content-filter/index.js";
+
+// Progress Bar (line / circle / semicircle with count-up).
+import "./blocks/progress-bar/index.js";
+
+// Star Rating (scale, half-star rating, size, colors, alignment).
+import "./blocks/star-rating/index.js";

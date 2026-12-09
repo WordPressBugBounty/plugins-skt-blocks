@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/lottie",
+  "title": "Lottie Animation",
+  "category": "skt_blocks",
+  "description": "Add a Lottie (JSON) animation. Upload your own file or paste a URL, then control autoplay, loop, speed, trigger and size.",
+  "keywords": ["lottie", "animation", "json", "motion", "svg", "bodymovin"],
+  "textdomain": "skt-blocks",
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": ["left", "center", "right", "wide", "full"]
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+    "align": { "type": "string", "default": "center" },
+
+    "lottieUrl": { "type": "string", "default": "" },
+    "lottieId": { "type": "number" },
+    "fileName": { "type": "string", "default": "" },
+
+    "trigger": { "type": "string", "default": "autoplay" },
+    "loop": { "type": "boolean", "default": true },
+    "loopCount": { "type": "number", "default": 0 },
+    "speed": { "type": "number", "default": 1 },
+    "direction": { "type": "number", "default": 1 },
+    "delay": { "type": "number", "default": 0 },
+    "renderer": { "type": "string", "default": "svg" },
+
+    "width": { "type": "number" },
+    "widthTablet": { "type": "number" },
+    "widthMobile": { "type": "number" },
+    "maxWidth": { "type": "number" },
+
+    "backgroundColor": { "type": "string" },
+    "paddingY": { "type": "number", "default": 0 },
+    "paddingYTablet": { "type": "number" },
+    "paddingYMobile": { "type": "number" },
+
+    "hideOnDesktop": { "type": "boolean", "default": false },
+    "hideOnTablet": { "type": "boolean", "default": false },
+    "hideOnMobile": { "type": "boolean", "default": false },
+    "hideLoggedIn": { "type": "boolean", "default": false },
+    "hideLoggedOut": { "type": "boolean", "default": false },
+
+    "ariaLabel": { "type": "string", "default": "" }
+  }
+}

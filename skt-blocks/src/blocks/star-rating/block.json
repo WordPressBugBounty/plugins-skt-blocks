@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/star-rating",
+  "title": "Star Rating",
+  "category": "skt_blocks",
+  "description": "Star rating with half-star support. Set the scale, rating value, size, colors and alignment.",
+  "keywords": ["star", "rating", "review", "stars", "score"],
+  "textdomain": "skt-blocks",
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+
+    "scale": { "type": "number", "default": 5 },
+    "rating": { "type": "number", "default": 4.5 },
+    "iconShape": { "type": "string", "default": "star" },
+
+    "starSize": { "type": "number", "default": 28 },
+    "starSizeTablet": { "type": "number" },
+    "starSizeMobile": { "type": "number" },
+    "starGap": { "type": "number", "default": 6 },
+
+    "starColor": { "type": "string" },
+    "emptyColor": { "type": "string" },
+    "emptyOutline": { "type": "boolean", "default": false },
+    "useGradient": { "type": "boolean", "default": false },
+    "starColor2": { "type": "string" },
+    "gradientAngle": { "type": "number", "default": 90 },
+
+    "contentAlign": { "type": "string", "default": "left" },
+    "contentAlignTablet": { "type": "string" },
+    "contentAlignMobile": { "type": "string" },
+
+    "textBefore": { "type": "string", "default": "" },
+    "textAfter": { "type": "string", "default": "" },
+
+    "showNumber": { "type": "boolean", "default": false },
+    "numberPrefix": { "type": "string", "default": "" },
+    "numberSuffix": { "type": "string", "default": "" },
+
+    "showReviewCount": { "type": "boolean", "default": false },
+    "reviewCount": { "type": "number", "default": 0 },
+    "reviewText": { "type": "string", "default": "reviews" },
+
+    "textColor": { "type": "string" },
+    "textSize": { "type": "number" },
+    "textSizeTablet": { "type": "number" },
+    "textSizeMobile": { "type": "number" },
+    "textWeight": { "type": "string", "default": "400" },
+    "textGap": { "type": "number", "default": 8 },
+
+    "animate": { "type": "boolean", "default": false },
+    "animTrigger": { "type": "string", "default": "scroll" },
+    "animDuration": { "type": "number", "default": 1000 },
+    "animEasing": { "type": "string", "default": "ease-out" },
+
+    "boxBg": { "type": "string" },
+    "boxPadding": { "type": "number" },
+    "boxPaddingTablet": { "type": "number" },
+    "boxPaddingMobile": { "type": "number" },
+    "borderWidth": { "type": "number", "default": 0 },
+    "borderWidthTablet": { "type": "number" },
+    "borderWidthMobile": { "type": "number" },
+    "borderStyle": { "type": "string", "default": "solid" },
+    "borderColor": { "type": "string" },
+    "boxRadius": { "type": "number" },
+    "boxRadiusTablet": { "type": "number" },
+    "boxRadiusMobile": { "type": "number" },
+
+    "linkUrl": { "type": "string", "default": "" },
+    "linkNewTab": { "type": "boolean", "default": false },
+    "showTooltip": { "type": "boolean", "default": false },
+
+    "shadowEnable": { "type": "boolean", "default": false },
+    "shadowColor": { "type": "string" },
+    "shadowBlur": { "type": "number", "default": 4 },
+    "shadowX": { "type": "number", "default": 0 },
+    "shadowY": { "type": "number", "default": 2 },
+
+    "marginTop": { "type": "number" },
+    "marginTopTablet": { "type": "number" },
+    "marginTopMobile": { "type": "number" },
+    "marginBottom": { "type": "number" },
+    "marginBottomTablet": { "type": "number" },
+    "marginBottomMobile": { "type": "number" },
+
+    "customPath": { "type": "string", "default": "" },
+    "customViewBox": { "type": "string", "default": "0 0 24 24" },
+
+    "hideOnDesktop": { "type": "boolean", "default": false },
+    "hideOnTablet": { "type": "boolean", "default": false },
+    "hideOnMobile": { "type": "boolean", "default": false },
+    "hideLoggedIn": { "type": "boolean", "default": false },
+    "hideLoggedOut": { "type": "boolean", "default": false }
+  }
+}

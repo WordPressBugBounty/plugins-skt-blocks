@@ -1,0 +1,62 @@
+/* Lottie Animation — editor-only tweaks. Live preview + sizing come from the
+   block's scoped editor <style> (getLottieEditorCSS). */
+
+.skt-lottie {
+	min-height: 1px;
+}
+
+/* Shared inspector label helper (used across SKT new blocks). */
+.skt-sh-ctrl-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	margin: 12px 0 4px;
+	color: #757575;
+}
+
+/* Device switcher (Desktop / Tablet / Mobile) rendered by WordPress TabPanel
+   with className "skt-sh-device-tabs": style it as a segmented button group
+   (gray default, blue active) to match the Grid block's look. Editor-only,
+   purely cosmetic. Applies to every block that uses this class so they stay
+   consistent. */
+.skt-sh-device-tabs {
+	.components-tab-panel__tabs {
+		display: flex;
+		gap: 4px;
+		margin: 4px 0 12px;
+	}
+
+	.components-tab-panel__tabs-item {
+		flex: 1 1 0;
+		justify-content: center;
+		height: auto;
+		padding: 6px 8px;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.2;
+		color: #1e1e1e;
+		background: #f0f0f0;
+		border: 1px solid #ddd;
+		border-radius: 3px;
+		box-shadow: none !important;
+
+		/* Remove TabPanel's default underline indicator. */
+		&::after {
+			content: none !important;
+			display: none !important;
+		}
+
+		&:hover {
+			border-color: var(--wp-admin-theme-color, #007cba);
+		}
+
+		/* Active device (covers all WP versions). */
+		&[aria-selected="true"],
+		&.is-active,
+		&.active-tab {
+			color: #fff;
+			background: var(--wp-admin-theme-color, #007cba);
+			border-color: var(--wp-admin-theme-color, #007cba);
+		}
+	}
+}

@@ -1,0 +1,98 @@
+/* Content Filter — front-end + shared baseline (Step 1).
+   Styling options (colors, columns, animation) come in later steps. */
+
+.skt-cf {
+	box-sizing: border-box;
+
+	&__filters {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-bottom: 20px;
+	}
+
+	&__group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__group-name {
+		font-weight: 600;
+		margin-right: 4px;
+	}
+
+	&__btns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	&__btn {
+		display: inline-block;
+		padding: 6px 14px;
+		font: inherit;
+		line-height: 1.3;
+		color: #1e1e1e;
+		background: #f0f0f0;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		cursor: pointer;
+		transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+		&:hover {
+			border-color: #2563eb;
+		}
+
+		&.is-active {
+			color: #fff;
+			background: #2563eb;
+			border-color: #2563eb;
+		}
+	}
+
+	&__items {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+
+	&__item {
+		box-sizing: border-box;
+
+		&.is-hidden {
+			display: none !important;
+		}
+	}
+}
+
+/* ---- Animation (Step 3) ----
+   Played on visible items when the filter changes. The front-end script
+   (re)adds .skt-cf-animate to each visible item to re-trigger the animation.
+   Speed comes from --skt-cf-anim-speed (set per instance). */
+@keyframes skt-cf-fade {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+@keyframes skt-cf-zoom {
+	from { opacity: 0; transform: scale(.9); }
+	to   { opacity: 1; transform: none; }
+}
+@keyframes skt-cf-slide-up {
+	from { opacity: 0; transform: translateY(20px); }
+	to   { opacity: 1; transform: none; }
+}
+@keyframes skt-cf-slide-down {
+	from { opacity: 0; transform: translateY(-20px); }
+	to   { opacity: 1; transform: none; }
+}
+
+.skt-cf--anim-fade  .skt-cf__item.skt-cf-animate { animation: skt-cf-fade       var(--skt-cf-anim-speed, 400ms) ease both; }
+.skt-cf--anim-zoom  .skt-cf__item.skt-cf-animate { animation: skt-cf-zoom       var(--skt-cf-anim-speed, 400ms) ease both; }
+.skt-cf--anim-slide-up   .skt-cf__item.skt-cf-animate { animation: skt-cf-slide-up   var(--skt-cf-anim-speed, 400ms) ease both; }
+.skt-cf--anim-slide-down .skt-cf__item.skt-cf-animate { animation: skt-cf-slide-down var(--skt-cf-anim-speed, 400ms) ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+	.skt-cf__item.skt-cf-animate { animation: none !important; }
+}

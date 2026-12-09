@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/content-filter",
+  "title": "Content Filter",
+  "category": "skt_blocks",
+  "description": "Let visitors filter your content by categories. Define filter groups, tag each content item, and the list updates instantly with no page reload.",
+  "keywords": ["filter", "content filter", "sort", "isotope", "portfolio", "tabs"],
+  "textdomain": "skt-blocks",
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+    "groups": {
+      "type": "array",
+      "default": [
+        {
+          "id": "g1",
+          "name": "Category",
+          "multiple": false,
+          "options": [
+            { "id": "o1", "label": "Option 1" },
+            { "id": "o2", "label": "Option 2" },
+            { "id": "o3", "label": "Option 3" }
+          ]
+        }
+      ]
+    },
+    "matchType": { "type": "string", "default": "any" },
+    "initialState": { "type": "string", "default": "all" },
+    "showAllButton": { "type": "boolean", "default": true },
+    "allButtonLabel": { "type": "string", "default": "All" },
+
+    "filterAlign": { "type": "string", "default": "left" },
+    "btnColor": { "type": "string" },
+    "btnBg": { "type": "string" },
+    "btnActiveColor": { "type": "string" },
+    "btnActiveBg": { "type": "string" },
+    "btnBorderColor": { "type": "string" },
+    "btnBorderWidth": { "type": "number", "default": 1 },
+    "btnBorderWidthTablet": { "type": "number" },
+    "btnBorderWidthMobile": { "type": "number" },
+    "btnRadius": { "type": "number", "default": 4 },
+    "btnRadiusTablet": { "type": "number" },
+    "btnRadiusMobile": { "type": "number" },
+    "btnPaddingX": { "type": "number", "default": 14 },
+    "btnPaddingXTablet": { "type": "number" },
+    "btnPaddingXMobile": { "type": "number" },
+    "btnPaddingY": { "type": "number", "default": 6 },
+    "btnPaddingYTablet": { "type": "number" },
+    "btnPaddingYMobile": { "type": "number" },
+    "btnGap": { "type": "number", "default": 8 },
+    "btnGapTablet": { "type": "number" },
+    "btnGapMobile": { "type": "number" },
+    "btnFontSize": { "type": "number" },
+    "btnFontSizeTablet": { "type": "number" },
+    "btnFontSizeMobile": { "type": "number" },
+
+    "columns": { "type": "number", "default": 3 },
+    "columnsTablet": { "type": "number" },
+    "columnsMobile": { "type": "number", "default": 1 },
+    "itemGap": { "type": "number", "default": 16 },
+
+    "animation": { "type": "string", "default": "fade" },
+    "animationSpeed": { "type": "number", "default": 400 },
+
+    "hideOnDesktop": { "type": "boolean", "default": false },
+    "hideOnTablet": { "type": "boolean", "default": false },
+    "hideOnMobile": { "type": "boolean", "default": false },
+    "hideLoggedIn": { "type": "boolean", "default": false },
+    "hideLoggedOut": { "type": "boolean", "default": false }
+  },
+  "providesContext": {
+    "skt-blocks/cfGroups": "groups"
+  }
+}

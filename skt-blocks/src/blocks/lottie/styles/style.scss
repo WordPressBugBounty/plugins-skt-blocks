@@ -1,0 +1,29 @@
+/* Lottie Animation — front-end baseline. Per-instance sizing/align/background
+   is injected by the block's scoped <style> (getLottieCSS in utils.js). */
+
+.skt-lottie {
+	box-sizing: border-box;
+}
+
+.skt-lottie__player {
+	display: inline-block;
+	vertical-align: top;
+	line-height: 0;
+	width: 100%;
+}
+
+.skt-lottie__player svg,
+.skt-lottie__player canvas {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+}
+
+/* Respect users who prefer reduced motion: the front-end script pauses, but
+   also guard here so an autoplay loop doesn't spin for them. */
+@media (prefers-reduced-motion: reduce) {
+	.skt-lottie__player {
+		/* The JS checks this too; CSS alone can't stop JS animation, but this
+		   keeps any CSS-driven fallback still. */
+	}
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/progress-bar",
+  "title": "Progress Bar",
+  "category": "skt_blocks",
+  "description": "Animated progress bar — line, circle or semicircle. Set a value, label and colors; it counts up when it scrolls into view.",
+  "keywords": ["progress", "bar", "skill", "meter", "percentage", "circle", "gauge"],
+  "textdomain": "skt-blocks",
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+    "barType": { "type": "string", "default": "line" },
+    "value": { "type": "number", "default": 75 },
+    "maxValue": { "type": "number", "default": 100 },
+
+    "label": { "type": "string", "default": "Progress" },
+    "showLabel": { "type": "boolean", "default": true },
+    "showNumber": { "type": "boolean", "default": true },
+    "numberPrefix": { "type": "string", "default": "" },
+    "numberSuffix": { "type": "string", "default": "%" },
+
+    "barColor": { "type": "string" },
+    "trackColor": { "type": "string" },
+    "labelColor": { "type": "string" },
+    "numberColor": { "type": "string" },
+
+    "useGradient": { "type": "boolean", "default": false },
+    "barColor2": { "type": "string" },
+    "gradientAngle": { "type": "number", "default": 90 },
+    "stripes": { "type": "boolean", "default": false },
+    "stripesAnimated": { "type": "boolean", "default": false },
+
+    "thickness": { "type": "number", "default": 16 },
+    "thicknessTablet": { "type": "number" },
+    "thicknessMobile": { "type": "number" },
+    "barRadius": { "type": "number" },
+    "barRadiusTablet": { "type": "number" },
+    "barRadiusMobile": { "type": "number" },
+    "size": { "type": "number", "default": 160 },
+    "sizeTablet": { "type": "number" },
+    "sizeMobile": { "type": "number" },
+
+    "labelSize": { "type": "number" },
+    "labelSizeTablet": { "type": "number" },
+    "labelSizeMobile": { "type": "number" },
+    "labelWeight": { "type": "string", "default": "600" },
+    "numberSize": { "type": "number" },
+    "numberSizeTablet": { "type": "number" },
+    "numberSizeMobile": { "type": "number" },
+    "numberWeight": { "type": "string", "default": "600" },
+    "numberPosition": { "type": "string", "default": "above" },
+
+    "maxWidth": { "type": "number" },
+    "maxWidthTablet": { "type": "number" },
+    "maxWidthMobile": { "type": "number" },
+    "contentAlign": { "type": "string", "default": "left" },
+    "contentAlignTablet": { "type": "string" },
+    "contentAlignMobile": { "type": "string" },
+
+    "countUp": { "type": "boolean", "default": true },
+    "duration": { "type": "number", "default": 1500 },
+    "animTrigger": { "type": "string", "default": "scroll" },
+    "easing": { "type": "string", "default": "ease-out" },
+
+    "hideOnDesktop": { "type": "boolean", "default": false },
+    "hideOnTablet": { "type": "boolean", "default": false },
+    "hideOnMobile": { "type": "boolean", "default": false },
+    "hideLoggedIn": { "type": "boolean", "default": false },
+    "hideLoggedOut": { "type": "boolean", "default": false }
+  }
+}

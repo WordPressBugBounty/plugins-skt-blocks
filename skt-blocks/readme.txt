@@ -4,7 +4,7 @@ Tags: gutenberg blocks, page builder, WordPress blocks, blocks, editor
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.9
+Stable tag: 3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,7 +74,25 @@ e.g.
 5. Shape Divider Block
 6. Post-TimeLine Block
 
+== Third-Party Libraries ==
+
+The Lottie Animation block uses the [lottie-web](https://github.com/airbnb/lottie-web) library to render Lottie/JSON animations (bundled at `assets/js/lottie.min.js`).
+
+License: MIT License  
+Copyright: © Airbnb, Inc.  
+Source: https://github.com/airbnb/lottie-web
+
+The lottie-web library is distributed under the MIT License.
+
 == Changelog ==
+= 3.0  =
+
+* Added four new blocks ( Lottie Animation, Content Filter, Progress Bar, Star Rating )
+* Added the new Lottie Animation block: play JSON/Lottie animations from a file upload or URL, with loop, autoplay, speed and delay options, responsive Vertical Padding for Desktop, Tablet and Mobile with live preview in the editor, transparent or custom background, and Visibility option.
+* Added the new Content Filter block: a filterable grid of items with category filter buttons, responsive columns and spacing for Desktop, Tablet and Mobile with live preview, button, item and active-state styling, filter animation, and Visibility option.
+* Added the new Progress Bar block: Line, Circle and Semicircle types with value and max value, number prefix and suffix, solid or gradient fill, stripes and animated stripes, count-up animation on scroll or page load with duration and easing, number position (above, inside or below), typography, and responsive Size, Border Radius, Max Width and Alignment for Desktop, Tablet and Mobile with live preview, plus Visibility option.
+* Added the new Star Rating block: 1 to 10 star scale with half-star ratings, seven icon shapes (star, heart, thumb, circle, square, diamond and custom SVG), text before and after stars, rating number with prefix/suffix and review count, gradient fill, empty-star outline and drop shadow, box/card background, border and shadow, clickable link and hover tooltip, fill-on-scroll animation with duration and easing, and responsive Star Size, Text Size, Box Padding/Border/Radius and Margin for Desktop, Tablet and Mobile with live preview, plus Visibility option.
+
 = 2.9 =
 
 * Added the new Grid Block and Grid Column block: choose columns per row and horizontal/vertical gap separately for Desktop, Tablet and Mobile, with padding and margin controls (px / % / em / rem / vw / vh units) and a Desktop/Tablet/Mobile preview in the editor.

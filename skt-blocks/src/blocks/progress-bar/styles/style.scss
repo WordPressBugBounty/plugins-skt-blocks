@@ -1,0 +1,62 @@
+/* Progress Bar — front-end + shared baseline (Step 1). */
+
+.skt-pb {
+	box-sizing: border-box;
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 6px;
+	}
+	&__label { font-weight: 600; }
+	&__num { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+	/* Line */
+	&__track {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+	}
+	/* Fill width is set inline to the final value (no-JS shows it filled).
+	   The front-end script resets it to 0 then back, so this transition plays. */
+	&__fill {
+		transition: width var(--skt-pb-dur, 1500ms) var(--skt-pb-ease, ease);
+	}
+
+	/* Circle / Semicircle */
+	&__circle-wrap {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		max-width: 100%;
+	}
+	&__circle-wrap--semi { align-items: flex-end; }
+	&__svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+	&__svg-track, &__svg-fill { fill: none; }
+	&__svg-fill { transition: stroke-dashoffset var(--skt-pb-dur, 1500ms) var(--skt-pb-ease, ease); }
+
+	&--circle .skt-pb__num,
+	&--semicircle .skt-pb__num {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		font-size: 20px;
+	}
+	&--circle .skt-pb__num { top: 50%; transform: translate(-50%, -50%); }
+	&--semicircle .skt-pb__num { bottom: 4px; }
+
+	&--circle, &--semicircle {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skt-pb__fill, .skt-pb__svg-fill { transition: none !important; }
+}

@@ -1603,7 +1603,7 @@ add_filter( 'render_block', 'skt_new_blocks_grid_login_visibility', 10, 2 );
  * the block's own scoped <style>.)
  */
 function skt_new_blocks_site_footer_login_visibility( $block_content, $block ) {
-	if ( empty( $block['blockName'] ) || ! in_array( $block['blockName'], array( 'skt-blocks/site-footer', 'skt-blocks/skt-tabs', 'skt-blocks/text-marquee', 'skt-blocks/before-after-slider' ), true ) ) {
+	if ( empty( $block['blockName'] ) || ! in_array( $block['blockName'], array( 'skt-blocks/site-footer', 'skt-blocks/skt-tabs', 'skt-blocks/text-marquee', 'skt-blocks/before-after-slider', 'skt-blocks/lottie', 'skt-blocks/content-filter', 'skt-blocks/progress-bar', 'skt-blocks/star-rating' ), true ) ) {
 		return $block_content;
 	}
 	$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
@@ -1680,3 +1680,144 @@ function skt_compare_frontend_script() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'skt_compare_frontend_script' );
+
+/**
+ * Front-end: Lottie Animation block.
+ *
+ * Loads the lottie-web player (assets/js/lottie.min.js, MIT) + the init script
+ * (assets/js/skt-lottie.js), and ONLY on pages that actually contain the block
+ * (the player is ~300KB, so it must not load everywhere). No animation file is
+ * bundled — the block plays the user's own uploaded/linked .json.
+ */
+function skt_lottie_frontend_script() {
+	if ( is_admin() ) {
+		return;
+	}
+	if ( ! function_exists( 'has_block' ) || ! has_block( 'skt-blocks/lottie' ) ) {
+		return;
+	}
+	$lib  = SKT_BLOCKS_DIR . 'assets/js/lottie.min.js';
+	$init = SKT_BLOCKS_DIR . 'assets/js/skt-lottie.js';
+	if ( ! file_exists( $lib ) || ! file_exists( $init ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'skt-lottie-lib',
+		SKT_BLOCKS_URL . 'assets/js/lottie.min.js',
+		array(),
+		filemtime( $lib ),
+		true
+	);
+	wp_enqueue_script(
+		'skt-lottie-init',
+		SKT_BLOCKS_URL . 'assets/js/skt-lottie.js',
+		array( 'skt-lottie-lib' ),
+		filemtime( $init ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'skt_lottie_frontend_script' );
+
+/**
+ * Front-end: Content Filter block. Loads the filtering script only on pages
+ * that contain the block. Pure JS, no dependencies, no external calls.
+ */
+function skt_content_filter_frontend_script() {
+	if ( is_admin() ) {
+		return;
+	}
+	if ( ! function_exists( 'has_block' ) || ! has_block( 'skt-blocks/content-filter' ) ) {
+		return;
+	}
+	$init = SKT_BLOCKS_DIR . 'assets/js/skt-content-filter.js';
+	if ( ! file_exists( $init ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'skt-content-filter',
+		SKT_BLOCKS_URL . 'assets/js/skt-content-filter.js',
+		array(),
+		filemtime( $init ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'skt_content_filter_frontend_script' );
+
+/**
+ * Front-end: Progress Bar block. Loads the count-up script only on pages that
+ * contain the block. Pure JS, no dependencies.
+ */
+function skt_progress_bar_frontend_script() {
+	if ( is_admin() ) {
+		return;
+	}
+	if ( ! function_exists( 'has_block' ) || ! has_block( 'skt-blocks/progress-bar' ) ) {
+		return;
+	}
+	$init = SKT_BLOCKS_DIR . 'assets/js/skt-progress-bar.js';
+	if ( ! file_exists( $init ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'skt-progress-bar',
+		SKT_BLOCKS_URL . 'assets/js/skt-progress-bar.js',
+		array(),
+		filemtime( $init ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'skt_progress_bar_frontend_script' );
+
+/**
+ * Star Rating — fill-on-scroll animation script (only when the block is present).
+ */
+function skt_star_rating_frontend_script() {
+	if ( is_admin() ) {
+		return;
+	}
+	if ( ! function_exists( 'has_block' ) || ! has_block( 'skt-blocks/star-rating' ) ) {
+		return;
+	}
+	$init = SKT_BLOCKS_DIR . 'assets/js/skt-star-rating.js';
+	if ( ! file_exists( $init ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'skt-star-rating',
+		SKT_BLOCKS_URL . 'assets/js/skt-star-rating.js',
+		array(),
+		filemtime( $init ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'skt_star_rating_frontend_script' );
+
+/**
+ * Allow Lottie .json animation files in the Media Library.
+ *
+ * WordPress does not permit .json uploads by default, and even when the mime is
+ * registered its "real MIME" check sniffs JSON as text/plain and rejects it.
+ * So we (a) register the json mime and (b) correct the ext/type result. Both are
+ * limited to users who can already upload files.
+ */
+function skt_blocks_allow_json_upload( $mimes ) {
+	if ( current_user_can( 'upload_files' ) ) {
+		$mimes['json'] = 'application/json';
+	}
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'skt_blocks_allow_json_upload' );
+
+function skt_blocks_fix_json_filetype( $data, $file, $filename, $mimes, $real_mime = '' ) {
+	// If WordPress already resolved the type, leave it alone.
+	if ( ! empty( $data['ext'] ) && ! empty( $data['type'] ) ) {
+		return $data;
+	}
+	$ext = $filename ? strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) : '';
+	if ( 'json' === $ext && current_user_can( 'upload_files' ) ) {
+		$data['ext']  = 'json';
+		$data['type'] = 'application/json';
+	}
+	return $data;
+}
+add_filter( 'wp_check_filetype_and_ext', 'skt_blocks_fix_json_filetype', 10, 5 );

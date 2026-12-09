@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/content-filter-item",
+  "title": "Content Filter Item",
+  "category": "skt_blocks",
+  "parent": ["skt-blocks/content-filter"],
+  "description": "A single filterable content item. Tag it with the filters it belongs to.",
+  "textdomain": "skt-blocks",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+    "tags": { "type": "array", "default": [] }
+  },
+  "usesContext": ["skt-blocks/cfGroups"]
+}

@@ -1,0 +1,32 @@
+/* Content Filter — editor-only (Step 1). In the editor the filter bar is a
+   preview (manage options in the sidebar) and all items stay visible. */
+
+.skt-cf {
+	.skt-cf__btn {
+		user-select: none;
+	}
+	.skt-cf__empty {
+		color: #757575;
+		font-style: italic;
+	}
+	.skt-cf__item {
+		width: 100%;
+		border: 1px dashed #e0e0e0;
+		border-radius: 4px;
+		padding: 8px;
+	}
+	.skt-cf__item-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-bottom: 6px;
+	}
+	.skt-cf__tag-chip {
+		font-size: 11px;
+		font-weight: 600;
+		color: #2563eb;
+		background: #eef2ff;
+		border-radius: 3px;
+		padding: 2px 6px;
+	}
+}

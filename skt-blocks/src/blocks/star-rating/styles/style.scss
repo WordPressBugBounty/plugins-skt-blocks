@@ -1,0 +1,62 @@
+/* Star Rating — baseline (front end + editor). Sizes/colors/alignment are
+   injected per block via the generated <style> (see utils.js). */
+.skt-sr {
+	display: flex;
+
+	&__row {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+
+	&__text,
+	&__num,
+	&__count {
+		line-height: 1.3;
+	}
+
+	&__link {
+		display: inline-flex;
+		line-height: 0;
+		text-decoration: none;
+	}
+
+	&__stars {
+		position: relative;
+		display: inline-flex;
+		line-height: 0;
+	}
+
+	&__defs {
+		position: absolute;
+		width: 0;
+		height: 0;
+		overflow: hidden;
+	}
+
+	&__layer {
+		display: flex;
+		align-items: center;
+	}
+
+	/* Filled layer sits on top of the empty layer and is clipped to the
+	   rating width; the inner row keeps its natural width so stars never
+	   reflow while being clipped. */
+	&__fill {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		overflow: hidden;
+
+		.skt-sr__layer {
+			width: max-content;
+		}
+	}
+
+	&__icon {
+		display: block;
+		box-sizing: content-box;
+		flex-shrink: 0;
+	}
+}

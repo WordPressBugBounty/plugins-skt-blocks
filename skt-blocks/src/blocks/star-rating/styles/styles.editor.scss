@@ -1,0 +1,7 @@
+/* Editor-only tweaks for Star Rating. */
+.wp-block-skt-blocks-star-rating {
+	.skt-sr__icon {
+		// keep crisp edges while editing
+		shape-rendering: geometricPrecision;
+	}
+}
