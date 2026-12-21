@@ -1,0 +1,32 @@
+/* Woo Product Price — baseline (front end + editor). */
+.skt-pp {
+	&__price {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px;
+
+		.price,
+		.amount {
+			font-weight: 600;
+		}
+
+		del {
+			opacity: 0.6;
+			margin-right: 6px;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+	}
+
+	&__notice {
+		padding: 16px;
+		border: 1px dashed #c3c4c7;
+		border-radius: 6px;
+		color: #646970;
+		background: #f6f7f7;
+		text-align: center;
+	}
+}

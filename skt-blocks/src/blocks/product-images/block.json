@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/product-images",
+  "title": "Woo Product Images",
+  "category": "skt_blocks",
+  "description": "Show a WooCommerce product's image gallery — the main image plus clickable thumbnails. Uses the current product or one you pick.",
+  "keywords": ["woocommerce", "product", "images", "gallery", "thumbnails"],
+  "textdomain": "skt-blocks",
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+
+    "source": { "type": "string", "default": "current" },
+    "productId": { "type": "number", "default": 0 },
+
+    "showThumbnails": { "type": "boolean", "default": true },
+    "imageSize": { "type": "string", "default": "woocommerce_single" },
+
+    "thumbPosition": { "type": "string", "default": "bottom" },
+    "thumbColumns": { "type": "number", "default": 4 },
+    "thumbColumnsTablet": { "type": "number" },
+    "thumbColumnsMobile": { "type": "number" },
+    "mainGap": { "type": "number", "default": 12 },
+    "mainGapTablet": { "type": "number" },
+    "mainGapMobile": { "type": "number" },
+    "thumbGap": { "type": "number", "default": 8 },
+    "thumbGapTablet": { "type": "number" },
+    "thumbGapMobile": { "type": "number" },
+
+    "imageHeightMode": { "type": "string", "default": "auto" },
+    "imageHeight": { "type": "number", "default": 450 },
+    "imageHeightTablet": { "type": "number" },
+    "imageHeightMobile": { "type": "number" },
+    "imageFit": { "type": "string", "default": "cover" },
+    "showSaleBadge": { "type": "boolean", "default": false },
+    "saleBadgeText": { "type": "string", "default": "Sale" },
+
+    "mainBorderWidth": { "type": "number", "default": 0 },
+    "mainBorderWidthTablet": { "type": "number" },
+    "mainBorderWidthMobile": { "type": "number" },
+    "mainBorderColor": { "type": "string", "default": "" },
+    "mainBorderRadius": { "type": "number", "default": 0 },
+    "mainBorderRadiusTablet": { "type": "number" },
+    "mainBorderRadiusMobile": { "type": "number" },
+    "mainShadow": { "type": "boolean", "default": false },
+
+    "thumbBorderWidth": { "type": "number", "default": 2 },
+    "thumbBorderWidthTablet": { "type": "number" },
+    "thumbBorderWidthMobile": { "type": "number" },
+    "thumbBorderRadius": { "type": "number", "default": 4 },
+    "thumbBorderRadiusTablet": { "type": "number" },
+    "thumbBorderRadiusMobile": { "type": "number" },
+    "thumbActiveColor": { "type": "string", "default": "#2271b1" },
+
+    "showArrows": { "type": "boolean", "default": false },
+    "arrowSize": { "type": "number", "default": 36 },
+    "arrowSizeTablet": { "type": "number" },
+    "arrowSizeMobile": { "type": "number" },
+    "arrowColor": { "type": "string", "default": "#ffffff" },
+    "arrowBg": { "type": "string", "default": "#000000" },
+
+    "blockBg": { "type": "string", "default": "" },
+    "blockPadding": { "type": "number" },
+    "blockPaddingTablet": { "type": "number" },
+    "blockPaddingMobile": { "type": "number" },
+    "blockMarginTop": { "type": "number" },
+    "blockMarginTopTablet": { "type": "number" },
+    "blockMarginTopMobile": { "type": "number" },
+    "blockMarginBottom": { "type": "number" },
+    "blockMarginBottomTablet": { "type": "number" },
+    "blockMarginBottomMobile": { "type": "number" },
+
+    "hideOnDesktop": { "type": "boolean", "default": false },
+    "hideOnTablet": { "type": "boolean", "default": false },
+    "hideOnMobile": { "type": "boolean", "default": false },
+    "hideLoggedIn": { "type": "boolean", "default": false },
+    "hideLoggedOut": { "type": "boolean", "default": false }
+  }
+}

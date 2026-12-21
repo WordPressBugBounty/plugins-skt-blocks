@@ -1,0 +1,73 @@
+/* Woo Product Rating — baseline (front end + editor). */
+.skt-pr {
+	&__rating {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+
+		&--link {
+			text-decoration: none;
+			color: inherit;
+			cursor: pointer;
+		}
+	}
+
+	&__stars {
+		position: relative;
+		display: inline-flex;
+		line-height: 0;
+	}
+
+	&__row {
+		display: inline-flex;
+		gap: 2px;
+	}
+
+	&__stars-empty {
+		color: #d9d9d9;
+	}
+
+	&__stars-filled {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		width: var(--skt-pr-fill, 0%);
+		color: #f5a623;
+	}
+
+	&__star {
+		width: 18px;
+		height: 18px;
+		flex: 0 0 auto;
+	}
+
+	&__count,
+	&__number,
+	&__prefix,
+	&__suffix {
+		color: #646970;
+		font-size: 14px;
+	}
+
+	&__number {
+		font-weight: 600;
+		color: #1e1e1e;
+	}
+
+	&__noreviews {
+		color: #646970;
+		font-size: 14px;
+		font-style: italic;
+	}
+
+	&__notice {
+		padding: 16px;
+		border: 1px dashed #c3c4c7;
+		border-radius: 6px;
+		color: #646970;
+		background: #f6f7f7;
+		text-align: center;
+	}
+}

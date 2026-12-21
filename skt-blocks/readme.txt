@@ -2,9 +2,9 @@
 Contributors: sonalsinha21
 Tags: gutenberg blocks, page builder, WordPress blocks, blocks, editor
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0
+Stable tag: 3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,17 @@ Source: https://github.com/airbnb/lottie-web
 The lottie-web library is distributed under the MIT License.
 
 == Changelog ==
+= 3.1  =
+
+* Added seven new WooCommerce blocks ( Product Grid, Product Details, Product Images, Product Price, Product Rating, Product Carousel, Add to Cart ). All of them are dynamic blocks, require WooCommerce and are rendered live from your store data.
+* Added the new Product Grid block: a WooCommerce product grid with ready-made presets, product query by categories, tags, order by (date, price, popularity, rating) and number of products, responsive columns and spacing for Desktop, Tablet and Mobile with live preview, Load More and numbered pagination, sale badge, show/hide controls for image, title, price, rating and add to cart button, custom add to cart button text, card, image, typography and color styling, plus Visibility option.
+* Added the new Product Details block: shows the current product or a product you select, with image, title, price, rating with review count, short description, stock status, SKU, categories, tags and the real WooCommerce add to cart form, each with its own show/hide toggle, and live preview in the editor.
+* Added the new Product Images block: show the product's images on any page or template, with the current product or a selected product and live preview in the editor.
+* Added the new Product Price block: show the product's regular and sale price on any page or template, following the current product or a selected product.
+* Added the new Product Rating block: show the product's star rating and review count on any page or template, following the current product or a selected product.
+* Added the new Product Carousel block: a slider of WooCommerce products to showcase your store items, built on the same product query and card options as the Product Grid.
+* Added the new Add to Cart block: the real WooCommerce add to cart form for the current or a selected product, working with simple, variable, grouped and external products, quantity show/hide with a stepper (− / +) style, custom button text for each product type, alignment and full width button, button, quantity, variation and grouped styling (colors, hover, typography, radius, padding, price and stock text), responsive Padding and Margin for Desktop, Tablet and Mobile, Border, Shadow and Background, an editor-only Preview Product Type to style each form type, plus Visibility option.
+
 = 3.0  =
 
 * Added four new blocks ( Lottie Animation, Content Filter, Progress Bar, Star Rating )

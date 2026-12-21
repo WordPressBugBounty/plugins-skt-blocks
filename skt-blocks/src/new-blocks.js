@@ -51,3 +51,24 @@ import "./blocks/progress-bar/index.js";
 
 // Star Rating (scale, half-star rating, size, colors, alignment).
 import "./blocks/star-rating/index.js";
+
+// Product Grid (dynamic WooCommerce products — grid / list).
+import "./blocks/product-grid/index.js";
+
+// Woo Product Details (single product — image / title / price / tabs).
+import "./blocks/product-details/index.js";
+
+// Woo Add to Cart (native add-to-cart form — qty, button text, styling).
+import "./blocks/add-to-cart/index.js";
+
+// Woo Product Images (product gallery: main image + thumbnails).
+import "./blocks/product-images/index.js";
+
+// Woo Product Price (regular + sale price).
+import "./blocks/product-price/index.js";
+
+// Woo Product Rating (stars + review count).
+import "./blocks/product-rating/index.js";
+
+// Woo Product Carousel (product slider).
+import "./blocks/product-carousel/index.js";

@@ -1,0 +1,176 @@
+/* Product Grid — baseline (front end + editor). Columns + gap are injected
+   per block via a scoped <style> in the PHP render. */
+.skt-pg {
+	&__items {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__image {
+		display: block;
+		position: relative;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__sale {
+		position: absolute;
+		top: 10px;
+		background: #e2401c;
+		color: #fff;
+		font-size: 0.78em;
+		line-height: 1;
+		padding: 5px 9px;
+		border-radius: 3px;
+
+		&--left {
+			left: 10px;
+		}
+		&--right {
+			right: 10px;
+		}
+	}
+
+	&__cat {
+		font-size: 0.82em;
+		opacity: 0.75;
+		margin-bottom: 0.2em;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+
+	&__title {
+		margin: 0.5em 0 0.3em;
+		font-size: 1.05em;
+		line-height: 1.3;
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+	}
+
+	&__rating {
+		margin: 0.2em 0;
+	}
+
+	&__price {
+		font-weight: 600;
+
+		del {
+			opacity: 0.6;
+			font-weight: 400;
+			margin-right: 6px;
+		}
+	}
+
+	&__excerpt {
+		font-size: 0.9em;
+		opacity: 0.85;
+		margin: 0.4em 0;
+	}
+
+	&__cart {
+		margin-top: 0.6em;
+	}
+
+	/* List layout: image left, content right. */
+	&--list {
+		.skt-pg__items {
+			grid-template-columns: 1fr !important;
+		}
+
+		.skt-pg__item {
+			flex-direction: row;
+			align-items: center;
+			gap: 20px;
+		}
+
+		.skt-pg__image {
+			flex: 0 0 38%;
+			max-width: 38%;
+		}
+
+		.skt-pg__body {
+			flex: 1;
+		}
+
+		.skt-pg__title {
+			margin-top: 0;
+		}
+	}
+
+	&__nav {
+		text-align: center;
+		margin-top: 24px;
+	}
+
+	&__loadmore {
+		display: inline-block;
+		padding: 10px 24px;
+		border: 1px solid currentColor;
+		border-radius: 4px;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		transition: opacity 0.2s ease;
+
+		&.is-loading {
+			opacity: 0.6;
+			cursor: wait;
+		}
+	}
+
+	&__pages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		justify-content: center;
+		margin-top: 24px;
+	}
+
+	&__page {
+		min-width: 36px;
+		padding: 6px 10px;
+		border: 1px solid #d1d5db;
+		border-radius: 4px;
+		background: #fff;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+
+		&.is-active {
+			background: #2563eb;
+			border-color: #2563eb;
+			color: #fff;
+			cursor: default;
+		}
+	}
+
+	&__notice {
+		padding: 16px;
+		border: 1px dashed #c3c4c7;
+		border-radius: 6px;
+		color: #646970;
+		background: #f6f7f7;
+		text-align: center;
+	}
+}

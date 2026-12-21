@@ -1,0 +1,75 @@
+/* Editor-only tweaks for Product Grid. */
+.wp-block-skt-blocks-product-grid {
+	.skt-pg__notice {
+		margin: 0;
+	}
+
+	.skt-pg-editor-toolbar {
+		margin-bottom: 6px;
+	}
+
+	/* Template picker */
+	.skt-pg-presets {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 12px;
+		width: 100%;
+	}
+
+	.skt-pg-preset {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+		padding: 10px;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		background: #fff;
+		cursor: pointer;
+		text-align: left;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&:hover {
+			border-color: #2271b1;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		}
+
+		strong {
+			font-size: 13px;
+		}
+
+		small {
+			color: #646970;
+			font-size: 11px;
+			line-height: 1.3;
+		}
+
+		&__thumb {
+			display: block;
+			width: 100%;
+			height: 64px;
+			border-radius: 4px;
+			margin-bottom: 4px;
+			background: #f0f0f1;
+			background-size: cover;
+			background-position: center;
+
+			&--trendy {
+				background: repeating-linear-gradient(90deg, #c7d2fe 0 30%, #fff 30% 33%);
+			}
+			&--dynamic {
+				background: repeating-linear-gradient(90deg, #fde68a 0 30%, #fff 30% 33%);
+			}
+			&--elegant {
+				background: linear-gradient(180deg, #e5e7eb 0 60%, #fff 60%);
+			}
+			&--radiant {
+				background: linear-gradient(90deg, #d1fae5 0 40%, #fff 40%);
+			}
+			&--blank {
+				background: #f0f0f1;
+				border: 1px dashed #c3c4c7;
+			}
+		}
+	}
+}

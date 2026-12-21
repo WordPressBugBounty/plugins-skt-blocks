@@ -1,0 +1,310 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/add-to-cart",
+  "title": "Woo Add to Cart",
+  "category": "skt_blocks",
+  "description": "WooCommerce add to cart form for the current or a selected product — works with simple, variable, grouped and external products. Dynamic.",
+  "keywords": [
+    "woocommerce",
+    "add to cart",
+    "cart",
+    "buy",
+    "button",
+    "quantity",
+    "product",
+    "shop"
+  ],
+  "textdomain": "skt-blocks",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "uniqueId": {
+      "type": "string",
+      "default": ""
+    },
+    "source": {
+      "type": "string",
+      "default": "current"
+    },
+    "productId": {
+      "type": "number",
+      "default": 0
+    },
+    "showQuantity": {
+      "type": "boolean",
+      "default": true
+    },
+    "quantityStyle": {
+      "type": "string",
+      "default": "default"
+    },
+    "useCustomText": {
+      "type": "boolean",
+      "default": false
+    },
+    "btnTextSimple": {
+      "type": "string",
+      "default": ""
+    },
+    "btnTextVariable": {
+      "type": "string",
+      "default": ""
+    },
+    "btnTextGrouped": {
+      "type": "string",
+      "default": ""
+    },
+    "btnTextExternal": {
+      "type": "string",
+      "default": ""
+    },
+    "align": {
+      "type": "string",
+      "default": "left"
+    },
+    "fullWidthButton": {
+      "type": "boolean",
+      "default": false
+    },
+    "btnBg": {
+      "type": "string",
+      "default": ""
+    },
+    "btnColor": {
+      "type": "string",
+      "default": ""
+    },
+    "btnHoverBg": {
+      "type": "string",
+      "default": ""
+    },
+    "btnHoverColor": {
+      "type": "string",
+      "default": ""
+    },
+    "btnFontSize": {
+      "type": "number"
+    },
+    "btnFontSizeTablet": {
+      "type": "number"
+    },
+    "btnFontSizeMobile": {
+      "type": "number"
+    },
+    "btnFontWeight": {
+      "type": "string",
+      "default": ""
+    },
+    "btnRadius": {
+      "type": "number"
+    },
+    "btnRadiusTablet": {
+      "type": "number"
+    },
+    "btnRadiusMobile": {
+      "type": "number"
+    },
+    "btnPadV": {
+      "type": "number"
+    },
+    "btnPadVTablet": {
+      "type": "number"
+    },
+    "btnPadVMobile": {
+      "type": "number"
+    },
+    "btnPadH": {
+      "type": "number"
+    },
+    "btnPadHTablet": {
+      "type": "number"
+    },
+    "btnPadHMobile": {
+      "type": "number"
+    },
+    "qtyWidth": {
+      "type": "number"
+    },
+    "qtyWidthTablet": {
+      "type": "number"
+    },
+    "qtyWidthMobile": {
+      "type": "number"
+    },
+    "qtyHeight": {
+      "type": "number"
+    },
+    "qtyHeightTablet": {
+      "type": "number"
+    },
+    "qtyHeightMobile": {
+      "type": "number"
+    },
+    "qtyFontSize": {
+      "type": "number"
+    },
+    "qtyFontSizeTablet": {
+      "type": "number"
+    },
+    "qtyFontSizeMobile": {
+      "type": "number"
+    },
+    "qtyBg": {
+      "type": "string",
+      "default": ""
+    },
+    "qtyColor": {
+      "type": "string",
+      "default": ""
+    },
+    "qtyBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "qtyRadius": {
+      "type": "number"
+    },
+    "qtyRadiusTablet": {
+      "type": "number"
+    },
+    "qtyRadiusMobile": {
+      "type": "number"
+    },
+    "labelColor": {
+      "type": "string",
+      "default": ""
+    },
+    "fieldBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "fieldRadius": {
+      "type": "number"
+    },
+    "fieldRadiusTablet": {
+      "type": "number"
+    },
+    "fieldRadiusMobile": {
+      "type": "number"
+    },
+    "previewType": {
+      "type": "string",
+      "default": "auto"
+    },
+    "priceColor": {
+      "type": "string",
+      "default": ""
+    },
+    "priceSize": {
+      "type": "number"
+    },
+    "priceSizeTablet": {
+      "type": "number"
+    },
+    "priceSizeMobile": {
+      "type": "number"
+    },
+    "stockColor": {
+      "type": "string",
+      "default": ""
+    },
+    "labelFontSize": {
+      "type": "number"
+    },
+    "labelFontSizeTablet": {
+      "type": "number"
+    },
+    "labelFontSizeMobile": {
+      "type": "number"
+    },
+    "blockBg": {
+      "type": "string",
+      "default": ""
+    },
+    "blockPadding": {
+      "type": "number"
+    },
+    "blockPaddingTablet": {
+      "type": "number"
+    },
+    "blockPaddingMobile": {
+      "type": "number"
+    },
+    "blockMarginTop": {
+      "type": "number"
+    },
+    "blockMarginTopTablet": {
+      "type": "number"
+    },
+    "blockMarginTopMobile": {
+      "type": "number"
+    },
+    "blockMarginBottom": {
+      "type": "number"
+    },
+    "blockMarginBottomTablet": {
+      "type": "number"
+    },
+    "blockMarginBottomMobile": {
+      "type": "number"
+    },
+    "borderWidth": {
+      "type": "number"
+    },
+    "borderWidthTablet": {
+      "type": "number"
+    },
+    "borderWidthMobile": {
+      "type": "number"
+    },
+    "borderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "borderRadius": {
+      "type": "number"
+    },
+    "borderRadiusTablet": {
+      "type": "number"
+    },
+    "borderRadiusMobile": {
+      "type": "number"
+    },
+    "boxShadow": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideOnDesktop": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideOnTablet": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideOnMobile": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideLoggedIn": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideLoggedOut": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

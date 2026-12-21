@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "skt-blocks/product-price",
+  "title": "Woo Product Price",
+  "category": "skt_blocks",
+  "description": "Show a WooCommerce product's price — regular and sale price. Uses the current product or one you pick.",
+  "keywords": ["woocommerce", "product", "price", "sale"],
+  "textdomain": "skt-blocks",
+  "supports": {
+    "anchor": true,
+    "customClassName": true,
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "uniqueId": { "type": "string", "default": "" },
+
+    "source": { "type": "string", "default": "current" },
+    "productId": { "type": "number", "default": 0 },
+
+    "enablePrefix": { "type": "boolean", "default": false },
+    "prefixText": { "type": "string", "default": "" },
+    "enableSuffix": { "type": "boolean", "default": false },
+    "suffixText": { "type": "string", "default": "" },
+    "salePosition": { "type": "string", "default": "default" },
+
+    "contentAlign": { "type": "string", "default": "left" },
+    "priceColor": { "type": "string", "default": "" },
+    "oldPriceColor": { "type": "string", "default": "" },
+    "salePriceColor": { "type": "string", "default": "" },
+    "prefixColor": { "type": "string", "default": "" },
+    "suffixColor": { "type": "string", "default": "" },
+    "priceBg": { "type": "string", "default": "" },
+
+    "priceSize": { "type": "number" },
+    "priceSizeTablet": { "type": "number" },
+    "priceSizeMobile": { "type": "number" },
+    "salePriceSize": { "type": "number" },
+    "salePriceSizeTablet": { "type": "number" },
+    "salePriceSizeMobile": { "type": "number" },
+    "fontWeight": { "type": "string", "default": "" },
+
+    "priceBorderWidth": { "type": "number", "default": 0 },
+    "priceBorderWidthTablet": { "type": "number" },
+    "priceBorderWidthMobile": { "type": "number" },
+    "priceBorderColor": { "type": "string", "default": "" },
+    "priceBorderRadius": { "type": "number", "default": 0 },
+    "priceBorderRadiusTablet": { "type": "number" },
+    "priceBorderRadiusMobile": { "type": "number" },
+    "priceShadow": { "type": "boolean", "default": false },
+
+    "blockBg": { "type": "string", "default": "" },
+    "blockPadding": { "type": "number" },
+    "blockPaddingTablet": { "type": "number" },
+    "blockPaddingMobile": { "type": "number" },
+    "blockMarginTop": { "type": "number" },
+    "blockMarginTopTablet": { "type": "number" },
+    "blockMarginTopMobile": { "type": "number" },
+    "blockMarginBottom": { "type": "number" },
+    "blockMarginBottomTablet": { "type": "number" },
+    "blockMarginBottomMobile": { "type": "number" },
+
+    "hideOnDesktop": { "type": "boolean", "default": false },
+    "hideOnTablet": { "type": "boolean", "default": false },
+    "hideOnMobile": { "type": "boolean", "default": false },
+    "hideLoggedIn": { "type": "boolean", "default": false },
+    "hideLoggedOut": { "type": "boolean", "default": false }
+  }
+}

@@ -1,0 +1,85 @@
+/* Woo Add to Cart — baseline (front end + editor). Per-block colours/sizes are
+   injected by the PHP render in a scoped <style>. */
+.skt-atc {
+	form.cart:not(.variations_form):not(.grouped_form),
+	.woocommerce-variation-add-to-cart {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	form.cart {
+		margin: 0;
+	}
+
+	.quantity {
+		float: none;
+		margin: 0;
+	}
+
+	table.variations {
+		width: 100%;
+		margin-bottom: 12px;
+		text-align: left;
+	}
+
+	.single_variation_wrap {
+		width: 100%;
+	}
+
+	/* Full width button */
+	&--fullwidth {
+		.single_add_to_cart_button {
+			flex: 1 1 0;
+			min-width: 140px;
+			text-align: center;
+		}
+
+		form.grouped_form .single_add_to_cart_button,
+		form.variations_form .single_add_to_cart_button {
+			width: 100%;
+		}
+	}
+
+	/* Quantity stepper (buttons are added by the front-end script) */
+	&--stepper {
+		.quantity {
+			display: inline-flex;
+			align-items: stretch;
+
+			.qty {
+				border-radius: 0;
+				text-align: center;
+				-moz-appearance: textfield;
+
+				&::-webkit-inner-spin-button,
+				&::-webkit-outer-spin-button {
+					-webkit-appearance: none;
+					margin: 0;
+				}
+			}
+		}
+	}
+
+	&__stepbtn {
+		width: 36px;
+		padding: 0;
+		border: 1px solid #d1d5db;
+		background: #f3f4f6;
+		color: inherit;
+		font: inherit;
+		line-height: 1;
+		cursor: pointer;
+
+		&--minus {
+			border-right: 0;
+			border-radius: 4px 0 0 4px;
+		}
+
+		&--plus {
+			border-left: 0;
+			border-radius: 0 4px 4px 0;
+		}
+	}
+}

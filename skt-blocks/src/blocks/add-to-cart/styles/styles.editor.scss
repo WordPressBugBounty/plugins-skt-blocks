@@ -1,0 +1,11 @@
+/* Editor-only tweaks for Woo Add to Cart. */
+.wp-block-skt-blocks-add-to-cart {
+	.skt-atc__notice {
+		margin: 0;
+	}
+
+	/* Editor preview is read-only: buttons/inputs should not look clickable-broken. */
+	form.cart {
+		pointer-events: none;
+	}
+}
