@@ -58,7 +58,7 @@ class Skt_Blocks {
 
 		add_action( 'init', array( $this, 'skt_blocks_block_assets' ) );
 
-		add_filter( 'block_categories_all', array( $this, 'skt_blocks_add_custom_block_category'), 10, 2 );
+		add_filter( 'block_categories_all', array( $this, 'skt_blocks_add_custom_block_category' ), 10, 2 );
 
 		add_action( 'enqueue_block_editor_assets', array( $this, 'skt_blocks_editor_assets' ) );
 
@@ -76,30 +76,34 @@ class Skt_Blocks {
 		add_action( 'admin_init', array( $this, 'skt_blocks_maybe_redirect_to_getting_started' ) );
 
 		add_action( 'wp_ajax_responsive_block_editor_post_pagination', array( $this, 'post_pagination' ) );
-        add_action( 'wp_enqueue_scripts', array( $this, 'load_dashicons_front_end' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'load_dashicons_front_end' ) );
+	}
 
-	}
-	
+	/**
+	 * AJAX handler: render the pagination markup for the post grid block.
+	 */
 	public function post_pagination() {
-	    check_ajax_referer('responsive_block_editor_ajax_nonce', 'nonce');
-	    if ( isset( $_POST['attributes'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-	        $attributes = wp_unslash( $_POST['attributes'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-	        if ( is_string( $attributes ) ) {
-	            $attributes = json_decode( $attributes, true );
-	        }
-	        if ( is_array( $attributes ) ) {
-	            $sanitized_attributes = array_map( 'sanitize_text_field', $attributes );
-	            $query = $this->get_query( $sanitized_attributes, 'grid' );
-	            $pagination_markup = $this->render_pagination( $query, $sanitized_attributes );
-	            wp_send_json_success( $pagination_markup );
-	        } else {
-	            wp_send_json_error('Invalid attributes format');
-	        }
-	    } else {
-	        wp_send_json_error('No attributes received');
-	    }
+		check_ajax_referer( 'responsive_block_editor_ajax_nonce', 'nonce' );
+		if ( isset( $_POST['attributes'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$attributes = wp_unslash( $_POST['attributes'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			if ( is_string( $attributes ) ) {
+				$attributes = json_decode( $attributes, true );
+			}
+			if ( is_array( $attributes ) ) {
+				$sanitized_attributes = array_map( 'sanitize_text_field', $attributes );
+				// Security: postsToShow becomes posts_per_page; keep it between 1 and 100.
+				$sanitized_attributes['postsToShow'] = max( 1, min( 100, (int) ( isset( $sanitized_attributes['postsToShow'] ) ? $sanitized_attributes['postsToShow'] : 6 ) ) );
+				$query                               = $this->get_query( $sanitized_attributes, 'grid' );
+				$pagination_markup                   = $this->render_pagination( $query, $sanitized_attributes );
+				wp_send_json_success( $pagination_markup );
+			} else {
+				wp_send_json_error( 'Invalid attributes format' );
+			}
+		} else {
+			wp_send_json_error( 'No attributes received' );
+		}
 	}
-	
+
 	/**
 	 * Renders the post post pagination on server.
 	 *
@@ -312,7 +316,6 @@ class Skt_Blocks {
 			array( $this, 'skt_blocks_getting_started' ),
 			75
 		);
-
 	}
 
 	/**
@@ -334,8 +337,8 @@ class Skt_Blocks {
 								/* translators: %s: search term */
 								$name_and_current_version = sprintf( __( 'Skt Blocks %s', 'skt-blocks' ), SKT_BLOCKS_VER );
 								echo esc_html( $name_and_current_version );
-							?>							
-						</p>
+							?>
+													</p>
 						<p class="skt-blocks-subtitle">
 							<?php echo esc_html__( 'Thank you for choosing SKT Blocks Gutenberg Block Editor Plugin', 'skt-blocks' ); ?>
 						</p>
@@ -344,11 +347,11 @@ class Skt_Blocks {
 					<div class="skt-blocks-welcome-block-inner full">
 						<div class="skt-blocks-button-wrap">
 							<div class="skt-blocks-welcome-left">
-								<a href="<?php echo esc_url('https://sktblocks.blazingthemes.com/'); ?>" class="skt-blocks-button skt-blocks-button-large"><?php echo esc_html__( 'View Demos', 'skt-blocks' ); ?>
+								<a href="<?php echo esc_url( 'https://sktblocks.blazingthemes.com/' ); ?>" class="skt-blocks-button skt-blocks-button-large"><?php echo esc_html__( 'View Demos', 'skt-blocks' ); ?>
 								</a>
 							</div>
 							<div class="skt-blocks-welcome-right">
-								<a href="<?php echo esc_url('https://sktthemesdemo.net/documentation/skt-blocks-plugin-doc/'); ?>" target="_blank" rel="noopener noreferrer" class="skt-blocks-button skt-blocks-button-alt skt-blocks-button-large">
+								<a href="<?php echo esc_url( 'https://sktthemesdemo.net/documentation/skt-blocks-plugin-doc/' ); ?>" target="_blank" rel="noopener noreferrer" class="skt-blocks-button skt-blocks-button-alt skt-blocks-button-large">
 									<?php echo esc_html__( 'Documentation', 'skt-blocks' ); ?>
 								</a>
 							</div>
@@ -403,8 +406,8 @@ class Skt_Blocks {
 								</div>
 								<div class="skt-blocks-welcome-feature-text">
 									<h4>
-                                        <?php
-                                        	/* translators: %s: search term */
+										<?php
+											/* translators: %s: search term */
 											$title = sprintf( __( '%s Feature', 'skt-blocks' ), $single_feature[0] );
 											echo esc_html( $title );
 										?>
@@ -441,14 +444,11 @@ class Skt_Blocks {
 		}
 
 		delete_transient( 'skt_blocks_activation_redirect' );
-		  if ( sanitize_text_field(wp_unslash(isset( $_POST['object_type_nonce'] ))) && wp_verify_nonce( sanitize_text_field(wp_unslash($_POST['object_type_nonce'], 'object_type_nonce_action' ))) ) {
-            $object_type = sanitize_text_field(wp_unslash(! empty( $_REQUEST['object_type'] ) ?  $_REQUEST['object_type']  : ''));
-        } else {
-            if ( is_network_admin() || isset( $_GET['activate-multi'] ) ) {
+		if ( sanitize_text_field( wp_unslash( isset( $_POST['object_type_nonce'] ) ) ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['object_type_nonce'], 'object_type_nonce_action' ) ) ) ) {
+			$object_type = sanitize_text_field( wp_unslash( ! empty( $_REQUEST['object_type'] ) ? $_REQUEST['object_type'] : '' ) );
+		} elseif ( is_network_admin() || isset( $_GET['activate-multi'] ) ) {
 				return;
-			}
-        }
-		
+		}
 
 		wp_safe_redirect( admin_url( 'admin.php?page=skt_blocks' ) );
 
@@ -490,16 +490,14 @@ class Skt_Blocks {
 					'title' => __( 'SKT Blocks', 'skt-blocks' ),
 					'icon'  => 'screenoptions',
 				),
-			), $categories
+			),
+			$categories
 		);
 	}
 
 
 	/**
 	 * Get Post Types.
-	 *
-	 * @since 1.0.0
-	 * @access public
 	 */
 	public static function get_post_types() {
 
@@ -569,23 +567,23 @@ class Skt_Blocks {
 		);
 
 		// Load the compiled styles into the editor.
-		wp_enqueue_style('skt_blocks-block-editor-css',SKT_BLOCKS_URL . 'dist/skt-blocks-editor.css',			array( 'wp-edit-blocks' ),
+		wp_enqueue_style(
+			'skt_blocks-block-editor-css',
+			SKT_BLOCKS_URL . 'dist/skt-blocks-editor.css',
+			array( 'wp-edit-blocks' ),
 			filemtime( SKT_BLOCKS_DIR . 'dist/skt-blocks-editor.css' )
 		);
 	}
 
 	/**
 	 * Get all taxonomies.
-	 *
-	 * @since 1.0.0
-	 * @access public
 	 */
 	public static function get_related_taxonomy() {
 
-		$post_types = self::get_post_types();
+		$post_types   = self::get_post_types();
 		$return_array = array();
 		foreach ( $post_types as $key => $value ) {
-			$post_type = $value['value'];
+			$post_type  = $value['value'];
 			$taxonomies = get_object_taxonomies( $post_type, 'objects' );
 			$data       = array();
 
@@ -595,8 +593,8 @@ class Skt_Blocks {
 				}
 
 				$data[ $tax_slug ] = $tax;
-				$terms = get_terms( $tax_slug );
-				$related_tax = array();
+				$terms             = get_terms( $tax_slug );
+				$related_tax       = array();
 
 				if ( ! empty( $terms ) ) {
 					foreach ( $terms as $t_index => $t_obj ) {
@@ -626,11 +624,10 @@ class Skt_Blocks {
 		wp_enqueue_script(
 			'skt_blocks-frontend-js',
 			SKT_BLOCKS_URL . '/dist/frontend_blocks.js',
-			array('jquery'),
+			array( 'jquery' ),
 			filemtime( SKT_BLOCKS_DIR . 'dist/frontend_blocks.js' ),
 			true
 		);
-
 	}
 
 
@@ -690,25 +687,20 @@ class Skt_Blocks {
 			'skt_blocks',
 			'skt-blocks',
 		);
-		
-		  if ( sanitize_text_field(wp_unslash(isset( $_POST['object_type_nonce'] ))) && wp_verify_nonce( sanitize_text_field(wp_unslash($_POST['object_type_nonce'], 'object_type_nonce_action' ))) ) {
-            $object_type = sanitize_text_field(wp_unslash(! empty( $_REQUEST['object_type'] ) ?  $_REQUEST['object_type']  : ''));
-        } else {
-            if ( empty( $_GET['page'] ) || ! in_array( $_GET['page'], $skt_blocks_pages, true ) ) {
-				return;
-			}
-        }
 
-		
+		if ( sanitize_text_field( wp_unslash( isset( $_POST['object_type_nonce'] ) ) ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['object_type_nonce'], 'object_type_nonce_action' ) ) ) ) {
+			$object_type = sanitize_text_field( wp_unslash( ! empty( $_REQUEST['object_type'] ) ? $_REQUEST['object_type'] : '' ) );
+		} elseif ( empty( $_GET['page'] ) || ! in_array( $_GET['page'], $skt_blocks_pages, true ) ) {
+				return;
+		}
 
 		remove_all_actions( 'admin_notices' );
 	}
 
-    /**
-    * Adding Dashicons in WordPress Front-end
-    */
-    public function load_dashicons_front_end() {
-        wp_enqueue_style( 'dashicons' );
-    }
-
+	/**
+	 * Adding Dashicons in WordPress Front-end
+	 */
+	public function load_dashicons_front_end() {
+		wp_enqueue_style( 'dashicons' );
+	}
 }

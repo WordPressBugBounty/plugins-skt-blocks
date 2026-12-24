@@ -64,14 +64,14 @@ copy(
   path.join(distDir, "skt-blocks-masonry.js")
 );
 copy(
-  path.join(vendorAssetsDir, "skt-blocks-masonry.asset.php"),
-  path.join(distDir, "skt-blocks-masonry.asset.php")
+  path.join(vendorAssetsDir, "skt-blocks-masonry-asset.php"),
+  path.join(distDir, "skt-blocks-masonry-asset.php")
 );
 copy(
   path.join(vendorAssetsDir, "skt-blocks-lightbox.js"),
   path.join(distDir, "skt-blocks-lightbox.js")
 );
 copy(
-  path.join(vendorAssetsDir, "skt-blocks-lightbox.asset.php"),
-  path.join(distDir, "skt-blocks-lightbox.asset.php")
+  path.join(vendorAssetsDir, "skt-blocks-lightbox-asset.php"),
+  path.join(distDir, "skt-blocks-lightbox-asset.php")
 );

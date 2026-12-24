@@ -1,5 +1,17 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+/**
+ * Frontend assets for the gallery masonry block
+ *
+ * @package SKT Blocks
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Enqueue the masonry and lightbox scripts on pages that use the block.
+ */
 function skt_blocks_gallery_masonry_add_frontend_assets() {
 	if ( has_block( 'skt-blocks/gallery-masonry' ) ) {
 		wp_enqueue_script(

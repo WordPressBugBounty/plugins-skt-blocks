@@ -87,7 +87,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles_Helper' ) ) {
 			}
 
 			$css = $this->get_styles( $blocks );
-			echo "<style id='rbea-frontend-styles'>$css</style>"; //phpcs:ignore
+			// Security: this CSS is printed inside a <style> element. CSS never needs "<", so
+			// remove every one; no "</style" sequence can then be formed to break out.
+			$css = str_replace( '<', '', (string) $css );
+			echo "<style id='rbea-frontend-styles'>" . $css . "</style>"; //phpcs:ignore
 		}
 
 		/**
@@ -233,7 +236,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles_Helper' ) ) {
 				}
 			}
 
-
 			switch ( $name ) {
 				case 'skt-blocks/post-carousel':
 					$css += Skt_Blocks_Frontend_Styles::get_responsive_block_post_carousel_css( $blockattr, $block_id );
@@ -336,7 +338,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles_Helper' ) ) {
 					break;
 				case 'skt-blocks/table-of-contents':
 					$css += Skt_Blocks_Frontend_Styles::get_responsive_block_table_of_contents_css( $blockattr, $block_id );
-					skt_blocks::$table_of_contents_flag = true;
 					break;
 				case 'skt-blocks/how-to':
 					$css += Skt_Blocks_Frontend_Styles::get_responsive_block_how_to_css( $blockattr, $block_id );
@@ -356,7 +357,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles_Helper' ) ) {
 				case 'skt-blocks/tabs':
 					$css += Skt_Blocks_Frontend_Styles::get_responsive_block_tabs_css( $blockattr, $block_id );
 					break;
-
 
 				case 'skt-blocks/tabs-child':
 					$css += Skt_Blocks_Frontend_Styles::get_responsive_block_tabs_child_css( $blockattr, $block_id );
@@ -414,7 +414,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles_Helper' ) ) {
 			}
 
 			return $css;
-
 		}
 		/**
 		 * Parse CSS into correct CSS syntax.
@@ -475,4 +474,3 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles_Helper' ) ) {
 
 	Skt_Blocks_Frontend_Styles_Helper::get_instance();
 }
-

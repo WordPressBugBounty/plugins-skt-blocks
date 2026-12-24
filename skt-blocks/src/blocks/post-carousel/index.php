@@ -1,30 +1,32 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Server-side rendering for the post carousel block
  *
  * @since   1.0.0
  * @package SKT Blocks
  */
- /**
- * Add Frontend assets.
- *
- * @param Array $attributes Attributes.
- */
-function skt_blocks_post_carousel_add_frontend_assets( $attributes ) {
-    if ( has_block( 'skt-blocks/post-carousel' ) ) {
-        wp_enqueue_script(
-            'skt_blocks-slick-js',
-            SKT_BLOCKS_URL . '/dist/js/vendors/slick.min.js',
-            array( 'jquery' ),
-            SKT_BLOCKS_VER,
-            true
-        );
 
-        $selector = '.responsive-post-slick-carousel';
-        $js       = 'jQuery( document ).ready( function( $ ) { if( $( "' . $selector . '" ).length > 0 ){ $( "' . $selector . '" ).slick( ); } } );';
-        wp_add_inline_script( 'skt_blocks-slick-js-post-carousel', $js );
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Add Frontend assets.
+ */
+function skt_blocks_post_carousel_add_frontend_assets() {
+	if ( has_block( 'skt-blocks/post-carousel' ) ) {
+		wp_enqueue_script(
+			'skt_blocks-slick-js',
+			SKT_BLOCKS_URL . '/dist/js/vendors/slick.min.js',
+			array( 'jquery' ),
+			SKT_BLOCKS_VER,
+			true
+		);
+
+		$selector = '.responsive-post-slick-carousel';
+		$js       = 'jQuery( document ).ready( function( $ ) { if( $( "' . $selector . '" ).length > 0 ){ $( "' . $selector . '" ).slick( ); } } );';
+		wp_add_inline_script( 'skt_blocks-slick-js-post-carousel', $js );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'skt_blocks_post_carousel_add_frontend_assets' );
 add_action( 'the_post', 'skt_blocks_post_carousel_add_frontend_assets' );
@@ -68,7 +70,6 @@ function responsive_parse_gutenberg_blocks_post_carousel( $content ) {
 	global $wp_version;
 
 	return ( version_compare( $wp_version, '5', '>=' ) ) ? parse_blocks( $content ) : gutenberg_parse_blocks( $content );
-
 }
 
 /**
@@ -109,55 +110,51 @@ function get_responsive_post_carousel_scripts( $blocks ) {
  * @return string
  */
 function get_responsive_post_carousel_block_js( $block ) {
-    // @codingStandardsIgnoreStart
+	global $responsive_post_carousel_js;
 
-    global $responsive_post_carousel_js;
+	$block     = (array) $block;
+	$blockattr = array();
 
-    $block = ( array ) $block;
+	$name = $block['blockName'];
 
-    $name = $block['blockName'];
+	if ( ! isset( $name ) ) {
+		return '';
+	}
 
-    if( ! isset( $name ) ) {
-        return '';
-    }
+	if ( isset( $block['attrs'] ) && is_array( $block['attrs'] ) ) {
+		$blockattr = $block['attrs'];
+	}
 
-    if ( isset( $block['attrs'] ) && is_array( $block['attrs'] ) ) {
-        $blockattr = $block['attrs'];
-        if ( isset( $blockattr['block_id'] ) ) {
-            $block_id = $blockattr['block_id'];
-        }
-    }
+	switch ( $name ) {
+		case 'skt-blocks/post-carousel':
+			$responsive_post_carousel_js .= get_responsive_post_js( $blockattr, isset( $blockattr['block_id'] ) ? $blockattr['block_id'] : '' );
+			break;
 
-    switch ( $name ) {
-        case 'skt-blocks/post-carousel':
-            $responsive_post_carousel_js .= get_responsive_post_js( $blockattr, $blockattr['block_id'] );
-            break;
+		default:
+			// Nothing to do here.
+			break;
+	}
 
-        default:
-            // Nothing to do here.
-            break;
-    }
+	if ( isset( $block['innerBlocks'] ) ) {
 
-    if ( isset( $block['innerBlocks'] ) ) {
+		foreach ( $block['innerBlocks'] as $j => $inner_block ) {
 
-        foreach ( $block['innerBlocks'] as $j => $inner_block ) {
+			if ( 'core/block' === $inner_block['blockName'] ) {
+				$id = ( isset( $inner_block['attrs']['ref'] ) ) ? $inner_block['attrs']['ref'] : 0;
 
-            if ( 'core/block' == $inner_block['blockName'] ) {
-                $id = ( isset( $inner_block['attrs']['ref'] ) ) ? $inner_block['attrs']['ref'] : 0;
+				if ( $id ) {
+					$content = get_post_field( 'post_content', $id );
 
-                if ( $id ) {
-                    $content = get_post_field( 'post_content', $id );
+					$reusable_blocks = responsive_parse_gutenberg_blocks_post_carousel( $content );
 
-                    $reusable_blocks = responsive_parse_gutenberg_blocks_post_carousel( $content );
-
-                    get_responsive_post_carousel_scripts( $reusable_blocks );
-                }
-            } else {
-                // Get JS for the Block.
-                $responsive_post_carousel_js .= get_responsive_post_carousel_block_js( $inner_block );
-            }
-        }
-    }
+					get_responsive_post_carousel_scripts( $reusable_blocks );
+				}
+			} else {
+				// Get JS for the Block.
+				$responsive_post_carousel_js .= get_responsive_post_carousel_block_js( $inner_block );
+			}
+		}
+	}
 }
 
 /**
@@ -168,53 +165,64 @@ function get_responsive_post_carousel_block_js( $block ) {
  * @param string $id The selector ID.
  * @return string $js
  */
-function get_responsive_post_js( $attr, $id ) { 			// @codingStandardsIgnoreStart.
+function get_responsive_post_js( $attr, $id ) {
 
-    $defaults = get_responsive_post_carousel_default_attributes();
+	$defaults = get_responsive_post_carousel_default_attributes();
 
-    $attr = array_merge( $defaults, (array) $attr );
+	$attr = array_merge( $defaults, (array) $attr );
 
-    $dots = ( "dots" == $attr['arrowDots'] || "arrows_dots" == $attr['arrowDots'] ) ? true : false;
-    $arrows = ( "arrows" == $attr['arrowDots'] || "arrows_dots" == $attr['arrowDots'] ) ? true : false;
+	// Security: block_id is concatenated into a JS string and CSS selector below,
+	// so strip everything but safe identifier characters to prevent script injection.
+	$id = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $id );
 
-    $slick_options = apply_filters( 'responsive_posts_slick_options',[
-        'slidesToShow'   => $attr['columns'],
-        'slidesToScroll' => 1,
-        'autoplaySpeed'  =>  $attr['autoplaySpeed'],
-        'autoplay'       => $attr['autoplay'],
-        'infinite'       => $attr['infiniteLoop'],
-        'pauseOnHover'   => $attr['pauseOnHover'],
-        'speed'          => $attr['transitionSpeed'],
-        'arrows'         => $arrows,
-        'dots'           => $dots,
-        'rtl'            => false,
-        'prevArrow'		 => '<button type="button" data-role="none" class="slick-prev slick-arrow" aria-label="Previous" tabindex="0" role="button" style="border-color: '.$attr["arrowDotsColor"].';border-radius:'.$attr["arrowBorderRadius"].'px;border-width:'.$attr["arrowBorderSize"].'px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" height ="'.$attr["arrowSize"].'" width = "'.$attr["arrowSize"].'" fill ="'.$attr["arrowDotsColor"].'"  ><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"></path></svg></button>',
-        'nextArrow'		 => '<button type="button" data-role="none" class="slick-next slick-arrow" aria-label="Next" tabindex="0" role="button" style="border-color: '.$attr["arrowDotsColor"].';border-radius:'.$attr["arrowBorderRadius"].'px;border-width:'.$attr["arrowBorderSize"].'px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" height ="'.$attr["arrowSize"].'" width = "'.$attr["arrowSize"].'" fill ="'.$attr["arrowDotsColor"].'" ><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></button>',
-        'responsive'		=> [
-            [
-                'breakpoint' => 1024,
-                'settings' => [
-                    'slidesToShow'   => $attr['tcolumns'],
-                    'slidesToScroll' => 1,
-                ],
-            ],
-            [
-                'breakpoint' => 767,
-                'settings' => [
-                    'slidesToShow'   => $attr['mcolumns'],
-                    'slidesToScroll' => 1,
-                ],
-            ]
-        ]
-    ] );
+	// Security: slick renders the arrow strings below as HTML, so escape the values used in them.
+	foreach ( array( 'arrowDotsColor', 'arrowBorderRadius', 'arrowBorderSize', 'arrowSize' ) as $key ) {
+		$attr[ $key ] = isset( $attr[ $key ] ) ? esc_attr( (string) $attr[ $key ] ) : '';
+	}
 
-    $settings = json_encode($slick_options);
+	$dots   = ( 'dots' === $attr['arrowDots'] || 'arrows_dots' === $attr['arrowDots'] ) ? true : false;
+	$arrows = ( 'arrows' === $attr['arrowDots'] || 'arrows_dots' === $attr['arrowDots'] ) ? true : false;
 
-    $selector =	'.responsive-post-slick-carousel-'.$id;
-    $js = 'jQuery( document ).ready( function( $ ) { if( $( "' . $selector . '" ).length > 0 ){ $( "' . $selector . '" ).not(".slick-initialized").slick( '. $settings .'); } } );';
+	$slick_options = apply_filters(
+		'responsive_posts_slick_options',
+		array(
+			'slidesToShow'   => $attr['columns'],
+			'slidesToScroll' => 1,
+			'autoplaySpeed'  => $attr['autoplaySpeed'],
+			'autoplay'       => $attr['autoplay'],
+			'infinite'       => $attr['infiniteLoop'],
+			'pauseOnHover'   => $attr['pauseOnHover'],
+			'speed'          => $attr['transitionSpeed'],
+			'arrows'         => $arrows,
+			'dots'           => $dots,
+			'rtl'            => false,
+			'prevArrow'      => '<button type="button" data-role="none" class="slick-prev slick-arrow" aria-label="Previous" tabindex="0" role="button" style="border-color: ' . $attr['arrowDotsColor'] . ';border-radius:' . $attr['arrowBorderRadius'] . 'px;border-width:' . $attr['arrowBorderSize'] . 'px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" height ="' . $attr['arrowSize'] . '" width = "' . $attr['arrowSize'] . '" fill ="' . $attr['arrowDotsColor'] . '"  ><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"></path></svg></button>',
+			'nextArrow'      => '<button type="button" data-role="none" class="slick-next slick-arrow" aria-label="Next" tabindex="0" role="button" style="border-color: ' . $attr['arrowDotsColor'] . ';border-radius:' . $attr['arrowBorderRadius'] . 'px;border-width:' . $attr['arrowBorderSize'] . 'px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" height ="' . $attr['arrowSize'] . '" width = "' . $attr['arrowSize'] . '" fill ="' . $attr['arrowDotsColor'] . '" ><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></button>',
+			'responsive'     => array(
+				array(
+					'breakpoint' => 1024,
+					'settings'   => array(
+						'slidesToShow'   => $attr['tcolumns'],
+						'slidesToScroll' => 1,
+					),
+				),
+				array(
+					'breakpoint' => 767,
+					'settings'   => array(
+						'slidesToShow'   => $attr['mcolumns'],
+						'slidesToScroll' => 1,
+					),
+				),
+			),
+		)
+	);
 
-    return $js;
-    // @codingStandardsIgnoreEnd.
+	$settings = wp_json_encode( $slick_options );
+
+	$selector = '.responsive-post-slick-carousel-' . $id;
+	$js       = 'jQuery( document ).ready( function( $ ) { if( $( "' . $selector . '" ).length > 0 ){ $( "' . $selector . '" ).not(".slick-initialized").slick( ' . $settings . '); } } );';
+
+	return $js;
 }
 
 /**
@@ -225,41 +233,41 @@ function get_responsive_post_js( $attr, $id ) { 			// @codingStandardsIgnoreStar
  */
 function get_responsive_post_carousel_default_attributes() {
 	return array(
-		'blockAlign'            => 'left',
-		'columns'            => 2,
-		'autoplaySpeed'      => 2000,
-		'autoplay'           => true,
-		'infiniteLoop'       => true,
-		'pauseOnHover'       => true,
-		'transitionSpeed'    => 500,
-		'tcolumns'           => 1,
-		'mcolumns'           => 1,
-		'arrowSize'          => 20,
-		'arrowDots'          => 'arrows_dots',
-		'arrowDotsColor'         => '#333',
-		'arrowBorderSize'    => 1,
-		'arrowBorderRadius'  => 0,
-		'postsToShow'        => 6,
-		'displayPostDate'    => true,
-		'displayPostExcerpt' => true,
-		'displayPostAuthor'  => true,
-		'displayPostImage'   => false,
-		'displayPostLink'    => true,
-		'displayPostTitle'   => true,
-		'postTitleTag'       => 'h3',
-		'align'              => 'center',
-		'order'              => 'desc',
-		'orderBy'            => 'date',
-		'readMoreText'       => 'Continue Reading',
-		'offset'             => 0,
-		'excerptLength'      => 20,
-		'postType'           => 'post',
-		'sectionTag'         => 'section',
-		'sectionTitleTag'    => 'h2',
-		'imageSize'          => 'full',
-		'bgColor'            => '#ffffff',
-		'contentPadding'     => 20,
-		'contentPaddingMobile'     => 20,
+		'blockAlign'           => 'left',
+		'columns'              => 2,
+		'autoplaySpeed'        => 2000,
+		'autoplay'             => true,
+		'infiniteLoop'         => true,
+		'pauseOnHover'         => true,
+		'transitionSpeed'      => 500,
+		'tcolumns'             => 1,
+		'mcolumns'             => 1,
+		'arrowSize'            => 20,
+		'arrowDots'            => 'arrows_dots',
+		'arrowDotsColor'       => '#333',
+		'arrowBorderSize'      => 1,
+		'arrowBorderRadius'    => 0,
+		'postsToShow'          => 6,
+		'displayPostDate'      => true,
+		'displayPostExcerpt'   => true,
+		'displayPostAuthor'    => true,
+		'displayPostImage'     => false,
+		'displayPostLink'      => true,
+		'displayPostTitle'     => true,
+		'postTitleTag'         => 'h3',
+		'align'                => 'center',
+		'order'                => 'desc',
+		'orderBy'              => 'date',
+		'readMoreText'         => 'Continue Reading',
+		'offset'               => 0,
+		'excerptLength'        => 20,
+		'postType'             => 'post',
+		'sectionTag'           => 'section',
+		'sectionTitleTag'      => 'h2',
+		'imageSize'            => 'full',
+		'bgColor'              => '#ffffff',
+		'contentPadding'       => 20,
+		'contentPaddingMobile' => 20,
 	);
 }
 
@@ -288,9 +296,8 @@ function skt_blocks_render_block_core_latest_posts2( $attributes ) {
 	global $post;
 
 	$categories = isset( $attributes['categories'] ) ? $attributes['categories'] : '';
-	$categories = isset( $attributes['categories'] ) ? $attributes['categories'] : '';
-	$dots       = ( 'dots' == $attributes['arrowDots'] || 'arrows_dots' == $attributes['arrowDots'] ) ? true : false;
-	$arrows     = ( 'arrows' == $attributes['arrowDots'] || 'arrows_dots' == $attributes['arrowDots'] ) ? true : false;
+	$dots       = ( 'dots' === $attributes['arrowDots'] || 'arrows_dots' === $attributes['arrowDots'] ) ? true : false;
+	$arrows     = ( 'arrows' === $attributes['arrowDots'] || 'arrows_dots' === $attributes['arrowDots'] ) ? true : false;
 
 	$slick_options = apply_filters(
 		'responsive_posts_slick_options',
@@ -355,77 +362,76 @@ function skt_blocks_render_block_core_latest_posts2( $attributes ) {
 	}
 
 	$excerpt_styles = '';
-    $titleColor = '';
-    $dateColor = '';
-    $contentColor = '';
-    $metaColor = '';
-    $ctaStyles = '';
-    $titleSpace = '';
-    $dateSpace = '';
-    $excerptSpace = '';
-    $ctaSpace = '';
-    $buttonTarget = '';
+	$title_color    = '';
+	$date_color     = '';
+	$content_color  = '';
+	$meta_color     = '';
+	$cta_styles     = '';
+	$title_space    = '';
+	$date_space     = '';
+	$excerpt_space  = '';
+	$cta_space      = '';
+	$button_target  = '';
 	/* Text Color */
 	if ( ! empty( $attributes['blockAlign'] ) ) {
 		$excerpt_styles .= 'text-align:' . $attributes['blockAlign'];
 	}
-    /* Title Color */
+	/* Title Color */
 	if ( ! empty( $attributes['titleColor'] ) ) {
-		$titleColor .= 'color:' . $attributes['titleColor'] . ';'.
-            'line-height:' . $attributes['titleLineHeight'] . ';'.
-            'font-family:' . $attributes['titleFontFamily'] . ';';
-            'font-weight:' . $attributes['titleFontWeight'] . ';';
+		$title_color .= 'color:' . $attributes['titleColor'] . ';' .
+			'line-height:' . $attributes['titleLineHeight'] . ';' .
+			'font-family:' . $attributes['titleFontFamily'] . ';';
+			'font-weight:' . $attributes['titleFontWeight'] . ';';
 	}
-/* Date Color */
+	/* Date Color */
 	if ( ! empty( $attributes['dateColor'] ) ) {
-		$dateColor .= 'color:' . $attributes['dateColor'] . ';';
+		$date_color .= 'color:' . $attributes['dateColor'] . ';';
 	}
-/* Content Color */
+	/* Content Color */
 	if ( ! empty( $attributes['contentColor'] ) ) {
-        $contentColor .= 'color:' . $attributes['contentColor'] . ';'.
-            'line-height:' . $attributes['excerptLineHeight'] . ';'.
-            'font-family:' . $attributes['excerptFontFamily'] . ';'.
-            'font-weight:' . $attributes['excerptFontWeight'] . ';'.
-            'font-size:' . $attributes['excerptFontSize'] . 'px;';
+		$content_color .= 'color:' . $attributes['contentColor'] . ';' .
+			'line-height:' . $attributes['excerptLineHeight'] . ';' .
+			'font-family:' . $attributes['excerptFontFamily'] . ';' .
+			'font-weight:' . $attributes['excerptFontWeight'] . ';' .
+			'font-size:' . $attributes['excerptFontSize'] . 'px;';
 	}
-/* Author Color */
+	/* Author Color */
 	if ( ! empty( $attributes['metaColor'] ) ) {
-        $metaColor .= 'color:' . $attributes['metaColor'] . ';';
+		$meta_color .= 'color:' . $attributes['metaColor'] . ';';
 	}
 
 	if ( ! empty( $attributes['titleSpace'] ) ) {
-        $titleSpace .= 'margin-bottom:' . $attributes['titleSpace'] . 'px;'.'margin-top:' . $attributes['imageSpace'] . 'px;';
+		$title_space .= 'margin-bottom:' . $attributes['titleSpace'] . 'px;margin-top:' . $attributes['imageSpace'] . 'px;';
 	}
 	if ( ! empty( $attributes['dateSpace'] ) ) {
-        $dateSpace .= 'margin-bottom:' . $attributes['dateSpace'] . 'px;'.
-            'line-height:' . $attributes['metaLineHeight'] . ';'.
-            'font-family:' . $attributes['metaFontFamily'] . ';'.
-            'font-weight:' . $attributes['metaFontWeight'] . ';'.
-            'font-size:' . $attributes['metaFontSize'] . 'px;';
+		$date_space .= 'margin-bottom:' . $attributes['dateSpace'] . 'px;' .
+			'line-height:' . $attributes['metaLineHeight'] . ';' .
+			'font-family:' . $attributes['metaFontFamily'] . ';' .
+			'font-weight:' . $attributes['metaFontWeight'] . ';' .
+			'font-size:' . $attributes['metaFontSize'] . 'px;';
 	}
 	if ( ! empty( $attributes['excerptSpace'] ) ) {
-        $excerptSpace .= 'margin-bottom:' . $attributes['excerptSpace'] . 'px;';
+		$excerpt_space .= 'margin-bottom:' . $attributes['excerptSpace'] . 'px;';
 	}
 	if ( ! empty( $attributes['ctaSpace'] ) ) {
-        $ctaSpace .= 'margin-bottom:' . $attributes['ctaSpace'] . 'px;'.
-            'line-height:' . $attributes['ctaLineHeight'] . ';'.
-            'font-family:' . $attributes['ctaFontFamily'] . ';'.
-            'font-weight:' . $attributes['ctaFontWeight'] . ';'.
-            'font-size:' . $attributes['ctaFontSize'] . 'px;'
-        ;
+		$cta_space .= 'margin-bottom:' . $attributes['ctaSpace'] . 'px;' .
+			'line-height:' . $attributes['ctaLineHeight'] . ';' .
+			'font-family:' . $attributes['ctaFontFamily'] . ';' .
+			'font-weight:' . $attributes['ctaFontWeight'] . ';' .
+			'font-size:' . $attributes['ctaFontSize'] . 'px;';
 	}
 
-/* CTA Styles */
-        $ctaStyles .=
-            'border-style:' . $attributes['ctaBorderStyle'] . ';'.
-            'border-radius:' . $attributes['ctaBorderRadius'] . 'px;'.
-            'border-width:' . $attributes['ctaBorderWidth'] . 'px;'.
-            'padding-left:' . $attributes['ctaHpadding'] . 'px;'.
-            'padding-right:' . $attributes['ctaHpadding'] . 'px;'.
-            'padding-top:' . $attributes['ctaVpadding'] . 'px;'.
-            'padding-bottom:' . $attributes['ctaVpadding'] . 'px;';
+	/* CTA Styles */
+		$cta_styles .=
+			'border-style:' . $attributes['ctaBorderStyle'] . ';' .
+			'border-radius:' . $attributes['ctaBorderRadius'] . 'px;' .
+			'border-width:' . $attributes['ctaBorderWidth'] . 'px;' .
+			'padding-left:' . $attributes['ctaHpadding'] . 'px;' .
+			'padding-right:' . $attributes['ctaHpadding'] . 'px;' .
+			'padding-top:' . $attributes['ctaVpadding'] . 'px;' .
+			'padding-bottom:' . $attributes['ctaVpadding'] . 'px;';
 
-$buttonTarget = $attributes['buttonTarget']? "_blank" : null;
+	$button_target = $attributes['buttonTarget'] ? '_blank' : null;
 	/* Post carousel Excerpct styles. */
 	if ( ! empty( $excerpt_styles ) ) {
 		$excerpt_style = $excerpt_styles;
@@ -447,8 +453,6 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 	} else {
 		$content_padding_wrapper_style = '';
 	}
-
-
 
 	$post_carousel_markup = '';
 
@@ -502,46 +506,47 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 					esc_attr( $attributes['imagePosition'] )
 				);
 			}
-            $alignStyle="text-align:".esc_attr( $attributes["blockAlign"] );
+			$align_style = 'text-align:' . esc_attr( $attributes['blockAlign'] );
 
 			/* Wrap the text content */
-			$post_carousel_markup .= '<div class="skt-blocks-block-post-carousel-text-wrap" style="' . safecss_filter_attr( $content_padding_wrapper_style ) . ';' . esc_attr( $alignStyle ) . '">';
-				$post_carousel_markup .= '<header class="skt-blocks-block-post-carousel-header" style="' . esc_attr( $alignStyle ) . '">';
+			$post_carousel_markup     .= '<div class="skt-blocks-block-post-carousel-text-wrap" style="' . safecss_filter_attr( $content_padding_wrapper_style ) . ';' . esc_attr( $align_style ) . '">';
+				$post_carousel_markup .= '<header class="skt-blocks-block-post-carousel-header" style="' . esc_attr( $align_style ) . '">';
 
 			/* Get the post title */
-			$title = get_the_title( $post_id );
-            $comments = get_comments_number( $post_id );
-            if(0 == $comments)
-                $comments = "No";
+			$title    = get_the_title( $post_id );
+			$comments = get_comments_number( $post_id );
+			if ( 0 === (int) $comments ) {
+				$comments = 'No';
+			}
 			if ( ! $title ) {
 				$title = __( 'Untitled', 'skt-blocks' );
 			}
 
 			if ( isset( $attributes['displayPostTitle'] ) && $attributes['displayPostTitle'] ) {
-				$allowed_tags = [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span' ];
+				$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span' );
 				if ( isset( $attributes['postTitleTag'] ) && in_array( $attributes['postTitleTag'], $allowed_tags, true ) ) {
-				    $post_title_tag = $attributes['postTitleTag'];
+					$post_title_tag = $attributes['postTitleTag'];
 				} else {
-				    $post_title_tag = 'h2';
+					$post_title_tag = 'h2';
 				}
 				/**
+				 * Title tag is limited to the list above.
 				 *
 				 * @since 2.4
-				 * @param $post_title_tag resolved escaping issue at $post_title_tag on line \plugins\skt-blocks\src\blocks\post-carousel\index.php : Line: 522
 				 */
 				$post_carousel_markup .= sprintf(
 					'<%3$s class="skt-blocks-block-post-carousel-title" style="%4$s"><a href="%1$s" rel="bookmark" style="%5$s;">%2$s</a></%3$s>',
 					esc_url( get_permalink( $post_id ) ),
 					esc_html( $title ),
 					esc_attr( $post_title_tag ),
-					esc_attr( $titleSpace ),
-					esc_attr( $titleColor )
+					esc_attr( $title_space ),
+					esc_attr( $title_color )
 				);
 			}
 
 			if ( isset( $attributes['postType'] ) && 'post' === $attributes['postType'] ) {
 				/* Wrap the byline content */
-				$post_carousel_markup .= '<div class="skt-blocks-block-post-carousel-byline" style="' . esc_attr( $dateSpace ) . ';' . esc_attr( $metaColor ) . '">';
+				$post_carousel_markup .= '<div class="skt-blocks-block-post-carousel-byline" style="' . esc_attr( $date_space ) . ';' . esc_attr( $meta_color ) . '">';
 
 				/* Get the post author */
 				if ( isset( $attributes['displayPostAuthor'] ) && $attributes['displayPostAuthor'] ) {
@@ -549,7 +554,7 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 						'<div class="skt-blocks-block-post-carousel-author" itemprop="author" itemtype="https://schema.org/Person"><a class="skt-blocks-text-link" href="%2$s" itemprop="url" rel="author" style="%3$s;"><span itemprop="name">%1$s</span></a></div>',
 						esc_html( get_the_author_meta( 'display_name', get_the_author_meta( 'ID' ) ) ),
 						esc_html( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
-						esc_attr( $metaColor )
+						esc_attr( $meta_color )
 					);
 				}
 
@@ -559,7 +564,7 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 							'<time datetime="%1$s" class="skt-blocks-block-post-carousel-date" itemprop="datePublished" style="%3$s;">%2$s</time>',
 							esc_attr( get_the_date( 'c', $post_id ) ),
 							esc_html( get_the_date( '', $post_id ) ),
-							esc_attr( $dateColor )
+							esc_attr( $date_color )
 						);
 				}
 
@@ -575,7 +580,7 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 				if ( isset( $attributes['displayPostTaxonomy'] ) && $attributes['displayPostTaxonomy'] ) {
 						$post_carousel_markup .= sprintf(
 							'<div class="skt-blocks-block-post-carousel-taxonomy">%s</p>',
-                            get_the_category_list( esc_html__( ', ', 'skt-blocks' ), '', $post_id )
+							get_the_category_list( esc_html__( ', ', 'skt-blocks' ), '', $post_id )
 						);
 				}
 
@@ -591,7 +596,7 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 			);
 
 			/* Wrap the excerpt content */
-			$post_carousel_markup .= '<div class="skt-blocks-block-post-carousel-excerpt" style="' . safecss_filter_attr( $excerpt_style ) . ';' . esc_attr( $alignStyle ) . ';' . esc_attr( $contentColor ) . ';' . esc_attr( $excerptSpace ) . '">';
+			$post_carousel_markup .= '<div class="skt-blocks-block-post-carousel-excerpt" style="' . safecss_filter_attr( $excerpt_style ) . ';' . esc_attr( $align_style ) . ';' . esc_attr( $content_color ) . ';' . esc_attr( $excerpt_space ) . '">';
 
 			/* Get the excerpt */
 
@@ -631,9 +636,9 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 
 			/* Get the read more link */
 			/**
+			 * Values are escaped below.
 			 *
 			 * @since 2.2
-			 * @param $ctaSpace resolved escaping issue at $ctaSpace.
 			 */
 			if ( isset( $attributes['displayPostLink'] ) && $attributes['displayPostLink'] ) {
 				$post_carousel_markup .= sprintf(
@@ -641,9 +646,9 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 					esc_url( get_permalink( $post_id ) ),
 					esc_html( $attributes['readMoreText'] ),
 					esc_html( $title ),
-					esc_attr( $ctaSpace ),
-					esc_attr( $buttonTarget ),
-					esc_attr( $ctaStyles )
+					esc_attr( $cta_space ),
+					esc_attr( $button_target ),
+					esc_attr( $cta_styles )
 				);
 			}
 
@@ -659,7 +664,7 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 
 			/* Close the post */
 			$post_carousel_markup .= "</div></article>\n";
-			$post_carousel_markup .= "";
+			$post_carousel_markup .= '';
 		}
 
 		/* Restore original post data */
@@ -673,7 +678,8 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 		}
 
 		/* Layout orientation class */
-		$carousel_class = 'responsive-post-slick-carousel-'.$attributes['block_id'].' responsive-post_carousel-equal-height-'.$attributes['equalHeight'];
+		$safe_block_id  = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $attributes['block_id'] );
+		$carousel_class = 'responsive-post-slick-carousel-' . $safe_block_id . ' responsive-post_carousel-equal-height-' . $attributes['equalHeight'];
 
 		if ( isset( $attributes['postLayout'] ) && 'list' === $attributes['postLayout'] ) {
 			$carousel_class .= ' is-list';
@@ -694,7 +700,9 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 				$section_title_tag = 'h2';
 			}
 
-			$section_title = '<' . esc_attr( $section_title_tag ) . ' class="skt-blocks-post-carousel-section-title">' . esc_html( $attributes['sectionTitle'] ) . '</' . esc_attr( $section_title_tag ) . '>';
+			// Security: used as an HTML tag name, so allow only known tags.
+			$section_title_tag = in_array( $section_title_tag, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div' ), true ) ? $section_title_tag : 'h2';
+			$section_title     = '<' . esc_attr( $section_title_tag ) . ' class="skt-blocks-post-carousel-section-title">' . esc_html( $attributes['sectionTitle'] ) . '</' . esc_attr( $section_title_tag ) . '>';
 		} else {
 			$section_title = null;
 		}
@@ -702,77 +710,77 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 		/* Post carousel section tag */
 		if ( isset( $attributes['sectionTag'] ) ) {
 			$allowed_tags = array( 'section', 'div', 'article', 'main' );
-		    if ( in_array( $attributes['sectionTag'], $allowed_tags, true ) ) {
-		        $section_tag = $attributes['sectionTag'];
-		    } else {
-		        $section_tag = 'section';
-		    }
+			if ( in_array( $attributes['sectionTag'], $allowed_tags, true ) ) {
+				$section_tag = $attributes['sectionTag'];
+			} else {
+				$section_tag = 'section';
+			}
 		} else {
 			$section_tag = 'section';
 		}
-		$imgopacity = $attributes["opacity"]/100;
-		$styles =
-            '<style type="text/css">.skt-blocks-block-post-carousel-image-background img {
-                opacity: '.esc_attr( $imgopacity ).';
-            }.skt-blocks-block-post-carousel-excerpt p{
-                margin-bottom: '.esc_attr( $attributes["excerptSpace"] ).'px;
-            }
-            ul.slick-dots li button:before, ul.slick-dots li.slick-active button:before{
-                color: '.esc_attr( $attributes["arrowDotsColor"] ).';
-                
-            }
-            .skt-blocks-block-post-carousel-more-link{
-                color: '.esc_attr( $attributes["ctaColor"] ).';
-                background-color: '.esc_attr( $attributes["ctaBackColor"] ).';
-                border-color: '.esc_attr( $attributes["ctaBorderColor"] ).';
-            }.skt-blocks-block-post-carousel-more-link:hover{
-                color: '.esc_attr( $attributes["ctaHoverColor"] ).';
-                background-color: '.esc_attr( $attributes["ctaHoverBackColor"] ).';
-                border-color: '.esc_attr( $attributes["ctaHoverBorderColor"] ).';
-            }
-            .responsive-post-slick-carousel .slick-arrow{
-                border-radius: '.esc_attr( $attributes["arrowBorderRadius"] ).'px;
-            }
-            .slick-slide{
-            margin-bottom: '.esc_attr( $attributes["rowGap"] ).'px;
-            }
-            .skt-blocks-block-post-carousel-taxonomy a{
-            color: '.esc_attr( $attributes["metaColor"] ).';
-            }
-            .responsive-post-slick-carousel-'.esc_attr( $attributes['block_id'] ).' .slick-slide>div:first-child{
-                        margin-left: '.(esc_attr( $attributes["columnGap"] )/2).'px;
-                        margin-right: '.(esc_attr( $attributes["columnGap"] )/2) .'px;
-                      }
-            @media(min-width:767px){
-                      .skt-blocks-block-post-carousel-text-wrap{
-                          padding: '.esc_attr( $attributes["contentPadding"] ).'px;
-                      }
-                    }
-            @media(max-width:767px){
-                      .skt-blocks-block-post-carousel-text-wrap{
-                          padding: '.esc_attr( $attributes["contentPaddingMobile"] ).'px;
-                      }
-                    }
-                    @media (min-width:976px){
-			    .responsive-post-slick-carousel-'.esc_attr( $attributes['block_id'] ).' .skt-blocks-block-post-carousel-header .skt-blocks-block-post-carousel-title{
-			        font-size:' . esc_attr( $attributes['titleFontSize'] ) . 'px;
-			    }
-			}@media (max-width:976px){
-			    .responsive-post-slick-carousel-'.esc_attr( $attributes['block_id'] ).' .skt-blocks-block-post-carousel-header .skt-blocks-block-post-carousel-title {
-			        font-size:' . esc_attr( $attributes['titleFontSizeTablet'] ) . 'px;
-			    }
-			}@media (max-width:767px){
-			    .responsive-post-slick-carousel-'.esc_attr( $attributes['block_id'] ).' .skt-blocks-block-post-carousel-header .skt-blocks-block-post-carousel-title
-			     {
-			        font-size:' . esc_attr( $attributes['titleFontSizeMobile'] ) . 'px;
-			    }
+		$imgopacity = $attributes['opacity'] / 100;
+		$styles     =
+			'<style type="text/css">.skt-blocks-block-post-carousel-image-background img {
+				opacity: ' . esc_attr( $imgopacity ) . ';
+			}.skt-blocks-block-post-carousel-excerpt p{
+				margin-bottom: ' . esc_attr( $attributes['excerptSpace'] ) . 'px;
 			}
-            </style>';
+			ul.slick-dots li button:before, ul.slick-dots li.slick-active button:before{
+				color: ' . esc_attr( $attributes['arrowDotsColor'] ) . ';
+				
+			}
+			.skt-blocks-block-post-carousel-more-link{
+				color: ' . esc_attr( $attributes['ctaColor'] ) . ';
+				background-color: ' . esc_attr( $attributes['ctaBackColor'] ) . ';
+				border-color: ' . esc_attr( $attributes['ctaBorderColor'] ) . ';
+			}.skt-blocks-block-post-carousel-more-link:hover{
+				color: ' . esc_attr( $attributes['ctaHoverColor'] ) . ';
+				background-color: ' . esc_attr( $attributes['ctaHoverBackColor'] ) . ';
+				border-color: ' . esc_attr( $attributes['ctaHoverBorderColor'] ) . ';
+			}
+			.responsive-post-slick-carousel .slick-arrow{
+				border-radius: ' . esc_attr( $attributes['arrowBorderRadius'] ) . 'px;
+			}
+			.slick-slide{
+			margin-bottom: ' . esc_attr( $attributes['rowGap'] ) . 'px;
+			}
+			.skt-blocks-block-post-carousel-taxonomy a{
+			color: ' . esc_attr( $attributes['metaColor'] ) . ';
+			}
+			.responsive-post-slick-carousel-' . esc_attr( $attributes['block_id'] ) . ' .slick-slide>div:first-child{
+						margin-left: ' . ( esc_attr( $attributes['columnGap'] ) / 2 ) . 'px;
+						margin-right: ' . ( esc_attr( $attributes['columnGap'] ) / 2 ) . 'px;
+					  }
+			@media(min-width:767px){
+					  .skt-blocks-block-post-carousel-text-wrap{
+						  padding: ' . esc_attr( $attributes['contentPadding'] ) . 'px;
+					  }
+					}
+			@media(max-width:767px){
+					  .skt-blocks-block-post-carousel-text-wrap{
+						  padding: ' . esc_attr( $attributes['contentPaddingMobile'] ) . 'px;
+					  }
+					}
+					@media (min-width:976px){
+				.responsive-post-slick-carousel-' . esc_attr( $attributes['block_id'] ) . ' .skt-blocks-block-post-carousel-header .skt-blocks-block-post-carousel-title{
+					font-size:' . esc_attr( $attributes['titleFontSize'] ) . 'px;
+				}
+			}@media (max-width:976px){
+				.responsive-post-slick-carousel-' . esc_attr( $attributes['block_id'] ) . ' .skt-blocks-block-post-carousel-header .skt-blocks-block-post-carousel-title {
+					font-size:' . esc_attr( $attributes['titleFontSizeTablet'] ) . 'px;
+				}
+			}@media (max-width:767px){
+				.responsive-post-slick-carousel-' . esc_attr( $attributes['block_id'] ) . ' .skt-blocks-block-post-carousel-header .skt-blocks-block-post-carousel-title
+				 {
+					font-size:' . esc_attr( $attributes['titleFontSizeMobile'] ) . 'px;
+				}
+			}
+			</style>';
 		/* Output the post markup */
 		/**
+		 * Section tag is escaped below.
 		 *
 		 * @since 2.3
-		 * @param $section_tag resolved escaping issue at $section_tag.
 		 */
 		$block_content = sprintf(
 			'<%1$s class="%2$s" data-carouselid="%7$s">%3$s<div class="%4$s" %6$s>%5$s</div>%8$s</%1$s>',
@@ -789,11 +797,11 @@ $buttonTarget = $attributes['buttonTarget']? "_blank" : null;
 		// --- Responsive (tablet/mobile) spacing + device visibility. Scoped to
 		// this carousel instance and added to the output only, so unset values
 		// inherit desktop via the cascade and no existing markup is affected. ---
-		$skt_pc_scope = '.responsive-post-slick-carousel-' . esc_attr( $attributes['block_id'] );
-		$skt_pc_num   = function ( $k ) use ( $attributes ) {
+		$skt_pc_scope  = '.responsive-post-slick-carousel-' . esc_attr( $attributes['block_id'] );
+		$skt_pc_num    = function ( $k ) use ( $attributes ) {
 			return ( isset( $attributes[ $k ] ) && is_numeric( $attributes[ $k ] ) && '' !== $attributes[ $k ] ) ? floatval( $attributes[ $k ] ) : null;
 		};
-		$skt_pc_build = function ( $suffix, $cp_key ) use ( $skt_pc_num, $skt_pc_scope ) {
+		$skt_pc_build  = function ( $suffix, $cp_key ) use ( $skt_pc_num, $skt_pc_scope ) {
 			$c  = '';
 			$cp = $skt_pc_num( $cp_key );
 			if ( null !== $cp ) {
@@ -874,263 +882,263 @@ function skt_blocks_register_block_core_latest_posts2() {
 		'skt-blocks/post-carousel',
 		array(
 			'attributes'      => array(
-				'blockAlign'            => array(
+				'blockAlign'           => array(
 					'type'    => 'string',
 					'default' => 'left',
 				),
-				'columns'            => array(
+				'columns'              => array(
 					'type'    => 'number',
 					'default' => 2,
 				),
-                'block_id'            => array(
+				'block_id'             => array(
 					'type'    => 'string',
 					'default' => 1,
 				),
 
-				'tcolumns'           => array(
+				'tcolumns'             => array(
 					'type'    => 'number',
 					'default' => 1,
 				),
-				'mcolumns'           => array(
+				'mcolumns'             => array(
 					'type'    => 'number',
 					'default' => 1,
 				),
-				'pauseOnHover'       => array(
+				'pauseOnHover'         => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'infiniteLoop'       => array(
+				'infiniteLoop'         => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'transitionSpeed'    => array(
+				'transitionSpeed'      => array(
 					'type'    => 'number',
 					'default' => 500,
 				),
-				'autoplay'           => array(
+				'autoplay'             => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'autoplaySpeed'      => array(
+				'autoplaySpeed'        => array(
 					'type'    => 'number',
 					'default' => 2000,
 				),
-				'arrowDots'          => array(
+				'arrowDots'            => array(
 					'type'    => 'string',
 					'default' => 'arrows_dots',
 				),
-				'arrowSize'          => array(
+				'arrowSize'            => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-				'arrowBorderSize'    => array(
+				'arrowBorderSize'      => array(
 					'type'    => 'number',
 					'default' => 1,
 				),
-				'arrowBorderRadius'  => array(
+				'arrowBorderRadius'    => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
 
-				'categories'         => array(
+				'categories'           => array(
 					'type' => 'string',
 				),
-				'className'          => array(
+				'className'            => array(
 					'type' => 'string',
 				),
-				'postsToShow'        => array(
+				'postsToShow'          => array(
 					'type'    => 'number',
 					'default' => 6,
 				),
-				'equalHeight'    => array(
+				'equalHeight'          => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostDate'    => array(
+				'displayPostDate'      => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostComment'    => array(
+				'displayPostComment'   => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostTaxonomy'    => array(
+				'displayPostTaxonomy'  => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostExcerpt' => array(
+				'displayPostExcerpt'   => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostAuthor'  => array(
+				'displayPostAuthor'    => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostImage'   => array(
+				'displayPostImage'     => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostLink'    => array(
+				'displayPostLink'      => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostTitle'   => array(
+				'displayPostTitle'     => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'postTitleTag'       => array(
+				'postTitleTag'         => array(
 					'type'    => 'string',
 					'default' => 'h3',
 				),
-				'align'              => array(
+				'align'                => array(
 					'type'    => 'string',
 					'default' => 'center',
 				),
-				'order'              => array(
+				'order'                => array(
 					'type'    => 'string',
 					'default' => 'desc',
 				),
-				'orderBy'            => array(
+				'orderBy'              => array(
 					'type'    => 'string',
 					'default' => 'date',
 				),
-				'readMoreText'       => array(
+				'readMoreText'         => array(
 					'type'    => 'string',
 					'default' => 'Continue Reading',
 				),
-				'offset'             => array(
+				'offset'               => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'excerptLength'      => array(
+				'excerptLength'        => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-				'postType'           => array(
+				'postType'             => array(
 					'type'    => 'string',
 					'default' => 'post',
 				),
-				'sectionTag'         => array(
+				'sectionTag'           => array(
 					'type'    => 'string',
 					'default' => 'section',
 				),
-				'sectionTitle'       => array(
+				'sectionTitle'         => array(
 					'type' => 'string',
 				),
-				'sectionTitleTag'    => array(
+				'sectionTitleTag'      => array(
 					'type'    => 'string',
 					'default' => 'h2',
 				),
-				'imageSize'          => array(
+				'imageSize'            => array(
 					'type'    => 'string',
 					'default' => 'full',
 				),
-				'url'                => array(
+				'url'                  => array(
 					'type'      => 'string',
 					'source'    => 'attribute',
 					'selector'  => 'img',
 					'attribute' => 'src',
 				),
-				'id'                 => array(
+				'id'                   => array(
 					'type' => 'number',
 				),
-				'bgColor'            => array(
+				'bgColor'              => array(
 					'type'    => 'string',
 					'default' => '#ffffff',
 				),
-				'titleColor'          => array(
+				'titleColor'           => array(
 					'type'    => 'string',
 					'default' => '#333333',
 				),
-				'contentColor'          => array(
+				'contentColor'         => array(
 					'type'    => 'string',
 					'default' => '#333333',
 				),
-				'metaColor'          => array(
+				'metaColor'            => array(
 					'type'    => 'string',
 					'default' => '#333333',
 				),
-				'arrowDotsColor'          => array(
+				'arrowDotsColor'       => array(
 					'type'    => 'string',
 					'default' => '#333333',
 				),
-				'ctaColor'          => array(
+				'ctaColor'             => array(
 					'type'    => 'string',
 					'default' => '#ffffff',
 				),
-				'ctaBackColor'          => array(
+				'ctaBackColor'         => array(
 					'type'    => 'string',
 					'default' => '#333333',
 				),
-				'ctaHoverColor'          => array(
+				'ctaHoverColor'        => array(
 					'type'    => 'string',
 					'default' => '#ffffff',
 				),
-				'ctaHoverBackColor'          => array(
+				'ctaHoverBackColor'    => array(
 					'type'    => 'string',
 					'default' => '#444444',
 				),
-				'ctaBorderColor'          => array(
+				'ctaBorderColor'       => array(
 					'type'    => 'string',
-					'default'    => '',
+					'default' => '',
 				),
-				'ctaHoverBorderColor'          => array(
+				'ctaHoverBorderColor'  => array(
 					'type'    => 'string',
-					'default'    => '',
+					'default' => '',
 				),
-				'ctaBorderStyle'          => array(
+				'ctaBorderStyle'       => array(
 					'type'    => 'string',
 					'default' => 'none',
 				),
-				'ctaBorderRadius'     => array(
+				'ctaBorderRadius'      => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-                'ctaBorderWidth'     => array(
+				'ctaBorderWidth'       => array(
 					'type'    => 'number',
 					'default' => 2,
 				),
-                'ctaHpadding'     => array(
+				'ctaHpadding'          => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-                'ctaVpadding'     => array(
+				'ctaVpadding'          => array(
 					'type'    => 'number',
 					'default' => 15,
 				),
-                'contentPadding'     => array(
+				'contentPadding'       => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-                'contentPaddingMobile'     => array(
+				'contentPaddingMobile' => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-                'rowGap'     => array(
+				'rowGap'               => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-                'columnGap'     => array(
+				'columnGap'            => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-                'imageSpace'     => array(
-					'type'    => 'number',
+				'imageSpace'           => array(
+					'type' => 'number',
 				),
-                'titleSpace'     => array(
-					'type'    => 'number',
+				'titleSpace'           => array(
+					'type' => 'number',
 				),
-                'dateSpace'     => array(
+				'dateSpace'            => array(
 					'type'    => 'number',
-                    'default'    => 20,
+					'default' => 20,
 				),
-                'excerptSpace'     => array(
+				'excerptSpace'         => array(
 					'type'    => 'number',
-					'default'    => 20,
+					'default' => 20,
 				),
-                'ctaSpace'     => array(
+				'ctaSpace'             => array(
 					'type'    => 'number',
-					'default'    => 20,
+					'default' => 20,
 				),
 				// Responsive (tablet/mobile) spacing. Default unset = fall back to
 				// desktop via the CSS cascade. Content Padding mobile reuses the
@@ -1151,95 +1159,110 @@ function skt_blocks_register_block_core_latest_posts2() {
 				'ctaSpaceTablet'       => array( 'type' => 'number' ),
 				'ctaSpaceMobile'       => array( 'type' => 'number' ),
 				// Visibility.
-				'hideDesktop'          => array( 'type' => 'boolean', 'default' => false ),
-				'hideTablet'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideMobile'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'         => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'        => array( 'type' => 'boolean', 'default' => false ),
-                'titleFontSize'     => array(
-					'type'    => 'number',
-                    'default' => 20,
+				'hideDesktop'          => array(
+					'type'    => 'boolean',
+					'default' => false,
 				),
-                'titleFontSizeMobile'     => array(
-					'type'    => 'number',
-                    'default' => 20,
+				'hideTablet'           => array(
+					'type'    => 'boolean',
+					'default' => false,
 				),
-                'titleFontSizeTablet'     => array(
-					'type'    => 'number',
-                    'default' => 20,
+				'hideMobile'           => array(
+					'type'    => 'boolean',
+					'default' => false,
 				),
-                'titleFontWeight'     => array(
-					'type'    => 'number',
-                    'default' => 100,
+				'hideLoggedIn'         => array(
+					'type'    => 'boolean',
+					'default' => false,
 				),
-                'titleLineHeight'     => array(
-					'type'    => 'number',
-                    'default' => 1,
+				'hideLoggedOut'        => array(
+					'type'    => 'boolean',
+					'default' => false,
 				),
-                'metaFontSize'     => array(
+				'titleFontSize'        => array(
 					'type'    => 'number',
-                    'default' => 16,
+					'default' => 20,
 				),
-                'metaFontWeight'     => array(
+				'titleFontSizeMobile'  => array(
 					'type'    => 'number',
-                    'default' => 100,
+					'default' => 20,
 				),
-                'metaLineHeight'     => array(
+				'titleFontSizeTablet'  => array(
+					'type'    => 'number',
+					'default' => 20,
+				),
+				'titleFontWeight'      => array(
+					'type'    => 'number',
+					'default' => 100,
+				),
+				'titleLineHeight'      => array(
+					'type'    => 'number',
+					'default' => 1,
+				),
+				'metaFontSize'         => array(
+					'type'    => 'number',
+					'default' => 16,
+				),
+				'metaFontWeight'       => array(
+					'type'    => 'number',
+					'default' => 100,
+				),
+				'metaLineHeight'       => array(
 					'type'    => 'number',
 
-                    'default' => 1,
+					'default' => 1,
 				),
-                'excerptFontSize'     => array(
+				'excerptFontSize'      => array(
 					'type'    => 'number',
-                    'default' => 16,
+					'default' => 16,
 				),
-                'excerptFontWeight'     => array(
+				'excerptFontWeight'    => array(
 					'type'    => 'number',
-                    'default' => 100,
+					'default' => 100,
 				),
-                'excerptLineHeight'     => array(
+				'excerptLineHeight'    => array(
 					'type'    => 'number',
-                    'default' => 1,
+					'default' => 1,
 				),
-                'ctaFontSize'     => array(
+				'ctaFontSize'          => array(
 					'type'    => 'number',
-                    'default' => 16,
+					'default' => 16,
 				),
-                'ctaFontWeight'     => array(
+				'ctaFontWeight'        => array(
 					'type'    => 'number',
-                    'default' => 100,
+					'default' => 100,
 				),
-                'ctaLineHeight'     => array(
+				'ctaLineHeight'        => array(
 					'type'    => 'number',
-                    'default' => 1,
+					'default' => 1,
 				),
-                'opacity'     => array(
+				'opacity'              => array(
 					'type'    => 'number',
-                    'default' => 50,
+					'default' => 50,
 				),
-                'imagePosition'     => array(
+				'imagePosition'        => array(
 					'type'    => 'string',
-                    'default' => 'background',
+					'default' => 'background',
 				),
-                'titleFontFamily'     => array(
+				'titleFontFamily'      => array(
 					'type'    => 'string',
-                    'default' => '',
+					'default' => '',
 				),
-                'metaFontFamily'     => array(
+				'metaFontFamily'       => array(
 					'type'    => 'string',
-                    'default' => '',
+					'default' => '',
 				),
-                'excerptFontFamily'     => array(
+				'excerptFontFamily'    => array(
 					'type'    => 'string',
-                    'default' => '',
+					'default' => '',
 				),
-                'ctaFontFamily'     => array(
+				'ctaFontFamily'        => array(
 					'type'    => 'string',
-                    'default' => '',
+					'default' => '',
 				),
-                'buttonTarget'     => array(
+				'buttonTarget'         => array(
 					'type'    => 'boolean',
-                    'default' => false,
+					'default' => false,
 				),
 			),
 			'render_callback' => 'skt_blocks_render_block_core_latest_posts2',
@@ -1312,13 +1335,11 @@ add_action( 'rest_api_init', 'skt_blocks_register_rest_fields2' );
 /**
  * Get landscape featured image source for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_get_image_src_landscape2( $object, $field_name, $request ) {
+function skt_blocks_get_image_src_landscape2( $post_data ) {
 	$feat_img_array = wp_get_attachment_image_src(
-		$object['featured_media'],
+		$post_data['featured_media'],
 		'skt-blocks-block-post-carousel-landscape',
 		false
 	);
@@ -1328,13 +1349,11 @@ function skt_blocks_get_image_src_landscape2( $object, $field_name, $request ) {
 /**
  * Get square featured image source for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_get_image_src_square2( $object, $field_name, $request ) {
+function skt_blocks_get_image_src_square2( $post_data ) {
 	$feat_img_array = wp_get_attachment_image_src(
-		$object['featured_media'],
+		$post_data['featured_media'],
 		'skt-blocks-block-post-carousel-square',
 		false
 	);
@@ -1344,16 +1363,14 @@ function skt_blocks_get_image_src_square2( $object, $field_name, $request ) {
 /**
  * Get author info for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_get_author_info2( $object, $field_name, $request ) {
+function skt_blocks_get_author_info2( $post_data ) {
 	/* Get the author name */
-	$author_data['display_name'] = get_the_author_meta( 'display_name', $object['author'] );
+	$author_data['display_name'] = get_the_author_meta( 'display_name', $post_data['author'] );
 
 	/* Get the author link */
-	$author_data['author_link'] = get_author_posts_url( $object['author'] );
+	$author_data['author_link'] = get_author_posts_url( $post_data['author'] );
 
 	/* Return the author data */
 	return $author_data;
@@ -1362,27 +1379,22 @@ function skt_blocks_get_author_info2( $object, $field_name, $request ) {
 /**
  * Get post category info for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_get_post_category_info( $object, $field_name, $request ) {
+function skt_blocks_get_post_category_info( $post_data ) {
 
-    return get_the_category_list( esc_html__( ', ', 'skt-blocks' ), '', $object['id'] );
-
+	return get_the_category_list( esc_html__( ', ', 'skt-blocks' ), '', $post_data['id'] );
 }
 
 /**
  * Get comment number info for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_get_comments_info( $object, $field_name, $request ) {
+function skt_blocks_get_comments_info( $post_data ) {
 
-    $num = get_comments_number( $object['id'] );
+	$num = get_comments_number( $post_data['id'] );
 
-    /* translators: %d: number of comments */
-    return sprintf( _n( '%d comment', '%d comments', $num, 'skt-blocks' ), $num );
+	/* translators: %d: number of comments */
+	return sprintf( _n( '%d comment', '%d comments', $num, 'skt-blocks' ), $num );
 }

@@ -199,11 +199,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						' ' . $attr['gradientOverlayLocation1'] . '%,' . self::hex_to_rgb( $attr['gradientOverlayColor2'] ? $attr['gradientOverlayColor2'] : '#fff', $imgopacity ) .
 						' ' . $attr['gradientOverlayLocation2'] . '%)',
 				),
-				' .skt-blocks-block-column' => array(
+				' .skt-blocks-block-column'       => array(
 					'min-height'  => $column_height_style,
 					'align-items' => $attr['verticalAlign'],
 				),
-				' .skt-blocks-block-columns' => array(
+				' .skt-blocks-block-columns'      => array(
 					'padding-top'    => 999 !== $attr['topPadding'] && 10 === $attr['boxTopPadding'] ? self::get_css_value( $attr['topPadding'], 'px' ) : self::get_css_value( $attr['boxTopPadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-bottom' => 999 !== $attr['bottomPadding'] && 10 === $attr['boxBottomPadding'] ? self::get_css_value( $attr['bottomPadding'], 'px' ) : self::get_css_value( $attr['boxBottomPadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-left'   => 999 !== $attr['leftPadding'] && 10 === $attr['boxLeftPadding'] ? self::get_css_value( $attr['leftPadding'], 'px' ) : self::get_css_value( $attr['boxLeftPadding'], 'px' ), // For compatibility with v1.3.2.
@@ -308,7 +308,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-left'  => self::get_css_value( ( $attr['columnGap'] / 2 ), 'px' ),
 					'margin-right' => self::get_css_value( ( $attr['columnGap'] / 2 ), 'px' ),
 				),
-				' .skt-blocks-block-post-carousel-title' => array(
+				' .skt-blocks-block-post-carousel-title'   => array(
 					'font-family'   => $attr['titleFontFamily'],
 					'font-size'     => self::get_css_value( $attr['titleFontSize'], 'px' ),
 					'font-weight'   => $attr['titleFontWeight'],
@@ -319,7 +319,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-block-post-carousel-title a' => array(
 					'color' => $attr['titleColor'],
 				),
-				' .skt-blocks-block-post-carousel-byline' => array(
+				' .skt-blocks-block-post-carousel-byline'  => array(
 					'color'         => $attr['metaColor'],
 					'font-family'   => $attr['metaFontFamily'],
 					'font-size'     => self::get_css_value( $attr['metaFontSize'], 'px' ),
@@ -339,7 +339,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['excerptSpace'], 'px' ),
 
 				),
-				' .skt-blocks-block-post-carousel-date' => array(
+				' .skt-blocks-block-post-carousel-date'    => array(
 					'color' => $attr['metaColor'],
 				),
 				' .skt-blocks-block-post-carousel-author a' => array(
@@ -376,24 +376,24 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border-color'     => $attr['ctaHoverBorderColor'],
 					'background-image' => 'color' === $attr['buttonHbackgroundType'] ? 'none' : $pc_background_image_gradient,
 				),
-				' .slick-slide'                   => array(
+				' .slick-slide'                            => array(
 					'margin-bottom' => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
 				' .skt-blocks-block-post-carousel-text-wrap' => array(
 					'text-align' => $attr['blockAlign'],
 					'padding'    => self::get_css_value( $attr['contentPadding'], 'px' ),
 				),
-				' .skt-blocks-block-post-carousel-header' => array(
+				' .skt-blocks-block-post-carousel-header'  => array(
 					'text-align' => $attr['blockAlign'],
 				),
-				' .skt-blocks-post-carousel-inner' => array(
+				' .skt-blocks-post-carousel-inner'         => array(
 					'background-color' => $attr['bgColor'],
 					'height'           => $inner_height,
 				),
 				' .skt-blocks-block-post-carousel-image-background img' => array(
 					'opacity' => $imgopacity,
 				),
-				' ul.slick-dots li button:before' => array(
+				' ul.slick-dots li button:before'          => array(
 					'color' => $attr['arrowDotsColor'],
 				),
 				' ul.slick-dots li.slick-active button:before' => array(
@@ -405,10 +405,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-block-post-carousel-text-wrap' => array(
 					'padding' => self::get_css_value( $attr['contentPaddingMobile'], 'px' ),
 				),
-				' .skt-blocks-block-post-carousel-title' => array(
+				' .skt-blocks-block-post-carousel-title'   => array(
 					'font-size' => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-block-post-carousel-byline' => array(
+				' .skt-blocks-block-post-carousel-byline'  => array(
 					'font-size' => self::get_css_value( $attr['metaFontSizeMobile'], 'px' ),
 				),
 				' .skt-blocks-block-post-carousel-excerpt' => array(
@@ -433,10 +433,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-block-post-carousel-text-wrap' => array(
 					'padding' => self::get_css_value( $attr['contentPaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-block-post-carousel-title' => array(
+				' .skt-blocks-block-post-carousel-title'   => array(
 					'font-size' => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-block-post-carousel-byline' => array(
+				' .skt-blocks-block-post-carousel-byline'  => array(
 					'font-size' => self::get_css_value( $attr['metaFontSizeTablet'], 'px' ),
 				),
 				' .skt-blocks-block-post-carousel-excerpt' => array(
@@ -554,11 +554,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' .skt-blocks-post-grid-items' => array(
+				' .skt-blocks-post-grid-items'             => array(
 					'grid-column-gap' => self::get_css_value( $column_gap, 'px' ),
 					'grid-row-gap'    => self::get_css_value( $row_gap, 'px' ),
 				),
-				' article'                     => array(
+				' article'                                 => array(
 					'background-color' => $attr['bgColor'] . ' !important',
 					'border-style'     => $attr['blockBorderStyle'],
 					'border-color'     => $attr['blockBorderColor'],
@@ -569,13 +569,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding'          => self::get_css_value( $boxed_content_padding, 'px' ),
 
 				),
-				' article:hover'               => array(
+				' article:hover'                           => array(
 					'box-shadow' => self::get_css_value( $attr['hoverboxShadowHOffset'], 'px' ) . ' ' . self::get_css_value( $attr['hoverboxShadowVOffset'], 'px' ) . ' ' . self::get_css_value( $attr['hoverboxShadowBlur'], 'px' ) . ' ' . self::get_css_value( $attr['hoverboxShadowSpread'], 'px' ) . ' ' . $attr['hoverboxShadowColor'] . ' ' . $hoverbox_shadow_position_css,
 				),
-				' .skt-blocks-post-grid-items article' => array(
+				' .skt-blocks-post-grid-items article'     => array(
 					'padding' => self::get_css_value( $boxed_content_padding, 'px' ),
 				),
-				' .skt-blocks-block-post-grid-text' => array(
+				' .skt-blocks-block-post-grid-text'        => array(
 					'padding'    => self::get_css_value( $content_padding, 'px' ),
 					'text-align' => $attr['textAlignment'],
 					'display'    => 'block',
@@ -594,7 +594,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' header .skt-blocks-block-post-grid-title a:hover' => array(
 					'color' => $attr['titleHoverColor'],
 				),
-				' .skt-blocks-block-post-grid-byline' => array(
+				' .skt-blocks-block-post-grid-byline'      => array(
 					'color'          => $attr['metaColor'],
 					'font-family'    => $attr['metaFontFamily'],
 					'font-size'      => self::get_css_value( $attr['metaFontSize'], 'px' ),
@@ -612,36 +612,36 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'text-transform' => $attr['excerptTextTransform'],
 					'margin-bottom'  => self::get_css_value( $attr['excerptBottomSpacing'], 'px' ),
 				),
-				' .skt-blocks-block-post-grid-more-link' => $link_styles,
+				' .skt-blocks-block-post-grid-more-link'   => $link_styles,
 				' .skt-blocks-block-post-grid-more-link:hover' => array(
 					'color'           => $attr['readMoreHoverColor'],
 					'text-decoration' => 'none',
 				),
-				' .read-more a'                => $link_styles,
-				' .skt-blocks-post-grid-item' => array(
+				' .read-more a'                            => $link_styles,
+				' .skt-blocks-post-grid-item'              => array(
 					'margin-bottom' => 0,
 				),
 				' .is-list .skt-blocks-post-grid-item:not(:last-child)' => array(
 					'margin-bottom' => self::get_css_value( $row_gap, 'px' ),
 				),
-				' .is-list article:last-child' => array(
+				' .is-list article:last-child'             => array(
 					'margin-bottom' => 0,
 				),
-				' .skt-blocks-block-post-grid-image' => array(
+				' .skt-blocks-block-post-grid-image'       => array(
 					'width' => 'fit-content',
 				),
-				' .skt-blocks-block-post-grid-image img' => array(
+				' .skt-blocks-block-post-grid-image img'   => array(
 					'border-radius' => self::get_css_value( $attr['imageBorderRadius'], 'px' ),
 					'object-fit'    => 'cover',
 					'height'        => '100%',
 					'margin-bottom' => self::get_css_value( $attr['imageBottomSpacing'], 'px' ),
 				),
-				' .skt-blocks-block-post-grid-image a' => array(
+				' .skt-blocks-block-post-grid-image a'     => array(
 					'display' => 'block',
 					'width'   => 'list' === $attr['postLayout'] ? self::get_css_value( $attr['imageWidth'], 'px' ) : null,
 					'height'  => 'list' === $attr['postLayout'] ? self::get_css_value( $attr['imageHeight'], 'px' ) : null,
 				),
-				' .skt-blocks-post-pagination-wrap > *' => array(
+				' .skt-blocks-post-pagination-wrap > *'    => array(
 					'border-width'     => self::get_css_value( $attr['paginationBorderWidth'], 'px' ),
 					'border-color'     => $attr['paginationBorderColor'],
 					'border-style'     => ' solid ',
@@ -661,7 +661,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-color' => $pagination_background_active,
 					'color'            => $attr['paginationTextActiveColor'] . ' !important',
 				),
-				' .skt-blocks-post-pagination-wrap' => array(
+				' .skt-blocks-post-pagination-wrap'        => array(
 					'text-align' => $attr['paginationAlignment'],
 					'margin-top' => self::get_css_value( $attr['paginationSpacing'], 'px' ),
 				),
@@ -673,7 +673,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				$grid_template_columns = '1fr';
 			}
 			$mobile_content_padding = '0';
-			if ( 'boxed' === $attr['layout'] && $attr['contentPaddingMobile'] || $attr['mobileContentPadding'] ) { // For compatibility with v1.3.2.
+			if ( ( 'boxed' === $attr['layout'] && $attr['contentPaddingMobile'] ) || $attr['mobileContentPadding'] ) { // For compatibility with v1.3.2.
 				$mobile_content_padding = ( 999 !== $attr['mobileContentPadding'] && 10 === $attr['contentPaddingMobile'] ) ? $attr['mobileContentPadding'] : $attr['contentPaddingMobile']; // For compatibility with v1.3.2.
 			}
 			$tablet_content_padding = '0';
@@ -688,14 +688,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['titleBottomSpacingMobile'], 'px' ),
 				),
-				' .skt-blocks-post-grid-items article' => array(
+				' .skt-blocks-post-grid-items article'   => array(
 					'padding'    => self::get_css_value( $mobile_content_padding, 'px' ) . ' !important',
 					'text-align' => $attr['textAlignment'],
 				),
-				' .is-list article' => array(
+				' .is-list article'                      => array(
 					'grid-template-columns' => $grid_template_columns,
 				),
-				' .skt-blocks-post-grid-items' => array(
+				' .skt-blocks-post-grid-items'           => array(
 					'grid-column-gap' => self::get_css_value( $column_gap_mobile, 'px' ),
 					'grid-row-gap'    => self::get_css_value( $row_gap_mobile, 'px' ),
 				),
@@ -703,14 +703,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['excerptBottomSpacingMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['excerptFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-block-post-grid-byline' => array(
+				' .skt-blocks-block-post-grid-byline'    => array(
 					'font-size'     => self::get_css_value( $attr['metaFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['metaBottomSpacingMobile'], 'px' ),
 				),
 				' .skt-blocks-block-post-grid-more-link' => array(
 					'font-size' => self::get_css_value( $attr['continueFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-block-post-grid-image a' => array(
+				' .skt-blocks-block-post-grid-image a'   => array(
 					'width'  => 'list' === $attr['postLayout'] ? self::get_css_value( $attr['imageWidthMobile'], 'px' ) : null,
 					'height' => 'list' === $attr['postLayout'] ? self::get_css_value( $attr['imageHeightMobile'], 'px' ) : null,
 				),
@@ -724,25 +724,25 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['titleBottomSpacingTablet'], 'px' ),
 				),
-				' .skt-blocks-post-grid-items' => array(
+				' .skt-blocks-post-grid-items'           => array(
 					'grid-column-gap' => self::get_css_value( $column_gap_tablet, 'px' ),
 					'grid-row-gap'    => self::get_css_value( $row_gap_tablet, 'px' ),
 				),
-				' .skt-blocks-post-grid-items article' => array(
+				' .skt-blocks-post-grid-items article'   => array(
 					'padding' => self::get_css_value( $tablet_content_padding, 'px' ) . ' !important',
 				),
 				' .skt-blocks-block-post-grid-text .skt-blocks-block-post-grid-excerpt' => array(
 					'margin-bottom' => self::get_css_value( $attr['excerptBottomSpacingTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['excerptFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-block-post-grid-byline' => array(
+				' .skt-blocks-block-post-grid-byline'    => array(
 					'font-size'     => self::get_css_value( $attr['metaFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['metaBottomSpacingTablet'], 'px' ),
 				),
 				' .skt-blocks-block-post-grid-more-link' => array(
 					'font-size' => self::get_css_value( $attr['continueFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-block-post-grid-image a' => array(
+				' .skt-blocks-block-post-grid-image a'   => array(
 					'width'  => 'list' === $attr['postLayout'] ? self::get_css_value( $attr['imageWidthTablet'], 'px' ) : null,
 					'height' => 'list' === $attr['postLayout'] ? self::get_css_value( $attr['imageHeightTablet'], 'px' ) : null,
 				),
@@ -797,7 +797,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'height' => self::get_css_value( $attr['iconsize'], 'px' ),
 					'fill'   => $attr['icon_color'],
 				),
-				' .responsive-count-item'           => array(
+				' .responsive-count-item'            => array(
 					'background-color' => self::hex_to_rgb( $attr['itemBackgroundColor'], $imgopacity ),
 					'border-width'     => self::get_css_value( $attr['blockBorderWidth'], 'px' ),
 					'border-color'     => $attr['blockBorderColor'],
@@ -807,7 +807,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-count-up__source-wrap' => array(
 					'margin-bottom' => self::get_css_value( $attr['iconSpacing'], 'px' ),
 				),
-				' .responsive-count-item__title'    => array(
+				' .responsive-count-item__title'     => array(
 					'color'         => $attr['titleColor'],
 					'line-height'   => $attr['headingLineHeight'],
 					'font-size'     => self::get_css_value( $attr['headingFontSize'], 'px' ),
@@ -823,7 +823,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-family'   => $attr['dateFontFamily'],
 					'margin-bottom' => self::get_css_value( $attr['numSpace'], 'px' ),
 				),
-				' .responsive-count-item__features' => array(
+				' .responsive-count-item__features'  => array(
 					'color'         => $attr['textColor'],
 					'line-height'   => $attr['contentLineHeight'],
 					'font-weight'   => $attr['contentFontWeight'],
@@ -841,22 +841,19 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['dateFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['numSpaceMobile'], 'px' ),
 				),
-				' .responsive-count-item__features' => array(
+				' .responsive-count-item__features'  => array(
 					'font-size'     => self::get_css_value( $attr['contentFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['contentSpaceMobile'], 'px' ),
 				),
 				' .skt-blocks-count-up__source-wrap' => array(
 					'margin-bottom' => self::get_css_value( $attr['iconSpacingMobile'], 'px' ),
 				),
-				' .responsive-count-item__title'    => array(
+				' .responsive-count-item__title'     => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceMobile'], 'px' ),
 				),
 			);
 
 			$tablet_selectors = array(
-				'.responsive-count__inner .responsive-count-item__title' => array(
-					'font-size' => self::get_css_value( $attr['headingFontSize'], 'px' ),
-				),
 				'.responsive-count__inner .responsive-count-item__title' => array(
 					'font-size' => self::get_css_value( $attr['headingFontSizeTablet'], 'px' ),
 				),
@@ -864,14 +861,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['dateFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['numSpaceTablet'], 'px' ),
 				),
-				' .responsive-count-item__features' => array(
+				' .responsive-count-item__features'  => array(
 					'font-size'     => self::get_css_value( $attr['contentFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['contentSpaceTablet'], 'px' ),
 				),
 				' .skt-blocks-count-up__source-wrap' => array(
 					'margin-bottom' => self::get_css_value( $attr['iconSpacingTablet'], 'px' ),
 				),
-				' .responsive-count-item__title'    => array(
+				' .responsive-count-item__title'     => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceTablet'], 'px' ),
 				),
 			);
@@ -926,10 +923,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' ' => array(
+				' '                                  => array(
 					'background-color' =>
 						'color' === $attr['backgroundType']
-						? self::hex_to_rgb( $attr['backgroundColor'], $imgopacity ) : '',
+						? self::hex_to_rgb( $attr['backgroundColor'], $imgopacity )
+						: null,
 					'color'            => $attr['quoteTextColor'],
 					'border-color'     => 'empty' !== $attr['borderColor'] && '' === $attr['blockBorderColor'] ? $attr['borderColor'] : $attr['blockBorderColor'], // For compatibility with v1.3.2.
 					'border-style'     => 'empty' !== $attr['borderStyle'] && 'none' === $attr['blockBorderStyle'] ? $attr['borderStyle'] : $attr['blockBorderStyle'], // For compatibility with v1.3.2.
@@ -953,10 +951,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-right'    => 999 !== $attr['rightPadding'] && 60 === $attr['blockRightPadding'] ? self::get_css_value( $attr['rightPadding'], 'px' ) : self::get_css_value( $attr['blockRightPadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-top'      => 999 !== $attr['topPadding'] && 70 === $attr['blockTopPadding'] ? self::get_css_value( $attr['topPadding'], 'px' ) : self::get_css_value( $attr['blockTopPadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-bottom'   => 999 !== $attr['bottomPadding'] && 70 === $attr['blockBottomPadding'] ? self::get_css_value( $attr['bottomPadding'], 'px' ) : self::get_css_value( $attr['blockBottomPadding'], 'px' ), // For compatibility with v1.3.2.
-					'background-color' =>
-						'color' === $attr['backgroundType']
-						? self::hex_to_rgb( $attr['backgroundColor'], $imgopacity )
-						: null,
 					'background-image' =>
 						'gradient' === $attr['backgroundType']
 						? 'linear-gradient(' .
@@ -968,7 +962,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 							')'
 						: null,
 				),
-				' .skt-blocks-section__video-wrap' => array(
+				' .skt-blocks-section__video-wrap'   => array(
 					'opacity' => $imgopacity,
 				),
 				' .skt-blocks-section-background-image-wrap .skt-blocks-section-background-image' => array(
@@ -1000,7 +994,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 
 			);
 			$mobile_selectors = array(
-				' ' => array(
+				' '                                  => array(
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ) . '!important',
 					'padding-right'  => self::get_css_value( $attr['blockRightPaddingMobile'], 'px' ) . '!important',
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ) . '!important',
@@ -1018,7 +1012,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                                  => array(
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ) . '!important',
 					'padding-right'  => self::get_css_value( $attr['blockRightPaddingTablet'], 'px' ) . '!important',
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ) . '!important',
@@ -1062,7 +1056,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$tablet_selectors = array();
 
 			$selectors        = array(
-				' ' => array(
+				' '                          => array(
 					'color' => $attr['spacerDividerColor'],
 				),
 				' .skt-blocks-spacer-handle' => array(
@@ -1226,7 +1220,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'blockBorderStyle'            => 'none',
 				'blockBorderColor'            => '#333',
 				'pageLimit'                   => '10',
-				'taxonomyType'                => 'category',
 				'postGridBlockId'             => '',
 				'boxShadowColor'              => '',
 				'boxShadowHOffset'            => '0',
@@ -1420,20 +1413,20 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				')';
 
 			$selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'margin-top'    => self::get_css_value( ( $attr['marginV'] ), 'px' ),
 					'margin-bottom' => self::get_css_value( ( $attr['marginV'] ), 'px' ),
 					'margin-left'   => self::get_css_value( ( $attr['marginH'] ), 'px' ),
 					'margin-right'  => self::get_css_value( ( $attr['marginH'] ), 'px' ),
 				),
-				' .skt-blocks-icon svg' => array(
+				' .skt-blocks-icon svg'                   => array(
 					'width'        => self::get_css_value( ( $attr['iconSize'] ), $attr['iconSizeType'] ),
 					'height'       => self::get_css_value( ( $attr['iconSize'] ), $attr['iconSizeType'] ),
 					'font-size'    => self::get_css_value( ( $attr['iconSize'] ), $attr['iconSizeType'] ),
 					'fill'         => $icon_color,
 					'margin-right' => '10px',
 				),
-				' .skt-blocks-icon-active svg' => array(
+				' .skt-blocks-icon-active svg'            => array(
 					'width'        => self::get_css_value( ( $attr['iconSize'] ), $attr['iconSizeType'] ),
 					'height'       => self::get_css_value( ( $attr['iconSize'] ), $attr['iconSizeType'] ),
 					'font-size'    => self::get_css_value( ( $attr['iconSize'] ), $attr['iconSizeType'] ),
@@ -1447,13 +1440,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'grid-column-gap' => self::get_css_value( ( $attr['columnsGap'] ), 'px' ),
 					'grid-row-gap'    => self::get_css_value( ( $attr['rowsGap'] ), 'px' ),
 				),
-				' .skt-blocks-accordion-titles-button' => array(
-					'padding-top'    => self::get_css_value( ( $attr['vtitlePaddingDesktop'] ), $attr['titlePaddingTypeDesktop'] ),
-					'padding-bottom' => self::get_css_value( ( $attr['titleBottomPaddingDesktop'] ), $attr['titlePaddingTypeDesktop'] ),
-					'padding-right'  => self::get_css_value( ( $attr['htitlePaddingDesktop'] ), $attr['titlePaddingTypeDesktop'] ),
-					'padding-left'   => self::get_css_value( ( $attr['titleLeftPaddingDesktop'] ), $attr['titlePaddingTypeDesktop'] ),
+				' .skt-blocks-accordion-titles-button'    => array(
+					'background-image' => $title_gradient,
 				),
-				' .skt-blocks-accordion-content span' => array(
+				' .skt-blocks-accordion-content span'     => array(
 					'margin-top'    => self::get_css_value( ( $attr['vcontentPaddingDesktop'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-bottom' => self::get_css_value( ( $attr['vcontentPaddingDesktop'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-right'  => self::get_css_value( ( $attr['hcontentPaddingDesktop'] ), $attr['contentPaddingTypeDesktop'] ),
@@ -1461,9 +1451,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				),
 				' .skt-blocks-accordion-item .skt-blocks-accordion-titles-button.skt-blocks-accordion-titles' => array(
 					'flex-direction' => $attr['iconAlign'],
-				),
-				' .skt-blocks-accordion-titles-button' => array(
-					'background-image' => $title_gradient,
 				),
 				' .skt-blocks-accordion-titles-button .skt-blocks-title' => array(
 					'font-family' => $attr['titleFontFamily'],
@@ -1490,30 +1477,30 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 
 			);
 			$mobile_selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'margin-top'    => self::get_css_value( ( $attr['marginVMobile'] ), 'px' ) . ' !important',
 					'margin-bottom' => self::get_css_value( ( $attr['marginVMobile'] ), 'px' ) . ' !important',
 					'margin-left'   => self::get_css_value( ( $attr['marginHMobile'] ), 'px' ),
 					'margin-right'  => self::get_css_value( ( $attr['marginHMobile'] ), 'px' ),
 				),
-				' .skt-blocks-accordion-titles-button' => array(
+				' .skt-blocks-accordion-titles-button'    => array(
 					'padding-top'    => self::get_css_value( ( $attr['vtitlePaddingMobile'] ), $attr['titlePaddingTypeDesktop'] ),
 					'padding-bottom' => self::get_css_value( ( $attr['titleBottomPaddingMobile'] ), $attr['titlePaddingTypeDesktop'] ),
 					'padding-right'  => self::get_css_value( ( $attr['htitlePaddingMobile'] ), $attr['titlePaddingTypeDesktop'] ),
 					'padding-left'   => self::get_css_value( ( $attr['titleLeftPaddingMobile'] ), $attr['titlePaddingTypeDesktop'] ),
 				),
-				' .skt-blocks-accordion-content span' => array(
+				' .skt-blocks-accordion-content span'     => array(
 					'margin-top'    => self::get_css_value( ( $attr['vcontentPaddingMobile'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-bottom' => self::get_css_value( ( $attr['vcontentPaddingMobile'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-right'  => self::get_css_value( ( $attr['hcontentPaddingMobile'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-left'   => self::get_css_value( ( $attr['hcontentPaddingMobile'] ), $attr['contentPaddingTypeDesktop'] ),
 				),
-				' .skt-blocks-icon svg' => array(
+				' .skt-blocks-icon svg'                   => array(
 					'width'     => self::get_css_value( ( $attr['iconSizeMobile'] ), $attr['iconSizeType'] ),
 					'height'    => self::get_css_value( ( $attr['iconSizeMobile'] ), $attr['iconSizeType'] ),
 					'font-size' => self::get_css_value( ( $attr['iconSizeMobile'] ), $attr['iconSizeType'] ),
 				),
-				' .skt-blocks-icon-active svg' => array(
+				' .skt-blocks-icon-active svg'            => array(
 					'width'     => self::get_css_value( ( $attr['iconSizeMobile'] ), $attr['iconSizeType'] ),
 					'height'    => self::get_css_value( ( $attr['iconSizeMobile'] ), $attr['iconSizeType'] ),
 					'font-size' => self::get_css_value( ( $attr['iconSizeMobile'] ), $attr['iconSizeType'] ),
@@ -1534,30 +1521,30 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'margin-top'    => self::get_css_value( ( $attr['marginVTablet'] ), 'px' ) . ' !important',
 					'margin-bottom' => self::get_css_value( ( $attr['marginVTablet'] ), 'px' ) . ' !important',
 					'margin-left'   => self::get_css_value( ( $attr['marginHTablet'] ), 'px' ),
 					'margin-right'  => self::get_css_value( ( $attr['marginHTablet'] ), 'px' ),
 				),
-				' .skt-blocks-accordion-titles-button' => array(
+				' .skt-blocks-accordion-titles-button'    => array(
 					'padding-top'    => self::get_css_value( ( $attr['vtitlePaddingTablet'] ), $attr['titlePaddingTypeDesktop'] ),
 					'padding-bottom' => self::get_css_value( ( $attr['titleBottomPaddingTablet'] ), $attr['titlePaddingTypeDesktop'] ),
 					'padding-right'  => self::get_css_value( ( $attr['htitlePaddingTablet'] ), $attr['titlePaddingTypeDesktop'] ),
 					'padding-left'   => self::get_css_value( ( $attr['titleLeftPaddingTablet'] ), $attr['titlePaddingTypeDesktop'] ),
 				),
-				' .skt-blocks-accordion-content span' => array(
+				' .skt-blocks-accordion-content span'     => array(
 					'margin-top'    => self::get_css_value( ( $attr['vcontentPaddingTablet'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-bottom' => self::get_css_value( ( $attr['vcontentPaddingTablet'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-right'  => self::get_css_value( ( $attr['hcontentPaddingTablet'] ), $attr['contentPaddingTypeDesktop'] ),
 					'margin-left'   => self::get_css_value( ( $attr['hcontentPaddingTablet'] ), $attr['contentPaddingTypeDesktop'] ),
 				),
-				' .skt-blocks-icon svg' => array(
+				' .skt-blocks-icon svg'                   => array(
 					'width'     => self::get_css_value( ( $attr['iconSizeTablet'] ), $attr['iconSizeType'] ),
 					'height'    => self::get_css_value( ( $attr['iconSizeTablet'] ), $attr['iconSizeType'] ),
 					'font-size' => self::get_css_value( ( $attr['iconSizeTablet'] ), $attr['iconSizeType'] ),
 				),
-				' .skt-blocks-icon-active svg' => array(
+				' .skt-blocks-icon-active svg'            => array(
 					'width'     => self::get_css_value( ( $attr['iconSizeTablet'] ), $attr['iconSizeType'] ),
 					'height'    => self::get_css_value( ( $attr['iconSizeTablet'] ), $attr['iconSizeType'] ),
 					'font-size' => self::get_css_value( ( $attr['iconSizeTablet'] ), $attr['iconSizeType'] ),
@@ -1754,7 +1741,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				$box_shadow_position_css = '';
 			}
 			$selectors = array(
-				' ' => array(
+				' '                                   => array(
 					'border-color'  => 'empty' !== $attr['borderColor'] && 'black' === $attr['blockBorderColor'] ? $attr['borderColor'] : $attr['blockBorderColor'], // For compatibility with v1.3.2.
 					'border-style'  => 'empty' !== $attr['borderStyle'] && 'solid' === $attr['blockBorderStyle'] ? $attr['borderStyle'] : $attr['blockBorderStyle'], // For compatibility with v1.3.2.
 					'border-width'  => 999 !== $attr['borderWidth'] && 1 === $attr['blockBorderWidth'] ? self::get_css_value( $attr['borderWidth'], 'px' ) : self::get_css_value( $attr['blockBorderWidth'], 'px' ), // For compatibility with v1.3.2.
@@ -2004,10 +1991,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				);
 			}
 			$selectors = array(
-				'' => array(
+				''                                => array(
 					'width' => $column_width,
 				),
-				' .skt-blocks-block-column' => array_merge(
+				' .skt-blocks-block-column'       => array_merge(
 					array(
 						'padding-left'     => self::get_css_value( $attr['leftPadding'], 'px' ),
 						'padding-right'    => self::get_css_value( $attr['rightPadding'], 'px' ),
@@ -2576,7 +2563,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-image' => 'color' === $attr['buttonHbackgroundType'] ? 'none' : $updated_button_background_color,
 				),
 
-				' .skt-blocks-cta-link-text' => array(
+				' .skt-blocks-cta-link-text'            => array(
 					'color'       => 'empty' !== $attr['buttonTextColor'] && '#fff' === $attr['ctaColor'] ? $attr['buttonTextColor'] : $attr['ctaColor'], // For compatibility with v1.3.2.
 					'font-family' => $attr['buttonTextFontFamily'],
 					'font-size'   => self::get_css_value( $attr['buttonTextFontSize'], 'px' ),
@@ -2584,15 +2571,15 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'line-height' => $attr['buttonTextLineHeight'],
 				),
 
-				' .skt-blocks-cta-link-text:hover' => array(
+				' .skt-blocks-cta-link-text:hover'      => array(
 					'color' => 'empty' !== $attr['hbuttonTextColor'] && '#e6f2ff' === $attr['ctaHoverColor'] ? $attr['hbuttonTextColor'] : $attr['ctaHoverColor'], // For compatibility with v1.3.2.
 				),
 
-				' .skt-blocks-cta-button__icon svg' => array(
+				' .skt-blocks-cta-button__icon svg'     => array(
 					'fill' => $attr['icon_color'],
 				),
 
-				' .skt-blocks-cta-title' => array(
+				' .skt-blocks-cta-title'                => array(
 					'font-size'     => self::get_css_value( $attr['ctaTitleFontSize'], 'px' ),
 					'color'         => $attr['ctaTextColor'],
 					'line-height'   => 999 !== $attr['headingLineHeight'] && 1.8 === $attr['ctaTitleLineHeight'] ? $attr['headingLineHeight'] : $attr['ctaTitleLineHeight'], // For compatibility with v1.3.2.
@@ -2601,7 +2588,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['titleSpace'], 'px' ),
 				),
 
-				'' => array(
+				''                                      => array(
 					'background-color' => $updated_background_color,
 					'background-image' => $updated_background_type,
 					'border-radius'    => self::get_css_value( $attr['borderRadius'], 'px' ),
@@ -2623,7 +2610,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-right'    => 999 !== $attr['rightPadding'] && 20 === $attr['blockRightPadding'] ? self::get_css_value( $attr['rightPadding'], 'px' ) : self::get_css_value( $attr['blockRightPadding'], 'px' ), // For compatibility with v1.3.2.
 				),
 
-				' .skt-blocks-cta-image' => array(
+				' .skt-blocks-cta-image'                => array(
 					'background-image'    => 'empty' !== $attr['imgURL'] && '' === $attr['backgroundImage'] ? $attr['imgURL'] : ( $attr['backgroundImage'] ? 'url(' . $attr['backgroundImage'] . ')' : null ), // For compatibility with v1.3.2.
 					'height'              => 100 . '%',
 					'background-position' => 'empty' !== $attr['imagePosition'] && 'center center' === $attr['backgroundImagePosition'] ? $attr['imagePosition'] : $attr['backgroundImagePosition'], // For compatibility with v1.3.2.
@@ -2632,7 +2619,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border-radius'       => self::get_css_value( $attr['borderRadius'], 'px' ),
 				),
 
-				' .skt-blocks-cta-text' => array(
+				' .skt-blocks-cta-text'                 => array(
 					'color'         => $attr['ctaTextColor'],
 					'font-size'     => self::get_css_value( $attr['ctaTextFontSize'], 'px' ),
 					'font-family'   => $attr['ctaTextFontFamily'],
@@ -2641,9 +2628,9 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['subtitleSpace'], 'px' ),
 				),
 
-				' .skt-blocks-cta-button-wrapper' => array(
+				' .skt-blocks-cta-button-wrapper'       => array(
 					'color'            => $attr['ctaColor'],
-					'background-color' => $attr['ctaBackColor'],
+					'background-color' => $updated_button_background_color,
 					'padding-top'      => 999 !== $attr['buttonvPadding'] && 10 === $attr['ctaVpadding'] ? self::get_css_value( $attr['buttonvPadding'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-bottom'   => 999 !== $attr['buttonvPadding'] && 10 === $attr['ctaVpadding'] ? self::get_css_value( $attr['buttonvPadding'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-left'     => 999 !== $attr['buttonhPadding'] && 14 === $attr['ctaHpadding'] ? self::get_css_value( $attr['buttonhPadding'], 'px' ) : self::get_css_value( $attr['ctaHpadding'], 'px' ), // For compatibility with v1.3.2.
@@ -2653,14 +2640,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-image' => $updated_button_background_type,
 					'margin-bottom'    => self::get_css_value( $attr['buttonSpace'], 'px' ),
 					'border-color'     => 'empty' !== $attr['buttonborderColor'] && '' === $attr['ctaBorderColor'] ? $attr['buttonborderColor'] : $attr['ctaBorderColor'], // For compatibility with v1.3.2.
-					'background-color' => $updated_button_background_color,
 					'border-radius'    => self::get_css_value( $attr['ctaBorderRadius'], 'px' ),
 				),
 
-				' .skt-blocks-cta-button__icon' => array(
+				' .skt-blocks-cta-button__icon'         => array(
 					'margin' => $cta_icon_margin,
 				),
-				' .skt-blocks-cta-button' => array(
+				' .skt-blocks-cta-button'               => array(
 					'font-family' => $attr['buttonTextFontFamily'],
 					'font-size'   => self::get_css_value( $attr['buttonTextFontSize'], 'px' ),
 					'font-weight' => $attr['buttonTextFontWeight'],
@@ -2669,20 +2655,20 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 
 			);
 			$mobile_selectors = array(
-				' h2.skt-blocks-cta-title' => array(
+				' h2.skt-blocks-cta-title'        => array(
 					'font-size' => self::get_css_value( $attr['ctaTitleFontSizeMobile'], 'px' ),
 				),
-				'' => array(
+				''                                => array(
 					$box_shadow_position_css,
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingMobile'], 'px' ),
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['blockRightPaddingMobile'], 'px' ),
 				),
-				' .skt-blocks-cta-title' => array(
+				' .skt-blocks-cta-title'          => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-cta-text' => array(
+				' .skt-blocks-cta-text'           => array(
 					'margin-bottom' => self::get_css_value( $attr['subtitleSpaceMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['ctaTextFontSizeMobile'], 'px' ),
 				),
@@ -2693,29 +2679,29 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['ctaHpaddingMobile'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['ctaHpaddingMobile'], 'px' ),
 				),
-				' .skt-blocks-cta-button' => array(
+				' .skt-blocks-cta-button'         => array(
 					'font-size' => self::get_css_value( $attr['buttonTextFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-cta-link-text' => array(
+				' .skt-blocks-cta-link-text'      => array(
 					'font-size' => self::get_css_value( $attr['buttonTextFontSizeMobile'], 'px' ),
 				),
 			);
 
 			$tablet_selectors = array(
-				' h2.skt-blocks-cta-title' => array(
+				' h2.skt-blocks-cta-title'        => array(
 					'font-size' => self::get_css_value( $attr['ctaTitleFontSizeTablet'], 'px' ),
 				),
-				'' => array(
+				''                                => array(
 					$box_shadow_position_css,
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingTablet'], 'px' ),
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['blockRightPaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-cta-title' => array(
+				' .skt-blocks-cta-title'          => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-cta-text' => array(
+				' .skt-blocks-cta-text'           => array(
 					'margin-bottom' => self::get_css_value( $attr['subtitleSpaceTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['ctaTextFontSizeTablet'], 'px' ),
 				),
@@ -2726,10 +2712,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['ctaHpaddingTablet'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['ctaHpaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-cta-button' => array(
+				' .skt-blocks-cta-button'         => array(
 					'font-size' => self::get_css_value( $attr['buttonTextFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-cta-link-text' => array(
+				' .skt-blocks-cta-link-text'      => array(
 					'font-size' => self::get_css_value( $attr['buttonTextFontSizeTablet'], 'px' ),
 				),
 			);
@@ -2956,13 +2942,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-color' => $updated_button_color,
 				),
 
-				' .skt-blocks-card-button-inner:hover' => array(
+				' .skt-blocks-card-button-inner:hover'     => array(
 					'background-color' => $updated_buttonh_color,
 					'border-color'     => $attr['ctaHoverBorderColor'],
 					'background-image' => 'color' === $attr['buttonHbackgroundType'] ? 'none' : $updated_button_background_color,
 				),
 
-				''                    => array(
+				''                                         => array(
 					'margin-bottom' => self::get_css_value( $attr['blockbotmargin'], 'px' ) . ' !important',
 					'margin-top'    => self::get_css_value( $attr['blockmargin'], 'px' ) . ' !important',
 					'margin-left'   => self::get_css_value( $attr['blockleftmargin'], 'px' ),
@@ -2970,7 +2956,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'z-index'       => $attr['blockzindex'],
 				),
 
-				' .wp-block-skt-blocks-card-item' => array(
+				' .wp-block-skt-blocks-card-item'          => array(
 					'border-color'     => 'empty' !== $attr['borderColor'] && '' === $attr['blockBorderColor'] ? $attr['borderColor'] : $attr['blockBorderColor'], // For compatibility with v1.3.2.
 					'border-style'     => 'empty' !== $attr['borderStyle'] && 'none' === $attr['blockBorderStyle'] ? $attr['borderStyle'] : $attr['blockBorderStyle'], // For compatibility with v1.3.2.
 					'border-width'     => 999 !== $attr['borderWidth'] && 0 === $attr['blockBorderWidth'] ? self::get_css_value( $attr['borderWidth'], 'px' ) : self::get_css_value( $attr['blockBorderWidth'], 'px' ), // For compatibility with v1.3.2.
@@ -2990,7 +2976,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						$box_shadow_position_css,
 				),
 
-				' .skt-blocks-card-background-image' => array(
+				' .skt-blocks-card-background-image'       => array(
 					'background-image'    => 'url(' . $background_image_url_check . ')',
 					'height'              => 100 . '%',
 					'background-position' => 'empty' !== $attr['bgimagePosition'] && 'center center' === $attr['backgroundImagePosition'] ? $attr['bgimagePosition'] : $attr['backgroundImagePosition'], // For compatibility with v1.3.2.
@@ -2998,11 +2984,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-size'     => 'empty' !== $attr['bgthumbsize'] && 'cover' === $attr['backgroundImageSize'] ? $attr['bgthumbsize'] : $attr['backgroundImageSize'], // For compatibility with v1.3.2.
 				),
 
-				' .skt-blocks-card-avatar' => array(
+				' .skt-blocks-card-avatar'                 => array(
 					'height' => self::get_css_value( $attr['imageheight'], 'px' ),
 				),
 
-				' .skt-blocks-card-avatar-img' => array(
+				' .skt-blocks-card-avatar-img'             => array(
 					'background-position' => $attr['imagePosition'],
 					'background-repeat'   => $attr['imageRepeat'],
 					'background-size'     => $attr['thumbsize'],
@@ -3028,11 +3014,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'display'          => $attr['backgroundImageFour'] ? 'block' : 'none',
 				),
 
-				' .card-content-wrap' => array(
+				' .card-content-wrap'                      => array(
 					'text-align' => $attr['contentAlignment'],
 				),
 
-				' .wp-block-skt-blocks-card-item__title' => array(
+				' .wp-block-skt-blocks-card-item__title'   => array(
 					'margin-top'    => 0,
 					'margin-bottom' => self::get_css_value( $attr['titleSpace'], 'px' ),
 					'color'         => $attr['textColor'],
@@ -3062,7 +3048,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-family'   => $attr['contentFontFamily'],
 				),
 
-				' .skt-blocks-card-button-inner' => array(
+				' .skt-blocks-card-button-inner'           => array(
 					'padding-top'      => 999 !== $attr['vPadding'] && 10 === $attr['ctaVpadding'] ? self::get_css_value( $attr['vPadding'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-bottom'   => 999 !== $attr['vPadding'] && 10 === $attr['ctaVpadding'] ? self::get_css_value( $attr['vPadding'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-left'     => 999 !== $attr['hPadding'] && 14 === $attr['ctaHpadding'] ? self::get_css_value( $attr['hPadding'], 'px' ) : self::get_css_value( $attr['ctaHpadding'], 'px' ), // For compatibility with v1.3.2.
@@ -3081,14 +3067,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				'' => array(
+				''                                         => array(
 					'margin-bottom' => self::get_css_value( $attr['blockbotmarginMobile'], 'px' ) . ' !important',
 					'margin-top'    => self::get_css_value( $attr['blockmarginMobile'], 'px' ) . ' !important',
 					'margin-left'   => self::get_css_value( $attr['blockleftmarginMobile'], 'px' ),
 					'margin-right'  => self::get_css_value( $attr['blockrightmarginMobile'], 'px' ),
 				),
 
-				' .wp-block-skt-blocks-card-item__title' => array(
+				' .wp-block-skt-blocks-card-item__title'   => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['headingFontSizeMobile'], 'px' ),
 				),
@@ -3101,7 +3087,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['contentFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['contentSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-card-button-inner' => array(
+				' .skt-blocks-card-button-inner'           => array(
 					'padding-top'    => $attr['ctaVpaddingMobile'] ? self::get_css_value( $attr['ctaVpaddingMobile'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ),
 					'padding-bottom' => $attr['ctaVpaddingMobile'] ? self::get_css_value( $attr['ctaVpaddingMobile'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ),
 					'padding-left'   => $attr['ctaHpaddingMobile'] ? self::get_css_value( $attr['ctaHpaddingMobile'], 'px' ) : self::get_css_value( $attr['ctaHpadding'], 'px' ),
@@ -3114,14 +3100,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				'' => array(
+				''                                         => array(
 					'margin-bottom' => self::get_css_value( $attr['blockbotmarginTablet'], 'px' ) . ' !important',
 					'margin-top'    => self::get_css_value( $attr['blockmarginTablet'], 'px' ) . ' !important',
 					'margin-left'   => self::get_css_value( $attr['blockleftmarginTablet'], 'px' ),
 					'margin-right'  => self::get_css_value( $attr['blockrightmarginTablet'], 'px' ),
 				),
 
-				' .wp-block-skt-blocks-card-item__title' => array(
+				' .wp-block-skt-blocks-card-item__title'   => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['headingFontSizeTablet'], 'px' ),
 				),
@@ -3134,7 +3120,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['contentFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['contentSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-card-button-inner' => array(
+				' .skt-blocks-card-button-inner'           => array(
 					'padding-top'    => $attr['ctaVpaddingTablet'] ? self::get_css_value( $attr['ctaVpaddingTablet'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ),
 					'padding-bottom' => $attr['ctaVpaddingTablet'] ? self::get_css_value( $attr['ctaVpaddingTablet'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ),
 					'padding-left'   => $attr['ctaHpaddingTablet'] ? self::get_css_value( $attr['ctaHpaddingTablet'], 'px' ) : self::get_css_value( $attr['ctaHpadding'], 'px' ),
@@ -3200,7 +3186,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'colorLocation2'          => 100,
 				'gradientDirection'       => 90,
 				'backgroundImage'         => '',
-				'backgroundColor'         => '',
 				'backgroundColor1'        => '',
 				'backgroundColor2'        => '#fff',
 				'backgroundType'          => 'none',
@@ -3337,6 +3322,9 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 
 				' .responsive-timeline__line'             => array(
 					'background-color' => $attr['separatorColor'],
+					'width'            => self::get_css_value( $attr['separatorwidth'], 'px' ),
+					'margin-left'      => 'center' !== $attr['timelinAlignment'] ? self::get_css_value( $attr['horizontalSpace'], 'px' ) : '',
+					'margin-right'     => 'center' !== $attr['timelinAlignment'] ? self::get_css_value( $attr['horizontalSpace'], 'px' ) : '',
 				),
 
 				' .responsive-timeline__line__inner'      => array(
@@ -3390,7 +3378,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border-width' => self::get_css_value( $attr['borderwidth'], 'px' ),
 				),
 
-				' .skt-blocks-ifb-icon' => array(
+				' .skt-blocks-ifb-icon'                   => array(
 					'width'  => self::get_css_value( $attr['iconSize'], 'px' ),
 					'height' => self::get_css_value( $attr['iconSize'], 'px' ),
 				),
@@ -3435,13 +3423,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight' => $attr['dateFontWeight'],
 					'font-size'   => self::get_css_value( $attr['dateFontSize'], 'px' ),
 					'font-family' => $attr['dateFontFamily'],
-				),
-
-				' .responsive-timeline__line'             => array(
-					'background-color' => $attr['separatorColor'],
-					'width'            => self::get_css_value( $attr['separatorwidth'], 'px' ),
-					'margin-left'      => 'center' !== $attr['timelinAlignment'] ? self::get_css_value( $attr['horizontalSpace'], 'px' ) : '',
-					'margin-right'     => 'center' !== $attr['timelinAlignment'] ? self::get_css_value( $attr['horizontalSpace'], 'px' ) : '',
 				),
 
 			);
@@ -3616,11 +3597,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$tablet_selectors = array();
 
 			$selectors = array(
-				' .skt-blocks-expand-block-content' => array(
+				' .skt-blocks-expand-block-content'    => array(
 					'text-align' => $attr['expandAlignment'],
 				),
 
-				' .skt-blocks-expand-title' => array(
+				' .skt-blocks-expand-title'            => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpace'], 'px' ),
 					'font-family'   => $attr['titleFontFamily'],
 					'font-size'     => self::get_css_value( $attr['titleFontSize'], 'px' ),
@@ -3629,7 +3610,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color'         => $attr['titleColor'],
 				),
 
-				' .skt-blocks-expand-less-text' => array(
+				' .skt-blocks-expand-less-text'        => array(
 					'margin-bottom' => self::get_css_value( $attr['textSpace'], 'px' ),
 					'font-family'   => $attr['textFontFamily'],
 					'font-size'     => self::get_css_value( $attr['textFontSize'], 'px' ),
@@ -3638,7 +3619,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color'         => $attr['textColor'],
 				),
 
-				' .skt-blocks-expand-more-text' => array(
+				' .skt-blocks-expand-more-text'        => array(
 					'display'       => 'none',
 					'margin-bottom' => self::get_css_value( $attr['textSpace'], 'px' ),
 					'font-family'   => $attr['textFontFamily'],
@@ -3669,15 +3650,15 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' .skt-blocks-expand-title' => array(
+				' .skt-blocks-expand-title'            => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-expand-less-text' => array(
+				' .skt-blocks-expand-less-text'        => array(
 					'margin-bottom' => self::get_css_value( $attr['textSpaceMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['textFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-expand-more-text' => array(
+				' .skt-blocks-expand-more-text'        => array(
 					'margin-bottom' => self::get_css_value( $attr['textSpaceMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['textFontSizeMobile'], 'px' ),
 				),
@@ -3692,15 +3673,15 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' .skt-blocks-expand-title' => array(
+				' .skt-blocks-expand-title'            => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpaceTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-expand-less-text' => array(
+				' .skt-blocks-expand-less-text'        => array(
 					'margin-bottom' => self::get_css_value( $attr['textSpaceTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['textFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-expand-more-text' => array(
+				' .skt-blocks-expand-more-text'        => array(
 					'margin-bottom' => self::get_css_value( $attr['textSpaceTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['textFontSizeTablet'], 'px' ),
 				),
@@ -3833,7 +3814,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					$flip_style      = 'rotateX(0deg)';
 					$flip_style_back = 'rotateX(-180deg)';
 				}
-			};
+			}
 
 			$transition_speed_sec = $attr['transitionSpeed'] / 10;
 
@@ -3889,7 +3870,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			} elseif ( 'color' === $attr['buttonbackgroundType'] ) {
 				$btn_color   = $attr['ctaBackColor'];
 				$btn_opacity = $attr['buttonopacity'];
-			};
+			}
 
 			$background_hover_image_gradient = '';
 			$btn_h_color                     = $attr['ctaHoverBackColor'];
@@ -3902,11 +3883,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors        = array(
-				' '               => array(
+				' '                                        => array(
 					'margin-bottom' => self::get_css_value( $attr['bottomMargin'], 'px' ) . ' !important',
 					'margin-top'    => self::get_css_value( $attr['topMargin'], 'px' ) . ' !important',
 				),
-				' .wp-block-skt-blocks-flip-box' => array(
+				' .wp-block-skt-blocks-flip-box'           => array(
 					'height' => self::get_css_value( $attr['height'], 'px' ),
 				),
 				' .wp-block-skt-blocks-flip-box .flip-box-inner' => array(
@@ -3942,7 +3923,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'          => 999 !== $attr['leftPadding'] && 0 === $attr['frontLeftPadding'] ? self::get_css_value( $attr['leftPadding'], 'px' ) : self::get_css_value( $attr['frontLeftPadding'], 'px' ), // For compatibility with v1.3.2.
 					'padding-right'         => 999 !== $attr['frontRightPadding'] && 0 === $attr['rightPadding'] ? self::get_css_value( $attr['rightPadding'], 'px' ) : self::get_css_value( $attr['frontRightPadding'], 'px' ),  // For compatibility with v1.3.2.
 				),
-				' .wp-block-skt-blocks-flip-box__title' => array(
+				' .wp-block-skt-blocks-flip-box__title'    => array(
 					'color'       => $attr['frontTextColor'],
 					'font-family' => $attr['frontTitleFontFamily'],
 					'font-size'   => self::get_css_value( $attr['frontTitleFontSize'], 'px' ),
@@ -3956,7 +3937,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight' => $attr['frontSubtitleFontWeight'],
 					'line-height' => $attr['frontSubtitleLineHeight'],
 				),
-				' .flip-box-back' => array(
+				' .flip-box-back'                          => array(
 					'background-image'      => $background_back,
 					'background-position'   => $attr['backBackgroundPosition'],
 					'background-attachment' => $attr['backBackgroundAttachment'],
@@ -4010,7 +3991,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'height'    => self::get_css_value( $attr['iconSize'], 'px' ),
 					'width'     => self::get_css_value( $attr['iconSize'], 'px' ),
 				),
-				' .dashicons'     => array(
+				' .dashicons'                              => array(
 					'width'  => 'auto !important',
 					'height' => 'auto !important',
 				),
@@ -4066,7 +4047,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .has-medium-gutter.responsive-flipbox-columns__stack-mobile > .wp-block-skt-blocks-flip-box:not(:last-child)' => array(
 					'margin-bottom' => self::get_css_value( $attr['flipBoxGutterGap'], 'px' ),
 				),
-				' '               => array(
+				' '                                        => array(
 					'margin-bottom' => self::get_css_value( $attr['bottomMarginMobile'], 'px' ) . ' !important',
 					'margin-top'    => self::get_css_value( $attr['topMarginMobile'], 'px' ) . ' !important',
 				),
@@ -4076,13 +4057,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['frontLeftPaddingMobile'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['frontRightPaddingMobile'], 'px' ),
 				),
-				' .flip-box-back' => array(
+				' .flip-box-back'                          => array(
 					'padding-top'    => self::get_css_value( $attr['backTopPaddingMobile'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['backBottomPaddingMobile'], 'px' ),
 					'padding-left'   => self::get_css_value( $attr['backLeftPaddingMobile'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['backRightPaddingMobile'], 'px' ),
 				),
-				' .wp-block-skt-blocks-flip-box__title' => array(
+				' .wp-block-skt-blocks-flip-box__title'    => array(
 					'font-size' => self::get_css_value( $attr['frontTitleFontSizeMobile'], 'px' ),
 				),
 				' .wp-block-skt-blocks-flip-box__subtitle' => array(
@@ -4111,7 +4092,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .has-medium-gutter.responsive-flipbox-columns__stack-tablet > .wp-block-skt-blocks-flip-box:not(:last-child)' => array(
 					'margin-bottom' => self::get_css_value( $attr['flipBoxGutterGap'], 'px' ),
 				),
-				' '               => array(
+				' '                                        => array(
 					'margin-bottom' => self::get_css_value( $attr['bottomMarginTablet'], 'px' ) . ' !important',
 					'margin-top'    => self::get_css_value( $attr['topMarginTablet'], 'px' ) . ' !important',
 				),
@@ -4121,13 +4102,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['frontLeftPaddingTablet'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['frontRightPaddingTablet'], 'px' ),
 				),
-				' .flip-box-back' => array(
+				' .flip-box-back'                          => array(
 					'padding-top'    => self::get_css_value( $attr['backTopPaddingTablet'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['backBottomPaddingTablet'], 'px' ),
 					'padding-left'   => self::get_css_value( $attr['backLeftPaddingTablet'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['backRightPaddingTablet'], 'px' ),
 				),
-				' .wp-block-skt-blocks-flip-box__title' => array(
+				' .wp-block-skt-blocks-flip-box__title'    => array(
 					'font-size' => self::get_css_value( $attr['frontTitleFontSizeTablet'], 'px' ),
 				),
 				' .wp-block-skt-blocks-flip-box__subtitle' => array(
@@ -4336,7 +4317,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 		 * @param string $id The selector ID.
 		 * @return array Styles.
 		 */
-		public static function get_responsive_block_gallery_masonry_css( $attr, $id ) {
+		public static function get_responsive_block_gallery_masonry_css( $attr, $id ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Same signature as the other block CSS methods.
 			return array();
 		}
 
@@ -4469,25 +4450,25 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'.skt-blocks-icon-list__layout-vertical .wp-block-skt-blocks-icons-list-child:last-child .skt-blocks-icon-list__content-wrap' => array(
 					'margin-bottom' => '0px',
 				),
-				' .skt-blocks-icon-list__source-wrap' => array(
+				' .skt-blocks-icon-list__source-wrap'     => array(
 					'padding'       => self::get_css_value( $attr['bgSize'], 'px' ),
 					'border-radius' => self::get_css_value( $attr['borderRadius'], 'px' ),
 					'border-width'  => self::get_css_value( $attr['border'], 'px' ),
 					'margin-right'  => $attr['hideLabel'] ? '0px' : self::get_css_value( $attr['inner_gap'], 'px' ),
 				),
-				' .skt-blocks-icon-list__source-icon' => array(
+				' .skt-blocks-icon-list__source-icon'     => array(
 					'width'     => self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'height'    => self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'font-size' => self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 				),
-				' .skt-blocks-icon-list__source-image' => array(
+				' .skt-blocks-icon-list__source-image'    => array(
 					'width'  => self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'height' => self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 				),
-				' .skt-blocks-icon-list__label-wrap' => array(
+				' .skt-blocks-icon-list__label-wrap'      => array(
 					'text-align' => $attr['align'],
 				),
-				' .skt-blocks-icon-list__wrap' => array(
+				' .skt-blocks-icon-list__wrap'            => array(
 					'align-items'     => $alignment,
 					'justify-content' => $alignment,
 				),
@@ -4496,7 +4477,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'-webkit-box-pack' => $alignment,
 					'-ms-flex-pack'    => $alignment,
 				),
-				' .skt-blocks-icon-list__label' => array(
+				' .skt-blocks-icon-list__label'           => array(
 					'font-family' => $attr['labelFontFamily'],
 					'font-weight' => $attr['labelFontWeight'],
 					'line-height' => 999 !== $attr['labelFontLineHeight'] && 1 === $attr['labelLineHeight'] ? $attr['labelFontLineHeight'] : $attr['labelLineHeight'], // For compatibility with v1.3.2.
@@ -4504,7 +4485,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				),
 			);
 			$mobile_selectors = array(
-				' .skt-blocks-icon-list__source-icon' => array(
+				' .skt-blocks-icon-list__source-icon'     => array(
 					'width'  => $attr['sizeMobile'] ? self::get_css_value( $attr['sizeMobile'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'height' => $attr['sizeMobile'] ? self::get_css_value( $attr['sizeMobile'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 				),
@@ -4512,16 +4493,16 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'width'  => $attr['sizeMobile'] ? self::get_css_value( $attr['sizeMobile'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'height' => $attr['sizeMobile'] ? self::get_css_value( $attr['sizeMobile'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 				),
-				' .skt-blocks-icon-list__label' => array(
+				' .skt-blocks-icon-list__label'           => array(
 					'font-size' => $attr['labelFontSizeMobile'] ? self::get_css_value( $attr['labelFontSizeMobile'], 'px' ) : self::get_css_value( $attr['labelFontSize'], 'px' ),
 				),
-				' .skt-blocks-icon-list__source-wrap' => array(
+				' .skt-blocks-icon-list__source-wrap'     => array(
 					'padding' => $attr['bgSizeMobile'] ? self::get_css_value( $attr['bgSizeMobile'], 'px' ) : self::get_css_value( $attr['bgSize'], 'px' ),
 				),
 			);
 
 			$tablet_selectors = array(
-				' .skt-blocks-icon-list__source-icon' => array(
+				' .skt-blocks-icon-list__source-icon'     => array(
 					'width'  => $attr['sizeTablet'] ? self::get_css_value( $attr['sizeTablet'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'height' => $attr['sizeTablet'] ? self::get_css_value( $attr['sizeTablet'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 				),
@@ -4529,10 +4510,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'width'  => $attr['sizeTablet'] ? self::get_css_value( $attr['sizeTablet'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 					'height' => $attr['sizeTablet'] ? self::get_css_value( $attr['sizeTablet'], $attr['fontSizeType'] ) : self::get_css_value( $attr['size'], $attr['fontSizeType'] ),
 				),
-				' .skt-blocks-icon-list__label' => array(
+				' .skt-blocks-icon-list__label'           => array(
 					'font-size' => $attr['labelFontSizeTablet'] ? self::get_css_value( $attr['labelFontSizeTablet'], 'px' ) : self::get_css_value( $attr['labelFontSize'], 'px' ),
 				),
-				' .skt-blocks-icon-list__source-wrap' => array(
+				' .skt-blocks-icon-list__source-wrap'     => array(
 					'padding' => $attr['bgSizeTablet'] ? self::get_css_value( $attr['bgSizeTablet'], 'px' ) : self::get_css_value( $attr['bgSize'], 'px' ),
 				),
 			);
@@ -4790,7 +4771,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' '                => array(
+				' '                               => array(
 					'text-align'          => $attr['contentAlign'],
 					'border-color'        => $attr['blockBorderColor'],
 					'border-style'        => $attr['blockBorderStyle'],
@@ -4820,16 +4801,16 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						$box_shadow_position_css,
 				),
 
-				':hover .skt-blocks-add-image' => array(
+				':hover .skt-blocks-add-image'    => array(
 					'background-image' => $hover_gradient,
 					'border-radius'    => 999 !== $attr['boxRadius'] && '' === $attr['blockBorderRadius'] ? self::get_css_value( $attr['boxRadius'], 'px' ) : self::get_css_value( $attr['blockBorderRadius'], 'px' ), // For compatibility with v1.3.2.
 				),
 
-				':hover'           => array(
+				':hover'                          => array(
 					'transform' => 'scale(' . $attr['imageHoverEffect'] . ')',
 				),
 
-				' .skt-blocks-imagebox-image' => array(
+				' .skt-blocks-imagebox-image'     => array(
 					'width'     => $attr['imageSize'],
 					'max-width' => 100 . '%',
 				),
@@ -4849,7 +4830,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color'         => $attr['descriptionColor'],
 					'margin-bottom' => self::get_css_value( $attr['descriptionSpacing'], 'px' ),
 				),
-				' .imagebox-arrow' => array(
+				' .imagebox-arrow'                => array(
 					'color'     => $attr['arrowColor'],
 					'font-size' => self::get_css_value( $attr['arrowSize'], 'px' ),
 				),
@@ -4946,7 +4927,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'boxPaddingTop'                 => 15,
 				'boxHeight'                     => '',
 				'hasArrow'                      => '',
-				'hasArrow'                      => '',
 				'arrowColor'                    => '',
 				'arrowSize'                     => '',
 				'boxShadowColor'                => '#fff',
@@ -5017,7 +4997,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border-radius'    => $attr['iconBackgroundRadius'] . '%',
 				),
 
-				' .skt-blocks-gallery--item figure' => array(
+				' .skt-blocks-gallery--item figure'       => array(
 					'height' => ( $attr['height'] - ( $attr['blockBorderWidth'] ? $attr['blockBorderWidth'] * 2 : 0 ) ) . 'px',
 				),
 
@@ -5025,7 +5005,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'width' => self::get_css_value( $attr['width'], 'px' ),
 				),
 
-				' .skt-blocks-gallery--item' => array(
+				' .skt-blocks-gallery--item'              => array(
 					'margin-left'   => $attr['gutter'] > 0 && ! ( $attr['responsiveHeight'] ) ? $attr['gutter'] . 'px' : null,
 					'margin-right'  => $attr['gutter'] > 0 && ! ( $attr['responsiveHeight'] ) ? $attr['gutter'] . 'px' : null,
 					'border-width'  => 999 !== $attr['borderWidth'] && '' === $attr['blockBorderWidth'] ? self::get_css_value( $attr['borderWidth'], 'px' ) : self::get_css_value( $attr['blockBorderWidth'], 'px' ), // For compatibility with v1.3.2.
@@ -5164,7 +5144,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' '                                        => array(
+				' '                                    => array(
 					'z-index'          => $attr['zIndex'],
 					'border-width'     => self::get_css_value( $attr['blockBorderWidth'], 'px' ),
 					'background-color' => 'empty' !== $attr['boxBackgroundColor'] && '#ffffff' === $attr['backgroundColor'] ? self::hex_to_rgb( $attr['boxBackgroundColor'], $newopacity ) : self::hex_to_rgb( $attr['backgroundColor'], $newopacity ), // For compatibility with v1.3.2.
@@ -5186,7 +5166,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						$box_shadow_position_css,
 				),
 
-				':hover'                                   => array(
+				':hover'                               => array(
 					'box-shadow' =>
 					self::get_css_value( $attr['hoverboxShadowHOffset'], 'px' ) .
 					' ' .
@@ -5208,7 +5188,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-right'  => self::get_css_value( $attr['iconRightMargin'], 'px' ),
 				),
 
-				' .skt-blocks-ifb-icon' => array(
+				' .skt-blocks-ifb-icon'                => array(
 					'width'            => self::get_css_value( $attr['resIconSize'], 'px' ),
 					'height'           => self::get_css_value( $attr['resIconSize'], 'px' ),
 					'background-color' => $icon_bg_color,
@@ -5217,7 +5197,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border'           => $icon_border,
 				),
 
-				' .skt-blocks-ifb-icon:hover' => array(
+				' .skt-blocks-ifb-icon:hover'          => array(
 					'background-color'          => $icon_bg_hover_color,
 					'border'                    => $icon_hover_border,
 					'animation-name'            => $attr['animationName'] . '' . $attr['animationDirection'],
@@ -5247,7 +5227,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'opacity'       => $imgopacity,
 				),
 
-				' .skt-blocks-ifb-separator' => array(
+				' .skt-blocks-ifb-separator'           => array(
 					'border-width'     => self::get_css_value( $attr['resseperatorThickness'], 'px' ),
 					'border-color'     => $attr['resseperatorColor'],
 					'border-top-style' => $attr['resseperatorStyle'],
@@ -5255,7 +5235,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom'    => self::get_css_value( $attr['sepSpace'], 'px' ),
 				),
 
-				' .skt-blocks-ifb-cta-button' => array(
+				' .skt-blocks-ifb-cta-button'          => array(
 					'background-color' => $button_color,
 					'background-image' => $background_image_gradient,
 					'border-color'     => 'empty' !== $attr['resctaBorderColor'] && '#333' !== $attr['ctaBorderColor'] ? $attr['resctaBorderColor'] : $attr['ctaBorderColor'], // For compatibility with v1.3.2.
@@ -5265,7 +5245,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color' => 'empty' !== $attr['resctaBtnLinkColor'] && '#333' === $attr['ctaColor'] ? $attr['resctaBtnLinkColor'] : $attr['ctaColor'], // For compatibility with v1.3.2.
 				),
 
-				' .skt-blocks-ifb-cta-button:hover' => array(
+				' .skt-blocks-ifb-cta-button:hover'    => array(
 					'background-color' => $updated_background_h_color,
 					'border-color'     => 'empty' !== $attr['hoverctaBorderColor'] && '#333' === $attr['ctaHoverBorderColor'] ? $attr['hoverctaBorderColor'] : $attr['ctaHoverBorderColor'], // For compatibility with v1.3.2.
 					'background-image' => 'color' === $attr['buttonHbackgroundType'] ? 'none' : $background_image_gradient,
@@ -5275,15 +5255,15 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color' => 'empty' !== $attr['hoverctaBtnLinkColor'] && '#333' === $attr['ctaHoverColor'] ? $attr['hoverctaBtnLinkColor'] : $attr['ctaHoverColor'], // For compatibility with v1.3.2.
 				),
 
-				' .skt-blocks-ifb-icon svg' => array(
+				' .skt-blocks-ifb-icon svg'            => array(
 					'fill' => $attr['icon_color'],
 				),
 
-				' .skt-blocks-ifb-icon:hover svg' => array(
+				' .skt-blocks-ifb-icon:hover svg'      => array(
 					'fill' => $attr['icon_hcolor'],
 				),
 
-				' .skt-blocks-infobox__content-wrap' => array(
+				' .skt-blocks-infobox__content-wrap'   => array(
 					'text-align' => ( 'above-title' === $attr['imgiconPosition'] || 'below-title' === $attr['imgiconPosition'] ) ? $attr['resheadingAlign'] : '',
 				),
 
@@ -5295,12 +5275,12 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size' => self::get_css_value( $attr['ressubHeadFontSize'], 'px !important' ),
 				),
 
-				' .skt-blocks-ifb-image-content img' => array(
+				' .skt-blocks-ifb-image-content img'   => array(
 					'width'     => self::get_css_value( $attr['imageWidth'], 'px' ),
 					'max-width' => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
 
-				' .skt-blocks-cta-image' => array(
+				' .skt-blocks-cta-image'               => array(
 					'background-image'      => 'empty' !== $attr['imgURL'] && '' === $attr['backgroundImage'] ? 'url(' . $attr['imgURL'] . ')' : 'url(' . $attr['backgroundImage'] . ')', // For compatibility with v1.3.2.
 					'background-position'   => 'empty' !== $attr['imagePosition'] && 'center center' === $attr['backgroundImagePosition'] ? $attr['imagePosition'] : $attr['backgroundImagePosition'], // For compatibility with v1.3.2.
 					'background-repeat'     => 'empty' !== $attr['imageRepeat'] && 'no-repeat' === $attr['backgroundImageRepeat'] ? $attr['imageRepeat'] : $attr['backgroundImageRepeat'], // For compatibility with v1.3.2.
@@ -5308,7 +5288,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-attachment' => $attr['backgroundAttachment'],
 				),
 
-				' .skt-blocks-ifb-title-prefix' => array(
+				' .skt-blocks-ifb-title-prefix'        => array(
 					'color'         => $attr['resprefixColor'],
 					'font-size'     => self::get_css_value( $attr['resprefixFontSize'], 'px' ),
 					'font-weight'   => $attr['resprefixFontWeight'],
@@ -5316,7 +5296,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['resprefixSpace'], 'px' ),
 				),
 
-				' .skt-blocks-ifb-title' => array(
+				' .skt-blocks-ifb-title'               => array(
 					'color'         => $attr['resheadingColor'],
 					'font-family'   => $attr['resheadFontFamily'],
 					'font-weight'   => $attr['resheadFontWeight'],
@@ -5324,7 +5304,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['resheadSpace'], 'px' ),
 				),
 
-				' .skt-blocks-ifb-desc' => array(
+				' .skt-blocks-ifb-desc'                => array(
 					'color'         => $attr['ressubheadingColor'],
 					'font-family'   => $attr['ressubHeadFontFamily'],
 					'font-weight'   => $attr['ressubHeadFontWeight'],
@@ -5332,7 +5312,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['ressubHeadSpace'], 'px' ),
 				),
 
-				' .skt-blocks-infobox-cta-link' => array(
+				' .skt-blocks-infobox-cta-link'        => array(
 					'color'          => $attr['resctaLinkColor'],
 					'padding-top'    => 'text' !== $attr['resctaType'] ? ( 999 !== $attr['ctaVertPadding'] && 10 === $attr['ctaVpadding'] ? self::get_css_value( $attr['ctaVertPadding'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ) ) : 0, // For compatibility with v1.3.2.
 					'padding-bottom' => 'text' !== $attr['resctaType'] ? ( 999 !== $attr['ctaVertPadding'] && 10 === $attr['ctaVpadding'] ? self::get_css_value( $attr['ctaVertPadding'], 'px' ) : self::get_css_value( $attr['ctaVpadding'], 'px' ) ) : 0, // For compatibility with v1.3.2.
@@ -5344,7 +5324,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'line-height'    => $attr['ctaTextLineHeight'],
 				),
 
-				' .skt-blocks-inline-editing ' => array(
+				' .skt-blocks-inline-editing '         => array(
 					'color'     => $attr['resctaLinkColor'],
 					'font-size' => self::get_css_value( $attr['resctaFontSize'], 'px' ),
 				),
@@ -5361,13 +5341,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight'    => $attr['resctaFontWeight'],
 				),
 
-				' .skt-blocks-ifb-cta' => array(
+				' .skt-blocks-ifb-cta'                 => array(
 					'margin-bottom' => self::get_css_value( $attr['ctaBottomMargin'], 'px' ),
 				),
 			);
 
 			$mobile_selectors = array(
-				' '                                        => array(
+				' '                                  => array(
 					'padding'       => '' === $attr['contentPaddingMobile'] ? '' : self::get_css_value( $attr['contentPaddingMobile'], 'px' ) . ' !important',
 					'border-width'  => '' === $attr['blockBorderWidthMobile'] ? '' : self::get_css_value( $attr['blockBorderWidthMobile'], 'px' ) . ' !important',
 					'border-radius' => '' === $attr['blockBorderRadiusMobile'] ? '' : self::get_css_value( $attr['blockBorderRadiusMobile'], 'px' ) . ' !important',
@@ -5402,23 +5382,23 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border-width'  => '' === $attr['resImageBorderWidthMobile'] ? '' : self::get_css_value( $attr['resImageBorderWidthMobile'], 'px' ) . ' !important',
 					'border-radius' => '' === $attr['resImageBorderRadiusMobile'] ? '' : self::get_css_value( $attr['resImageBorderRadiusMobile'], 'px' ) . ' !important',
 				),
-				' .skt-blocks-infobox-cta-link' => array(
+				' .skt-blocks-infobox-cta-link'      => array(
 					'font-size' => self::get_css_value( $attr['ctaTextFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-ifb-title-prefix' => array(
+				' .skt-blocks-ifb-title-prefix'      => array(
 					'margin-bottom' => self::get_css_value( $attr['resprefixSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-ifb-title' => array(
+				' .skt-blocks-ifb-title'             => array(
 					'margin-bottom' => self::get_css_value( $attr['resheadSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-ifb-separator' => array(
+				' .skt-blocks-ifb-separator'         => array(
 					'margin-bottom' => self::get_css_value( $attr['sepSpaceMobile'], 'px' ),
 					'width'         => '' === $attr['resseperatorWidthMobile'] ? '' : self::get_css_value( $attr['resseperatorWidthMobile'], $attr['resseparatorWidthType'] ) . ' !important',
 				),
-				' .skt-blocks-ifb-desc' => array(
+				' .skt-blocks-ifb-desc'              => array(
 					'margin-bottom' => self::get_css_value( $attr['ressubHeadSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-ifb-cta' => array(
+				' .skt-blocks-ifb-cta'               => array(
 					'margin-bottom' => self::get_css_value( $attr['ctaBottomMarginMobile'], 'px' ),
 				),
 				' .skt-blocks-infobox-cta-link.skt-blocks-ifb-cta-button' => array(
@@ -5430,7 +5410,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' '                                        => array(
+				' '                                  => array(
 					'padding'       => '' === $attr['contentPaddingTablet'] ? '' : self::get_css_value( $attr['contentPaddingTablet'], 'px' ) . ' !important',
 					'border-width'  => '' === $attr['blockBorderWidthTablet'] ? '' : self::get_css_value( $attr['blockBorderWidthTablet'], 'px' ) . ' !important',
 					'border-radius' => '' === $attr['blockBorderRadiusTablet'] ? '' : self::get_css_value( $attr['blockBorderRadiusTablet'], 'px' ) . ' !important',
@@ -5467,23 +5447,23 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'border-width'  => '' === $attr['resImageBorderWidthTablet'] ? '' : self::get_css_value( $attr['resImageBorderWidthTablet'], 'px' ) . ' !important',
 					'border-radius' => '' === $attr['resImageBorderRadiusTablet'] ? '' : self::get_css_value( $attr['resImageBorderRadiusTablet'], 'px' ) . ' !important',
 				),
-				' .skt-blocks-infobox-cta-link' => array(
+				' .skt-blocks-infobox-cta-link'      => array(
 					'font-size' => self::get_css_value( $attr['ctaTextFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-ifb-title-prefix' => array(
+				' .skt-blocks-ifb-title-prefix'      => array(
 					'margin-bottom' => self::get_css_value( $attr['resprefixSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-ifb-title' => array(
+				' .skt-blocks-ifb-title'             => array(
 					'margin-bottom' => self::get_css_value( $attr['resheadSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-ifb-separator' => array(
+				' .skt-blocks-ifb-separator'         => array(
 					'margin-bottom' => self::get_css_value( $attr['sepSpaceTablet'], 'px' ),
 					'width'         => '' === $attr['resseperatorWidthTablet'] ? '' : self::get_css_value( $attr['resseperatorWidthTablet'], $attr['resseparatorWidthType'] ) . ' !important',
 				),
-				' .skt-blocks-ifb-desc' => array(
+				' .skt-blocks-ifb-desc'              => array(
 					'margin-bottom' => self::get_css_value( $attr['ressubHeadSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-ifb-cta' => array(
+				' .skt-blocks-ifb-cta'               => array(
 					'margin-bottom' => self::get_css_value( $attr['ctaBottomMarginTablet'], 'px' ),
 				),
 				' .skt-blocks-infobox-cta-link.skt-blocks-ifb-cta-button' => array(
@@ -5512,202 +5492,201 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 		 */
 		public static function get_responsive_block_info_block_default_attributes() {
 			return array(
-				'block_id'                 => '',
-				'inheritFromTheme'         => false,
-				'resprefixTitle'           => 'Prefix',
-				'classMigrate'             => false,
-				'resinfoBlockTitle'        => 'Info Box',
-				'resDescHeading'           => 'Click here to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.',
-				'resheadingAlign'          => 'center',
-				'alignment'                => 'center',
-				'resheadingColor'          => '',
-				'ressubheadingColor'       => '',
-				'resprefixColor'           => '',
-				'icon'                     => 'fa fa-star',
-				'imgiconPosition'          => 'above-title',
-				'resIconSize'              => 40,
-				'iconColor'                => '#333',
-				'resprefixFontSize'        => '',
-				'resprefixFontWeight'      => '',
-				'resprefixLineHeight'      => '',
-				'resheadingTag'            => 'h3',
-				'resheadFontFamily'        => '',
-				'ressubHeadFontFamily'     => '',
-				'resheadFontSize'          => '',
-				'resheadFontSizeMobile'    => '',
-				'resheadFontSizeTablet'    => '',
-				'resheadFontWeight'        => '700',
-				'resheadLineHeight'        => '',
-				'ressubHeadFontSize'       => '',
-				'ressubHeadFontSizeTablet' => '',
-				'ressubHeadFontSizeMobile' => '',
-				'ressubHeadFontWeight'     => '100',
-				'ressubHeadLineHeight'     => '',
-				'resheadSpace'             => 10,
-				'resheadSpaceMobile'       => '',
-				'resheadSpaceTablet'       => '',
-				'ressubHeadSpace'          => 10,
-				'ressubHeadSpaceMobile'    => '',
-				'ressubHeadSpaceTablet'    => '',
-				'resseperatorSpace'        => 10,
-				'source_type'              => 'icon',
-				'ressourceAlign'           => 'top',
-				'resctaTarget'             => false,
-				'ctaIcon'                  => '',
-				'resseperatorPosition'     => 'after_title',
-				'resseperatorStyle'        => 'solid',
-				'resseperatorColor'        => '',
-				'resseperatorWidth'        => 30,
-				'resseparatorWidthType'    => '%',
-				'resseperatorThickness'    => 2,
-				'resctaType'               => 'none',
-				'resctaText'               => 'Read More',
-				'resctaLink'               => '#',
-				'resctaLinkColor'          => '#333',
-				'resctaFontSize'           => '',
-				'resctaFontWeight'         => '',
-				'ctaColor'                 => '#333',
-				'resctaBtnLinkColor'       => 'empty', // For compatibility with v1.3.2.
-				'ctaBackColor'             => 'transparent',
-				'resctaBgColor'            => 'empty', // For compatibility with v1.3.2.
-				'ctaBorderColor'           => '#333',
-				'resctaBorderColor'        => 'empty', // For compatibility with v1.3.2.
-				'ctaBorderStyle'           => 'solid',
-				'resctaBorderStyle'        => 'empty', // For compatibility with v1.3.2.
-				'ctaVpadding'              => 10,
-				'ctaHpadding'              => 14,
-				'ctaVertPadding'           => 999, // For compatibility with v1.3.2.
-				'ctaHrPadding'             => 999, // For compatibility with v1.3.2.
-				'ctaBorderWidth'           => 1,
-				'ctaBorderRadius'          => 0,
-				'resctaBorderWidth'        => 999, // For compatibility with v1.3.2.
-				'resctaBorderRadius'       => 999, // For compatibility with v1.3.2.
-				'resprefixSpace'           => 5,
-				'resprefixSpaceMobile'     => '',
-				'resprefixSpaceTablet'     => '',
-				'iconLeftMargin'           => 0,
-				'iconRightMargin'          => 0,
-				'iconTopMargin'            => 5,
-				'iconBottomMargin'         => 5,
-				'iconLeftMarginMobile'     => '',
-				'iconRightMarginMobile'    => '',
-				'iconTopMarginMobile'      => '',
-				'iconBottomMarginMobile'   => '',
-				'iconLeftMarginTablet'     => '',
-				'iconRightMarginTablet'    => '',
-				'iconTopMarginTablet'      => '',
-				'iconBottomMarginTablet'   => '',
-				'iconImage'                => '',
-				'imageSize'                => 'thumbnail',
-				'imageWidth'               => 120,
-				'imageWidthTablet'         => '',
-				'imageWidthMobile'         => '',
-				'imageWidthType'           => true,
-				'stack'                    => 'tablet',
-				'resshowPrefix'            => true,
-				'resshowTitle'             => true,
-				'resshowDesc'              => true,
-				'blockBorderStyle'         => 'none',
-				'blockBorderWidth'         => 1,
-				'blockBorderRadius'        => '',
-				'blockBorderColor'         => '',
-				'boxShadowColor'           => '',
-				'boxShadowHOffset'         => 0,
-				'boxShadowVOffset'         => 0,
-				'boxShadowBlur'            => '',
-				'boxShadowSpread'          => '',
-				'boxShadowPosition'        => 'outset',
-				'imageBoxShadowColor'      => '',
-				'imageBoxShadowHOffset'    => 0,
-				'imageBoxShadowVOffset'    => 0,
-				'imageBoxShadowBlur'       => '',
-				'imageBoxShadowSpread'     => '',
-				'imageBoxShadowPosition'   => 'outset',
-				'counterId'                => 1,
-				'backgroundColor'          => '#ffffff',
-				'boxBackgroundColor'       => 'empty', // For compatibility with v1.3.2.
-				'contentPadding'           => 0,
-				'contentPaddingMobile'     => '',
-				'contentPaddingTablet'     => '',
-				'blockBorderWidthTablet'   => '',
-				'blockBorderWidthMobile'   => '',
-				'blockBorderRadiusTablet'  => '',
-				'blockBorderRadiusMobile'  => '',
+				'block_id'                   => '',
+				'inheritFromTheme'           => false,
+				'resprefixTitle'             => 'Prefix',
+				'classMigrate'               => false,
+				'resinfoBlockTitle'          => 'Info Box',
+				'resDescHeading'             => 'Click here to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.',
+				'resheadingAlign'            => 'center',
+				'alignment'                  => 'center',
+				'resheadingColor'            => '',
+				'ressubheadingColor'         => '',
+				'resprefixColor'             => '',
+				'icon'                       => 'fa fa-star',
+				'imgiconPosition'            => 'above-title',
+				'resIconSize'                => 40,
+				'iconColor'                  => '#333',
+				'resprefixFontSize'          => '',
+				'resprefixFontWeight'        => '',
+				'resprefixLineHeight'        => '',
+				'resheadingTag'              => 'h3',
+				'resheadFontFamily'          => '',
+				'ressubHeadFontFamily'       => '',
+				'resheadFontSize'            => '',
+				'resheadFontSizeMobile'      => '',
+				'resheadFontSizeTablet'      => '',
+				'resheadFontWeight'          => '700',
+				'resheadLineHeight'          => '',
+				'ressubHeadFontSize'         => '',
+				'ressubHeadFontSizeTablet'   => '',
+				'ressubHeadFontSizeMobile'   => '',
+				'ressubHeadFontWeight'       => '100',
+				'ressubHeadLineHeight'       => '',
+				'resheadSpace'               => 10,
+				'resheadSpaceMobile'         => '',
+				'resheadSpaceTablet'         => '',
+				'ressubHeadSpace'            => 10,
+				'ressubHeadSpaceMobile'      => '',
+				'ressubHeadSpaceTablet'      => '',
+				'resseperatorSpace'          => 10,
+				'source_type'                => 'icon',
+				'ressourceAlign'             => 'top',
+				'resctaTarget'               => false,
+				'ctaIcon'                    => '',
+				'resseperatorPosition'       => 'after_title',
+				'resseperatorStyle'          => 'solid',
+				'resseperatorColor'          => '',
+				'resseperatorWidth'          => 30,
+				'resseparatorWidthType'      => '%',
+				'resseperatorThickness'      => 2,
+				'resctaType'                 => 'none',
+				'resctaText'                 => 'Read More',
+				'resctaLink'                 => '#',
+				'resctaLinkColor'            => '#333',
+				'resctaFontSize'             => '',
+				'resctaFontWeight'           => '',
+				'ctaColor'                   => '#333',
+				'resctaBtnLinkColor'         => 'empty', // For compatibility with v1.3.2.
+				'ctaBackColor'               => 'transparent',
+				'resctaBgColor'              => 'empty', // For compatibility with v1.3.2.
+				'ctaBorderColor'             => '#333',
+				'resctaBorderColor'          => 'empty', // For compatibility with v1.3.2.
+				'ctaBorderStyle'             => 'solid',
+				'resctaBorderStyle'          => 'empty', // For compatibility with v1.3.2.
+				'ctaVpadding'                => 10,
+				'ctaHpadding'                => 14,
+				'ctaVertPadding'             => 999, // For compatibility with v1.3.2.
+				'ctaHrPadding'               => 999, // For compatibility with v1.3.2.
+				'ctaBorderWidth'             => 1,
+				'ctaBorderRadius'            => 0,
+				'resctaBorderWidth'          => 999, // For compatibility with v1.3.2.
+				'resctaBorderRadius'         => 999, // For compatibility with v1.3.2.
+				'resprefixSpace'             => 5,
+				'resprefixSpaceMobile'       => '',
+				'resprefixSpaceTablet'       => '',
+				'iconLeftMargin'             => 0,
+				'iconRightMargin'            => 0,
+				'iconTopMargin'              => 5,
+				'iconBottomMargin'           => 5,
+				'iconLeftMarginMobile'       => '',
+				'iconRightMarginMobile'      => '',
+				'iconTopMarginMobile'        => '',
+				'iconBottomMarginMobile'     => '',
+				'iconLeftMarginTablet'       => '',
+				'iconRightMarginTablet'      => '',
+				'iconTopMarginTablet'        => '',
+				'iconBottomMarginTablet'     => '',
+				'iconImage'                  => '',
+				'imageSize'                  => 'thumbnail',
+				'imageWidth'                 => 120,
+				'imageWidthTablet'           => '',
+				'imageWidthMobile'           => '',
+				'imageWidthType'             => true,
+				'stack'                      => 'tablet',
+				'resshowPrefix'              => true,
+				'resshowTitle'               => true,
+				'resshowDesc'                => true,
+				'blockBorderStyle'           => 'none',
+				'blockBorderWidth'           => 1,
+				'blockBorderRadius'          => '',
+				'blockBorderColor'           => '',
+				'boxShadowColor'             => '',
+				'boxShadowHOffset'           => 0,
+				'boxShadowVOffset'           => 0,
+				'boxShadowBlur'              => '',
+				'boxShadowSpread'            => '',
+				'boxShadowPosition'          => 'outset',
+				'imageBoxShadowColor'        => '',
+				'imageBoxShadowHOffset'      => 0,
+				'imageBoxShadowVOffset'      => 0,
+				'imageBoxShadowBlur'         => '',
+				'imageBoxShadowSpread'       => '',
+				'imageBoxShadowPosition'     => 'outset',
+				'counterId'                  => 1,
+				'backgroundColor'            => '#ffffff',
+				'boxBackgroundColor'         => 'empty', // For compatibility with v1.3.2.
+				'contentPadding'             => 0,
+				'contentPaddingMobile'       => '',
+				'contentPaddingTablet'       => '',
+				'blockBorderWidthTablet'     => '',
+				'blockBorderWidthMobile'     => '',
+				'blockBorderRadiusTablet'    => '',
+				'blockBorderRadiusMobile'    => '',
 				'resImageBorderWidthTablet'  => '',
 				'resImageBorderWidthMobile'  => '',
 				'resImageBorderRadiusTablet' => '',
 				'resImageBorderRadiusMobile' => '',
-				'resseperatorWidthTablet'  => '',
-				'resseperatorWidthMobile'  => '',
-				'opacity'                  => 100,
-				'imageopacity'             => 100,
-				'imgURL'                   => '', // For compatibility with v1.3.2.
-				'imgID'                    => '',
-				'imgAlt'                   => '',
-				'dimRatio'                 => 50,
-				'ctaHoverColor'            => '#333',
-				'ctaHoverBackColor'        => '#333',
-				'ctaHoverBorderColor'      => '#333',
-				'hoverctaBorderColor'      => 'empty',  // For compatibility with v1.3.2.
-				'hoverctaBtnLinkColor'     => 'empty',  // For compatibility with v1.3.2.
-				'hoverctaBgColor'          => 'empty',  // For compatibility with v1.3.2.
-				'imagePosition'            => 'center center', // For compatibility with v1.3.2.
-				'imageRepeat'              => 'no-repeat', // For compatibility with v1.3.2.
-				'thumbsize'                => 'cover', // For compatibility with v1.3.2.
-				'backgroundAttachment'     => 'scroll',
-				'sepSpace'                 => 10,
-				'sepSpaceMobile'           => '',
-				'sepSpaceTablet'           => '',
-				'icon_color'               => '#3a3a3a',
-				'icon_hcolor'              => '#3a3a3a',
-				'resImageBorderColor'      => '#333',
-				'resImageBorderStyle'      => 'none',
-				'resImageBorderRadius'     => 0,
-				'resImageBorderWidth'      => 2,
-				'ctaTextFontFamily'        => '',
-				'ctaTextFontSize'          => '',
-				'ctaTextFontSizeMobile'    => '',
-				'ctaTextFontSizeTablet'    => '',
-				'ctaTextFontWeight'        => '',
-				'ctaTextLineHeight'        => '',
-				'ctaBottomMargin'          => 10,
-				'ctaBottomMarginMobile'    => '',
-				'ctaBottomMarginTablet'    => '',
-				'hoverboxShadowColor'      => '#ccc',
-				'hoverboxShadowHOffset'    => 0,
-				'hoverboxShadowVOffset'    => 0,
-				'hoverboxShadowBlur'       => 6,
-				'hoverboxShadowSpread'     => 1,
-				'hoverboxShadowPosition'   => 'outset',
-				'iconBackgroundColor'      => '#0066cc',
-				'iconBackgroundHoverColor' => '',
-				'iconBackgroundType'       => 'none',
-				'iconPadding'              => 5,
-				'iconBorderRadius'         => 0,
-				'iconBorderWidth'          => 1,
-				'backgroundImage'          => '',
-				'backgroundImagePosition'  => 'center center',
-				'backgroundAttachment'     => 'scroll',
-				'backgroundImageRepeat'    => 'no-repeat',
-				'backgroundImageSize'      => 'cover',
-				'ctaHpaddingTablet'        => 14,
-				'ctaHpaddingMobile'        => 14,
-				'ctaVpaddingTablet'        => 10,
-				'ctaVpaddingMobile'        => 10,
-				'buttoncolorLocation1'     => 0,
-				'buttoncolorLocation2'     => 100,
-				'buttongradientDirection'  => 90,
-				'buttonbackgroundColor1'   => '',
-				'buttonbackgroundColor2'   => '#fff',
-				'buttonbackgroundType'     => '',
-				'buttonHbackgroundType'    => 'none',
-				'zIndex'                   => 0,
-				'animationName'            => 'none',
-				'animationDirection'       => 'Left',
-				'animationRepeat'          => 'once',
-				'animationDuration'        => 1000,
-				'animationDelay'           => 1000,
-				'animationCurve'           => '',
+				'resseperatorWidthTablet'    => '',
+				'resseperatorWidthMobile'    => '',
+				'opacity'                    => 100,
+				'imageopacity'               => 100,
+				'imgURL'                     => '', // For compatibility with v1.3.2.
+				'imgID'                      => '',
+				'imgAlt'                     => '',
+				'dimRatio'                   => 50,
+				'ctaHoverColor'              => '#333',
+				'ctaHoverBackColor'          => '#333',
+				'ctaHoverBorderColor'        => '#333',
+				'hoverctaBorderColor'        => 'empty',  // For compatibility with v1.3.2.
+				'hoverctaBtnLinkColor'       => 'empty',  // For compatibility with v1.3.2.
+				'hoverctaBgColor'            => 'empty',  // For compatibility with v1.3.2.
+				'imagePosition'              => 'center center', // For compatibility with v1.3.2.
+				'imageRepeat'                => 'no-repeat', // For compatibility with v1.3.2.
+				'thumbsize'                  => 'cover', // For compatibility with v1.3.2.
+				'backgroundAttachment'       => 'scroll',
+				'sepSpace'                   => 10,
+				'sepSpaceMobile'             => '',
+				'sepSpaceTablet'             => '',
+				'icon_color'                 => '#3a3a3a',
+				'icon_hcolor'                => '#3a3a3a',
+				'resImageBorderColor'        => '#333',
+				'resImageBorderStyle'        => 'none',
+				'resImageBorderRadius'       => 0,
+				'resImageBorderWidth'        => 2,
+				'ctaTextFontFamily'          => '',
+				'ctaTextFontSize'            => '',
+				'ctaTextFontSizeMobile'      => '',
+				'ctaTextFontSizeTablet'      => '',
+				'ctaTextFontWeight'          => '',
+				'ctaTextLineHeight'          => '',
+				'ctaBottomMargin'            => 10,
+				'ctaBottomMarginMobile'      => '',
+				'ctaBottomMarginTablet'      => '',
+				'hoverboxShadowColor'        => '#ccc',
+				'hoverboxShadowHOffset'      => 0,
+				'hoverboxShadowVOffset'      => 0,
+				'hoverboxShadowBlur'         => 6,
+				'hoverboxShadowSpread'       => 1,
+				'hoverboxShadowPosition'     => 'outset',
+				'iconBackgroundColor'        => '#0066cc',
+				'iconBackgroundHoverColor'   => '',
+				'iconBackgroundType'         => 'none',
+				'iconPadding'                => 5,
+				'iconBorderRadius'           => 0,
+				'iconBorderWidth'            => 1,
+				'backgroundImage'            => '',
+				'backgroundImagePosition'    => 'center center',
+				'backgroundImageRepeat'      => 'no-repeat',
+				'backgroundImageSize'        => 'cover',
+				'ctaHpaddingTablet'          => 14,
+				'ctaHpaddingMobile'          => 14,
+				'ctaVpaddingTablet'          => 10,
+				'ctaVpaddingMobile'          => 10,
+				'buttoncolorLocation1'       => 0,
+				'buttoncolorLocation2'       => 100,
+				'buttongradientDirection'    => 90,
+				'buttonbackgroundColor1'     => '',
+				'buttonbackgroundColor2'     => '#fff',
+				'buttonbackgroundType'       => '',
+				'buttonHbackgroundType'      => 'none',
+				'zIndex'                     => 0,
+				'animationName'              => 'none',
+				'animationDirection'         => 'Left',
+				'animationRepeat'            => 'once',
+				'animationDuration'          => 1000,
+				'animationDelay'             => 1000,
+				'animationCurve'             => '',
 			);
 		}
 
@@ -5732,23 +5711,23 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' .skt-blocks-timeline__icon-new svg' => array(
+				' .skt-blocks-timeline__icon-new svg'      => array(
 					'width'  => self::get_css_value( $attr['iconSize'], 'px' ),
 					'height' => self::get_css_value( $attr['iconSize'], 'px' ),
 					'fill'   => $attr['iconColor'],
 				),
-				' .skt-blocks-timeline__marker' => array(
+				' .skt-blocks-timeline__marker'            => array(
 					'border'           => self::get_css_value( $attr['borderWidth'], 'px solid' ),
 					'border-color'     => $attr['separatorBorder'],
 					'background-color' => $attr['separatorBg'],
 					'min-width'        => self::get_css_value( $attr['bgSize'], 'px' ),
 					'min-height'       => self::get_css_value( $attr['bgSize'], 'px' ),
 				),
-				' .skt-blocks-timeline__line' => array(
+				' .skt-blocks-timeline__line'              => array(
 					'background-color' => $attr['connectorColor'],
 					'width'            => self::get_css_value( $attr['connectorWidth'], 'px' ),
 				),
-				' .skt-blocks-timeline__link_parent' => array(
+				' .skt-blocks-timeline__link_parent'       => array(
 					'background-color' => $attr['continuebgColor'],
 					'border'           => '1px solid ' . $attr['borderColor'] . '',
 					'box-shadow'       =>
@@ -5812,7 +5791,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-timeline__main .skt-blocks-timeline__post p' => array(
 					'line-height' => $attr['contentLineHeight'],
 				),
-				' .skt-blocks-timeline__events-new' => array(
+				' .skt-blocks-timeline__events-new'        => array(
 					'margin-bottom' => self::get_css_value( $attr['blockSpace'], 'px' ),
 				),
 				' .skt-blocks-timeline__events-new .skt-blocks-timeline__events-inner-new' => array(
@@ -5826,10 +5805,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'   => self::get_css_value( $attr['dateFontSize'], 'px' ),
 					'font-family' => $attr['dateFontFamily'],
 				),
-				' .skt-blocks-content' => array(
+				' .skt-blocks-content'                     => array(
 					'padding' => self::get_css_value( $attr['contentPadding'], 'px' ),
 				),
-				' .skt-blocks-block-post-timeline-title' => array(
+				' .skt-blocks-block-post-timeline-title'   => array(
 					'margin-bottom' => self::get_css_value( $attr['headingSpace'], 'px' ),
 				),
 				' .skt-blocks-block-post-timeline-title .skt-blocks-block-post-timeline-title-heading' => array(
@@ -5841,7 +5820,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'   => self::get_css_value( $attr['headingFontSize'], 'px' ),
 					'font-family' => $attr['headingFontFamily'],
 				),
-				' .skt-blocks-block-post-timeline-byline' => array(
+				' .skt-blocks-block-post-timeline-byline'  => array(
 					'margin-bottom' => self::get_css_value( $attr['authorSpace'], 'px' ),
 				),
 				' .skt-blocks-block-post-timeline-author .skt-blocks-text-link' => array(
@@ -5916,13 +5895,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-timeline__date-new.skt-blocks-timeline__date-outer' => array(
 					'font-size' => self::get_css_value( $attr['dateFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-content' => array(
+				' .skt-blocks-content'                    => array(
 					'padding' => self::get_css_value( $attr['contentPaddingMobile'], 'px' ),
 				),
-				' .skt-blocks-timeline__events-new' => array(
+				' .skt-blocks-timeline__events-new'       => array(
 					'margin-bottom' => self::get_css_value( $attr['blockSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-block-post-timeline-title' => array(
+				' .skt-blocks-block-post-timeline-title'  => array(
 					'margin-bottom' => self::get_css_value( $attr['headingSpaceMobile'], 'px' ),
 				),
 				' .skt-blocks-block-post-timeline-byline' => array(
@@ -5973,13 +5952,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-timeline__date-new.skt-blocks-timeline__date-outer' => array(
 					'font-size' => self::get_css_value( $attr['dateFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-content' => array(
+				' .skt-blocks-content'                    => array(
 					'padding' => self::get_css_value( $attr['contentPaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-timeline__events-new' => array(
+				' .skt-blocks-timeline__events-new'       => array(
 					'margin-bottom' => self::get_css_value( $attr['blockSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-block-post-timeline-title' => array(
+				' .skt-blocks-block-post-timeline-title'  => array(
 					'margin-bottom' => self::get_css_value( $attr['headingSpaceTablet'], 'px' ),
 				),
 				' .skt-blocks-block-post-timeline-byline' => array(
@@ -6160,7 +6139,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors        = array(
-				' .skt-blocks-pricing-list-item-wrap' => array(
+				' .skt-blocks-pricing-list-item-wrap'      => array(
 					'margin-bottom' => self::get_css_value( $attr['rowGap'], 'px' ),
 					'padding-left'  => self::get_css_value( $attr['columnGap'] / 2, 'px' ),
 					'padding-right' => self::get_css_value( $attr['columnGap'] / 2, 'px' ),
@@ -6177,7 +6156,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'width'     => self::get_css_value( $attr['imageWidth'], 'px' ),
 					'max-width' => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
-				' .skt-blocks-pricing-list-item-title' => array(
+				' .skt-blocks-pricing-list-item-title'     => array(
 					'color'         => $attr['titleColor'],
 					'line-height'   => $attr['titleLineHeight'],
 					'font-weight'   => $attr['titleFontWeight'],
@@ -6215,7 +6194,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				),
 			);
 			$mobile_selectors = array(
-				' .skt-blocks-pricing-list-item-wrap' => array(
+				' .skt-blocks-pricing-list-item-wrap'  => array(
 					'margin-bottom' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
 					'padding-left'  => self::get_css_value( $attr['columnGapMobile'] / 2, 'px' ),
 					'padding-right' => self::get_css_value( $attr['columnGapMobile'] / 2, 'px' ),
@@ -6239,7 +6218,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' .skt-blocks-pricing-list-item-wrap' => array(
+				' .skt-blocks-pricing-list-item-wrap'  => array(
 					'margin-bottom' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
 					'padding-left'  => self::get_css_value( $attr['columnGapTablet'] / 2, 'px' ),
 					'padding-right' => self::get_css_value( $attr['columnGapTablet'] / 2, 'px' ),
@@ -6447,7 +6426,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-size'       => 'cover',
 				),
 
-				'' => array(
+				''                                         => array(
 					'text-align'       => $attr['blockAlign'],
 					'padding-top'      => self::get_css_value( $attr['blockTopPadding'], 'px!important' ),
 					'padding-bottom'   => self::get_css_value( $attr['blockBottomPadding'], 'px!important' ),
@@ -6478,15 +6457,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'     => self::get_css_value( $attr['columnLeftPadding'], 'px' ),
 					'padding-right'    => self::get_css_value( $attr['columnRightPadding'], 'px' ),
 					'color'            => $attr['textColor'],
-					'background-color' => $attr['itemBackgroundColor'],
+					'background-color' => 'color' === $attr['backgroundType']
+						? self::hex_to_rgb( $attr['backgroundColor'], $columnbackcoloropacity )
+						: '#eee',
 					'border-width'     => self::get_css_value( $attr['blockBorderWidth'], 'px' ),
 					'border-color'     => $attr['blockBorderColor'],
 					'border-style'     => $attr['blockBorderStyle'],
 					'border-radius'    => self::get_css_value( $attr['blockBorderRadius'], 'px' ),
-					'background-color' =>
-						'color' === $attr['backgroundType']
-						? self::hex_to_rgb( $attr['backgroundColor'], $columnbackcoloropacity )
-						: '#eee',
 					'background-image' =>
 						'gradient' === $attr['backgroundType']
 						? self::generate_background_image_effect(
@@ -6573,14 +6550,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-family'   => $attr['featuresFontFamily'],
 					'margin-bottom' => self::get_css_value( $attr['featuresSpace'], 'px' ),
 				),
-				' .skt-blocks-pricing-image' => array(
+				' .skt-blocks-pricing-image'               => array(
 					'width' => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
 
 			);
 
 			$mobile_selectors = array(
-				'' => array(
+				''                                         => array(
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ) . ' !important',
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingMobile'], 'px' ) . ' !important',
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ) . ' !important',
@@ -6626,16 +6603,15 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-top'    => self::get_css_value( $attr['ctaVpaddingMobile'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['ctaVpaddingMobile'], 'px' ),
 					'font-size'      => self::get_css_value( $attr['ctaFontSizeMobile'], 'px' ),
-					'font-size'      => self::get_css_value( $attr['ctaFontSizeMobile'], 'px' ),
 					'margin-bottom'  => self::get_css_value( $attr['buttonSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-pricing-image' => array(
+				' .skt-blocks-pricing-image'               => array(
 					'width' => self::get_css_value( $attr['imageWidthMobile'], 'px' ),
 				),
 			);
 
 			$tablet_selectors = array(
-				'' => array(
+				''                                         => array(
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ) . ' !important',
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingTablet'], 'px' ) . ' !important',
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ) . ' !important',
@@ -6677,10 +6653,9 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-top'    => self::get_css_value( $attr['ctaVpaddingTablet'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['ctaVpaddingTablet'], 'px' ),
 					'font-size'      => self::get_css_value( $attr['ctaFontSizeTablet'], 'px' ),
-					'font-size'      => self::get_css_value( $attr['ctaFontSizeTablet'], 'px' ),
 					'margin-bottom'  => self::get_css_value( $attr['buttonSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-pricing-image' => array(
+				' .skt-blocks-pricing-image'               => array(
 					'width' => self::get_css_value( $attr['imageWidthTablet'], 'px' ),
 				),
 			);
@@ -7182,18 +7157,17 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 
 			$selectors = array(
 				' .skt-blocks-team-avatar-wrapper' => array(
-					'text-align' => $attr['alignment'],
 					'text-align' => '-webkit-' . $attr['alignment'],
 				),
 
-				' .skt-blocks-team-avatar' => array(
+				' .skt-blocks-team-avatar'         => array(
 					'width'         => self::get_css_value( $attr['imageWidth'], 'px' ),
 					'margin-top'    => self::get_css_value( $attr['imageMarginTop'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['imageMarginBottom'], 'px' ),
 					'text-align'    => 'justify',
 				),
 
-				' .skt-blocks-team-name'   => array(
+				' .skt-blocks-team-name'           => array(
 					'color'         => $attr['titleColor'],
 					'font-family'   => $attr['titleFontFamily'],
 					'font-size'     => self::get_css_value( $attr['titleFontSize'], 'px' ),
@@ -7202,7 +7176,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['titleSpacing'], 'px' ),
 				),
 
-				' .skt-blocks-team-designation' => array(
+				' .skt-blocks-team-designation'    => array(
 					'color'         => $attr['designationColor'],
 					'font-family'   => $attr['designationFontFamily'],
 					'font-size'     => self::get_css_value( $attr['designationFontSize'], 'px' ),
@@ -7211,7 +7185,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom' => self::get_css_value( $attr['designationSpacing'], 'px' ),
 				),
 
-				' .skt-blocks-team-description' => array(
+				' .skt-blocks-team-description'    => array(
 					'color'         => $attr['descriptionColor'],
 					'font-family'   => $attr['descriptionFontFamily'],
 					'font-size'     => self::get_css_value( $attr['descriptionFontSize'], 'px' ),
@@ -7299,7 +7273,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color' => $attr['socialIconHoverColor'] . '!important',
 				),
 
-				' .wp-block-skt-blocks-team' => array(
+				' .wp-block-skt-blocks-team'       => array(
 					'background-image'      => $bggradient,
 					'background-size'       => $attr['backgroundImageSize'],
 					'background-repeat'     => $attr['backgroundImageRepeat'],
@@ -7326,10 +7300,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' .wp-block-skt-blocks-team'    => array(
+				' .wp-block-skt-blocks-team'       => array(
 					'margin-bottom' => $gutter_margin,
 				),
-				' .skt-blocks-team-avatar' => array(
+				' .skt-blocks-team-avatar'         => array(
 					'width'         => self::get_css_value( $attr['imageWidthMobile'], 'px' ),
 					'max-width'     => self::get_css_value( $attr['imageWidthMobile'], 'px' ),
 					'margin-top'    => self::get_css_value( $attr['imageMarginTopMobile'], 'px' ),
@@ -7339,17 +7313,17 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'max-width' => '100%',
 					'min-width' => '100%',
 				),
-				' .skt-blocks-team-name'   => array(
+				' .skt-blocks-team-name'           => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpacingMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 				),
 
-				' .skt-blocks-team-designation' => array(
+				' .skt-blocks-team-designation'    => array(
 					'margin-bottom' => self::get_css_value( $attr['designationSpacingMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['designationFontSizeMobile'], 'px' ),
 				),
 
-				' .skt-blocks-team-description' => array(
+				' .skt-blocks-team-description'    => array(
 					'margin-bottom' => self::get_css_value( $attr['descriptionSpacingMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['descriptionFontSizeMobile'], 'px' ),
 				),
@@ -7361,10 +7335,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' .wp-block-skt-blocks-team'    => array(
+				' .wp-block-skt-blocks-team'       => array(
 					'margin-bottom' => $gutter_margin,
 				),
-				' .skt-blocks-team-avatar' => array(
+				' .skt-blocks-team-avatar'         => array(
 					'width'         => self::get_css_value( $attr['imageWidthTablet'], 'px' ),
 					'max-width'     => self::get_css_value( $attr['imageWidthTablet'], 'px' ),
 					'margin-top'    => self::get_css_value( $attr['imageMarginTopTablet'], 'px' ),
@@ -7375,17 +7349,17 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'min-width' => '100%',
 				),
 
-				' .skt-blocks-team-name'   => array(
+				' .skt-blocks-team-name'           => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpacingTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 				),
 
-				' .skt-blocks-team-designation' => array(
+				' .skt-blocks-team-designation'    => array(
 					'margin-bottom' => self::get_css_value( $attr['designationSpacingTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['designationFontSizeTablet'], 'px' ),
 				),
 
-				' .skt-blocks-team-description' => array(
+				' .skt-blocks-team-description'    => array(
 					'margin-bottom' => self::get_css_value( $attr['descriptionSpacingTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['descriptionFontSizeTablet'], 'px' ),
 				),
@@ -7561,7 +7535,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .wp-block-skt-blocks-testimonial:last-child' => array(
 					'margin-bottom' => '0 !important',
 				),
-				' .skt-blocks-testimonial-text' => array(
+				' .skt-blocks-testimonial-text'        => array(
 					'text-align'     => $attr['testimonialAlignment'],
 					'font-family'    => $attr['contentFontFamily'],
 					'font-size'      => self::get_css_value( $attr['contentFontSize'], 'px' ),
@@ -7571,7 +7545,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-bottom'  => self::get_css_value( $attr['contentSpacing'], 'px' ),
 					'color'          => $attr['testimonialTextColor'],
 				),
-				' .skt-blocks-testimonial-info' => array(
+				' .skt-blocks-testimonial-info'        => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpacing'], 'px' ),
 				),
 				' .skt-blocks-testimonial-info .skt-blocks-testimonial-inner-block .skt-blocks-testimonial-avatar-wrap' => array(
@@ -7581,7 +7555,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'height' => self::get_css_value( $attr['imageWidth'], 'px' ),
 					'width'  => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
-				' .skt-blocks-testimonial-avatar' => array(
+				' .skt-blocks-testimonial-avatar'      => array(
 					'height' => self::get_css_value( $attr['imageWidth'], 'px' ),
 					'width'  => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
@@ -7631,7 +7605,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						' ' .
 						$hoverbox_shadow_position_css,
 				),
-				' .skt-blocks-block-testimonial' => array(
+				' .skt-blocks-block-testimonial'       => array(
 					'background-image'    => $bggradient,
 					'background-size'     => $attr['backgroundSize'],
 					'background-repeat'   => $attr['backgroundRepeat'],
@@ -7651,7 +7625,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .wp-block-skt-blocks-testimonial:last-child' => array(
 					'margin-bottom' => '0 !important',
 				),
-				' .skt-blocks-testimonial-text' => array(
+				' .skt-blocks-testimonial-text'   => array(
 					'font-size'     => self::get_css_value( $attr['contentFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['contentSpacingMobile'], 'px' ),
 				),
@@ -7662,7 +7636,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-testimonial-details .skt-blocks-testimonial-title' => array(
 					'font-size' => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-testimonial-info' => array(
+				' .skt-blocks-testimonial-info'   => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpacingMobile'], 'px' ),
 				),
 				' .skt-blocks-testimonial-info .skt-blocks-testimonial-inner-block .skt-blocks-testimonial-avatar-wrap' => array(
@@ -7685,7 +7659,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .wp-block-skt-blocks-testimonial:last-child' => array(
 					'margin-bottom' => self::get_css_value( 0, 'px' ) . ' !important',
 				),
-				' .skt-blocks-testimonial-text' => array(
+				' .skt-blocks-testimonial-text'   => array(
 					'font-size'     => self::get_css_value( $attr['contentFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['contentSpacingTablet'], 'px' ),
 				),
@@ -7696,7 +7670,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-testimonial-details .skt-blocks-testimonial-title' => array(
 					'font-size' => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-testimonial-info' => array(
+				' .skt-blocks-testimonial-info'   => array(
 					'margin-bottom' => self::get_css_value( $attr['titleSpacingTablet'], 'px' ),
 				),
 				' .skt-blocks-testimonial-info .skt-blocks-testimonial-inner-block .skt-blocks-testimonial-avatar-wrap' => array(
@@ -7859,13 +7833,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$image_url   = $attr['backgroundImage'] ? $attr['backgroundImage']['url'] : null;
 
 			$selectors = array(
-				' '                   => array(
+				' '                              => array(
 					'padding' => self::get_css_value( $attr['blockPadding'], 'px' ) . ' !important',
 				),
-				' .slick-arrow svg'   => array(
-					'height' => self::get_css_value( $attr['arrowSize'], 'px' ),
-					'width'  => self::get_css_value( $attr['arrowSize'], 'px' ),
+				' .slick-arrow svg'              => array(
 					'fill'   => $attr['arrowColor'],
+					'width'  => self::get_css_value( $attr['arrowSize'], 'px' ),
+					'height' => self::get_css_value( $attr['arrowSize'], 'px' ),
 				),
 				' .skt-blocks-testimonial__wrap .skt-blocks-tm__content' => array(
 					'border-width'  => 999 !== $attr['borderWidth'] && 1 === $attr['blockBorderWidth'] ? self::get_css_value( $attr['borderWidth'], 'px' ) : self::get_css_value( $attr['blockBorderWidth'], 'px' ), // For compatibility with v1.3.2.
@@ -7875,7 +7849,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding'       => self::get_css_value( $attr['contentPadding'], 'px' ),
 					'text-align'    => $attr['headingAlign'],
 				),
-				' button.slick-arrow' => array(
+				' button.slick-arrow'            => array(
 					'border-width'  => self::get_css_value( $attr['arrowBorderWidth'], 'px' ),
 					'border-color'  => $attr['arrowBorderColor'],
 					'border-radius' => self::get_css_value( $attr['arrowBorderRadius'], 'px' ),
@@ -7884,12 +7858,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' ul.slick-dots li button:before, ul.slick-dots li.slick-active button:before' => array(
 					'color' => $attr['arrowColor'],
 				),
-				' .slick-arrow svg'   => array(
-					'fill'   => $attr['arrowColor'],
-					'width'  => self::get_css_value( $attr['arrowSize'], 'px' ),
-					'height' => self::get_css_value( $attr['arrowSize'], 'px' ),
-				),
-				' .skt-blocks-tm__image img' => array(
+				' .skt-blocks-tm__image img'     => array(
 					'width'     => self::get_css_value( $attr['imageWidth'], 'px' ),
 					'max-width' => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
@@ -7928,19 +7897,19 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-color' => $attr['bubbleColor'],
 					'border-radius'    => self::get_css_value( $attr['bubbleBorderRadius'], 'px' ),
 				),
-				' .skt-blocks-tm__desc' => array(
+				' .skt-blocks-tm__desc'          => array(
 					'font-size' => self::get_css_value( $attr['descFontSize'], $attr['descFontSizeType'] ),
 				),
-				' .skt-blocks-tm__author-name' => array(
+				' .skt-blocks-tm__author-name'   => array(
 					'font-size' => self::get_css_value( $attr['nameFontSize'], $attr['nameFontSizeType'] ),
 				),
-				' .skt-blocks-tm__company' => array(
+				' .skt-blocks-tm__company'       => array(
 					'font-size' => self::get_css_value( $attr['companyFontSize'], $attr['companyFontSizeType'] ),
 				),
 			);
 
 			$mobile_selectors = array(
-				' ' => array(
+				' '                              => array(
 					'padding' => self::get_css_value( $attr['blockPaddingMobile'], 'px' ) . ' !important',
 				),
 				' .skt-blocks-testimonial__wrap .skt-blocks-tm__content' => array(
@@ -7958,25 +7927,19 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-top'    => self::get_css_value( $attr['imgVrPaddingMobile'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['imgVrPaddingMobile'], 'px' ),
 				),
-				' .skt-blocks-tm__author-name' => array(
-					'margin-bottom' => self::get_css_value( $attr['nameSpaceMobile'], 'px' ) . ' !important',
-				),
-				' .skt-blocks-tm__desc' => array(
-					'margin-bottom' => self::get_css_value( $attr['descSpaceMobile'], 'px' ) . ' !important',
-				),
-				' .skt-blocks-tm__desc' => array(
-					'font-size' => self::get_css_value( $attr['descFontSizeMobile'], $attr['descFontSizeType'] ) . '!important',
-				),
-				' .skt-blocks-tm__author-name' => array(
+				' .skt-blocks-tm__author-name'   => array(
 					'font-size' => self::get_css_value( $attr['nameFontSizeMobile'], $attr['nameFontSizeType'] ) . '!important',
 				),
-				' .skt-blocks-tm__company' => array(
+				' .skt-blocks-tm__desc'          => array(
+					'font-size' => self::get_css_value( $attr['descFontSizeMobile'], $attr['descFontSizeType'] ) . '!important',
+				),
+				' .skt-blocks-tm__company'       => array(
 					'font-size' => self::get_css_value( $attr['companyFontSizeMobile'], $attr['companyFontSizeType'] ) . '!important',
 				),
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                              => array(
 					'padding' => self::get_css_value( $attr['blockPaddingTablet'], 'px' ) . ' !important',
 				),
 				' .skt-blocks-testimonial__wrap .skt-blocks-tm__content' => array(
@@ -7994,19 +7957,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-top'    => self::get_css_value( $attr['imgVrPaddingTablet'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['imgVrPaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-tm__author-name' => array(
-					'margin-bottom' => self::get_css_value( $attr['nameSpaceTablet'], 'px' ) . ' !important',
-				),
-				' .skt-blocks-tm__desc' => array(
-					'margin-bottom' => self::get_css_value( $attr['descSpaceTablet'], 'px' ) . ' !important',
-				),
-				' .skt-blocks-tm__desc' => array(
-					'font-size' => self::get_css_value( $attr['descFontSizeTablet'], $attr['descFontSizeType'] ) . '!important',
-				),
-				' .skt-blocks-tm__author-name' => array(
+				' .skt-blocks-tm__author-name'   => array(
 					'font-size' => self::get_css_value( $attr['nameFontSizeTablet'], $attr['nameFontSizeType'] ) . '!important',
 				),
-				' .skt-blocks-tm__company' => array(
+				' .skt-blocks-tm__desc'          => array(
+					'font-size' => self::get_css_value( $attr['descFontSizeTablet'], $attr['descFontSizeType'] ) . '!important',
+				),
+				' .skt-blocks-tm__company'       => array(
 					'font-size' => self::get_css_value( $attr['companyFontSizeTablet'], $attr['companyFontSizeType'] ) . '!important',
 				),
 			);
@@ -8108,13 +8065,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'max-width' => 'full' === $attr['align'] ? self::get_css_value( $attr['innerWidth'], 'px' ) : '',
 					'z-index'   => $attr['z_index'],
 				),
-				' .background-type-video'     => array(
+				' .background-type-video'      => array(
 					'background-color' => self::hex_to_rgb(
 						$attr['backgroundColor'],
 						$imgopacity
 					),
 				),
-				' > .responsive-section-wrap' => array(
+				' > .responsive-section-wrap'  => array(
 					'background-image'      => $updated_background_image,
 					'background-position'   => $attr['backgroundPosition'],
 					'background-attachment' => $attr['backgroundAttachment'],
@@ -8175,7 +8132,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'max-width' =>
 						'full' === $attr['align'] ? self::get_css_value( $attr['innerWidthMobile'], 'px' ) : '',
 				),
-				' > .responsive-section-wrap' => array(
+				' > .responsive-section-wrap'  => array(
 					'background-position' => $attr['backgroundPositionMobile'],
 					'background-size'     => '' === $attr['backgroundSizeMobile'] ? $attr['backgroundSize'] : $attr['backgroundSizeMobile'],
 				),
@@ -8196,7 +8153,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'max-width' =>
 						'full' === $attr['align'] ? self::get_css_value( $attr['innerWidthTablet'], 'px' ) : '',
 				),
-				' > .responsive-section-wrap' => array(
+				' > .responsive-section-wrap'  => array(
 					'background-position' => $attr['backgroundPositionTablet'],
 					'background-size'     => '' === $attr['backgroundSizeTablet'] ? $attr['backgroundSize'] : $attr['backgroundSizeTablet'],
 				),
@@ -8775,7 +8732,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 		 *
 		 * @return array
 		 */
-	
+
 
 		/**
 		 * Get Table Of Contents Block CSS
@@ -8849,7 +8806,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' ' => array(
+				' '                                  => array(
 					'background-image'    => $updated_background_image,
 					'padding-top'         => self::get_css_value( $attr['blockTopPadding'], 'px' ) . '!important',
 					'padding-bottom'      => self::get_css_value( $attr['blockBottomPadding'], 'px' ) . '!important',
@@ -8869,7 +8826,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						1
 					) : null,
 				),
-				' .skt-blocks-toc__title-wrap' => array(
+				' .skt-blocks-toc__title-wrap'       => array(
 					'justify-content'  => $justify_content,
 					'font-family'      => $attr['headingFontFamily'],
 					'font-weight'      => $attr['headingFontWeight'],
@@ -8894,7 +8851,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color'            => $attr['headingColorHover'],
 					'background-color' => $attr['headingBgColorHover'],
 				),
-				' .skt-blocks-toc__list-wrap' => array(
+				' .skt-blocks-toc__list-wrap'        => array(
 					'font-family'         => $attr['contentFontFamily'],
 					'font-weight'         => $attr['contentFontWeight'],
 					'font-size'           => self::get_css_value( $attr['contentFontSize'], 'px' ),
@@ -8942,13 +8899,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-toc__list-wrap .skt-blocks-toc__list li a' => array(
 					'color' => $attr['bodyColor'],
 				),
-				' .skt-blocks-toc__list-wrap:hover' => array(
+				' .skt-blocks-toc__list-wrap:hover'  => array(
 					'background-color' => $attr['bodyBgColorHover'],
 				),
 				' .skt-blocks-toc__list-wrap:hover .skt-blocks-toc__list li a' => array(
 					'color' => $attr['bodyColorHover'],
 				),
-				' .skt-blocks-toc__wrap' => array(
+				' .skt-blocks-toc__wrap'             => array(
 					'width'         => self::get_css_value( $attr['blockWidth'], '%' ),
 					'border-style'  => $attr['blockBorderStyle'],
 					'border-color'  => $attr['blockBorderColor'],
@@ -8958,7 +8915,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' ' => array(
+				' '                            => array(
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingMobile'], 'px' ) . '!important',
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ) . '!important',
@@ -8979,7 +8936,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-left'    => self::get_css_value( $attr['headingLeftMarginMobile'], 'px' ) . '!important',
 					'margin-right'   => self::get_css_value( $attr['headingRightMarginMobile'], 'px' ) . '!important',
 				),
-				' .skt-blocks-toc__list-wrap' => array(
+				' .skt-blocks-toc__list-wrap'  => array(
 					'font-size'      => self::get_css_value( $attr['contentFontSizeMobile'], 'px' ),
 					'padding-top'    => self::get_css_value( $attr['contentTopPaddingMobile'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['contentBottomPaddingMobile'], 'px' ) . '!important',
@@ -8993,7 +8950,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                            => array(
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingTablet'], 'px' ) . '!important',
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ) . '!important',
@@ -9014,7 +8971,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-left'    => self::get_css_value( $attr['headingLeftMarginTablet'], 'px' ) . '!important',
 					'margin-right'   => self::get_css_value( $attr['headingRightMarginTablet'], 'px' ) . '!important',
 				),
-				' .skt-blocks-toc__list-wrap' => array(
+				' .skt-blocks-toc__list-wrap'  => array(
 					'font-size'      => self::get_css_value( $attr['contentFontSizeTablet'], 'px' ),
 					'padding-top'    => self::get_css_value( $attr['contentTopPaddingTablet'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['contentBottomPaddingTablet'], 'px' ) . '!important',
@@ -9195,11 +9152,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$border_rad = 'none' !== $attr['borderStyle'] ? self::get_css_value( $attr['borderRadius'], 'px' ) : '';
 
 			$selectors = array(
-				'' => array(
+				''                                         => array(
 					'text-align' => $attr['overallAlignment'],
 					'padding'    => self::get_css_value( 10, 'px' ),
 				),
-				' .skt-blocks-block-how-to-main-heading' => array(
+				' .skt-blocks-block-how-to-main-heading'   => array(
 					'color'          => $attr['mainHeadingColor'],
 					'font-family'    => $attr['mainHeadingFontFamily'],
 					'font-size'      => self::get_css_value( $attr['mainHeadingFontSize'], 'px' ),
@@ -9218,7 +9175,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight'    => $attr['subHeadingFontWeight'],
 					'margin-right'   => self::get_css_value( $attr['timeMargin'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-time-value' => array(
+				' .skt-blocks-block-how-to-time-value'     => array(
 					'color'          => $attr['descriptionColor'],
 					'letter-spacing' => self::get_css_value( $attr['descriptionLetterSpacing'], 'px' ),
 					'line-height'    => $attr['descriptionLineHeight'],
@@ -9236,7 +9193,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight'    => $attr['subHeadingFontWeight'],
 					'margin-right'   => self::get_css_value( $attr['costMargin'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-cost-value' => array(
+				' .skt-blocks-block-how-to-cost-value'     => array(
 					'color'          => $attr['descriptionColor'],
 					'display'        => 'inline',
 					'letter-spacing' => self::get_css_value( $attr['descriptionLetterSpacing'], 'px' ),
@@ -9286,22 +9243,22 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'      => self::get_css_value( $attr['subHeadingFontSize'], 'px' ),
 					'font-weight'    => $attr['subHeadingFontWeight'],
 				),
-				' .skt-blocks-block-how-to-time-area' => array(
+				' .skt-blocks-block-how-to-time-area'      => array(
 					'margin-top' => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-cost-area' => array(
+				' .skt-blocks-block-how-to-cost-area'      => array(
 					'margin-top' => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-tools-area' => array(
+				' .skt-blocks-block-how-to-tools-area'     => array(
 					'margin-top' => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
 				' .skt-blocks-block-how-to-materials-area' => array(
 					'margin-top' => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-steps-area' => array(
+				' .skt-blocks-block-how-to-steps-area'     => array(
 					'margin-top' => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-main-image' => array(
+				' .skt-blocks-block-how-to-main-image'     => array(
 					'border'        => $border,
 					'border-radius' => $border_rad,
 				),
@@ -9311,7 +9268,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' .skt-blocks-block-how-to-main-heading' => array(
+				' .skt-blocks-block-how-to-main-heading'   => array(
 					'line-height'   => $attr['mainHeadingLineHeight'],
 					'font-size'     => self::get_css_value( $attr['mainHeadingFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
@@ -9338,11 +9295,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'line-height' => $attr['subHeadingLineHeight'],
 					'font-weight' => self::get_css_value( $attr['subHeadingFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-time-value' => array(
+				' .skt-blocks-block-how-to-time-value'     => array(
 					'line-height' => $attr['descriptionLineHeight'],
 					'font-size'   => self::get_css_value( $attr['descriptionFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-cost-value' => array(
+				' .skt-blocks-block-how-to-cost-value'     => array(
 					'line-height' => $attr['descriptionLineHeight'],
 					'font-size'   => self::get_css_value( $attr['descriptionFontSizeMobile'], 'px' ),
 				),
@@ -9354,19 +9311,19 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'line-height' => $attr['descriptionLineHeight'],
 					'font-size'   => self::get_css_value( $attr['descriptionFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-time-area' => array(
+				' .skt-blocks-block-how-to-time-area'      => array(
 					'margin-top' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-cost-area' => array(
+				' .skt-blocks-block-how-to-cost-area'      => array(
 					'margin-top' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-tools-area' => array(
+				' .skt-blocks-block-how-to-tools-area'     => array(
 					'margin-top' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
 				),
 				' .skt-blocks-block-how-to-materials-area' => array(
 					'margin-top' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-steps-area' => array(
+				' .skt-blocks-block-how-to-steps-area'     => array(
 					'margin-top' => self::get_css_value( $attr['rowGapMobile'], 'px' ),
 				),
 				' .skt-blocks-block-how-to-steps .wp-block-skt-blocks-info-block' => array(
@@ -9376,7 +9333,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' .skt-blocks-block-how-to-main-heading' => array(
+				' .skt-blocks-block-how-to-main-heading'   => array(
 					'line-height'   => $attr['mainHeadingLineHeight'],
 					'font-size'     => self::get_css_value( $attr['mainHeadingFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
@@ -9403,11 +9360,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'line-height' => $attr['subHeadingLineHeight'],
 					'font-weight' => self::get_css_value( $attr['subHeadingFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-time-value' => array(
+				' .skt-blocks-block-how-to-time-value'     => array(
 					'line-height' => $attr['descriptionLineHeight'],
 					'font-size'   => self::get_css_value( $attr['descriptionFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-cost-value' => array(
+				' .skt-blocks-block-how-to-cost-value'     => array(
 					'line-height' => $attr['descriptionLineHeight'],
 					'font-size'   => self::get_css_value( $attr['descriptionFontSizeTablet'], 'px' ),
 				),
@@ -9419,19 +9376,19 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'line-height' => $attr['descriptionLineHeight'],
 					'font-size'   => self::get_css_value( $attr['descriptionFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-time-area' => array(
+				' .skt-blocks-block-how-to-time-area'      => array(
 					'margin-top' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-cost-area' => array(
+				' .skt-blocks-block-how-to-cost-area'      => array(
 					'margin-top' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-tools-area' => array(
+				' .skt-blocks-block-how-to-tools-area'     => array(
 					'margin-top' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
 				),
 				' .skt-blocks-block-how-to-materials-area' => array(
 					'margin-top' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
 				),
-				' .skt-blocks-block-how-to-steps-area' => array(
+				' .skt-blocks-block-how-to-steps-area'     => array(
 					'margin-top' => self::get_css_value( $attr['rowGapTablet'], 'px' ),
 				),
 				' .skt-blocks-block-how-to-steps .wp-block-skt-blocks-info-block' => array(
@@ -9605,7 +9562,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$notice_bg_color    = 'modern' === $attr['layout'] ? $notice_type_color : '';
 
 			$selectors = array(
-				' ' => array(
+				' '                                        => array(
 					'text-align' => $attr['noticeAlignment'],
 					'padding'    => '' . self::get_css_value( $attr['blockTopPadding'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightPadding'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomPadding'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftPadding'], 'px' ) . ' !important',
 					'margin'     => '' . self::get_css_value( $attr['blockTopMargin'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightMargin'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomMargin'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftMargin'], 'px' ) . ' !important',
@@ -9618,7 +9575,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'align-items'      => 'center',
 					'justify-content'  => 'space-between',
 				),
-				' .skt-blocks-block-inline-notice-title' => array(
+				' .skt-blocks-block-inline-notice-title'   => array(
 					'color'          => $attr['titleColor'],
 					'font-family'    => $attr['titleFontFamily'],
 					'font-size'      => self::get_css_value( $attr['titleFontSize'], 'px' ),
@@ -9651,11 +9608,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' ' => array(
+				' '                                        => array(
 					'padding' => '' . self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightPaddingMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomPaddingMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ) . ' !important',
 					'margin'  => '' . self::get_css_value( $attr['blockTopMarginMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightMarginMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomMarginMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftMarginMobile'], 'px' ) . ' !important',
 				),
-				' .skt-blocks-block-inline-notice-title' => array(
+				' .skt-blocks-block-inline-notice-title'   => array(
 					'font-size' => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 					'padding'   => '' . self::get_css_value( $attr['titlePaddingVerticalMobile'], 'px' ) . ' ' . self::get_css_value( $attr['titlePaddingHorizontalMobile'], 'px' ),
 				),
@@ -9666,11 +9623,11 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                                        => array(
 					'padding' => '' . self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightPaddingTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomPaddingTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ) . ' !important',
 					'margin'  => '' . self::get_css_value( $attr['blockTopMarginTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightMarginTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomMarginTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftMarginTablet'], 'px' ) . ' !important',
 				),
-				' .skt-blocks-block-inline-notice-title' => array(
+				' .skt-blocks-block-inline-notice-title'   => array(
 					'font-size' => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 					'padding'   => '' . self::get_css_value( $attr['titlePaddingVerticalTablet'], 'px' ) . ' ' . self::get_css_value( $attr['titlePaddingHorizontalTablet'], 'px' ),
 				),
@@ -9805,7 +9762,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' ' => array(
+				' '                                      => array(
 					'margin'          => self::get_css_value( $attr['blockTopMargin'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightMargin'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomMargin'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftMargin'], 'px' ) . ' !important',
 					'padding'         => self::get_css_value( $attr['blockTopPadding'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightPadding'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomPadding'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftPadding'], 'px' ) . ' !important',
 					'display'         => 'flex',
@@ -9817,14 +9774,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-color' => $button_background,
 					'border-radius'    => $button_border_radius,
 				),
-				' .skt-blocks-call-mail-button-text' => array(
+				' .skt-blocks-call-mail-button-text'     => array(
 					'color'       => $text_color,
 					'font-family' => $attr['textFontFamily'],
 					'font-size'   => self::get_css_value( $attr['textFontSize'], 'px' ) . ' !important',
 					'font-weight' => $attr['textFontWeight'],
 					'line-height' => $attr['textLineHeight'],
 				),
-				' .skt-blocks-call-mail-button-icon' => array(
+				' .skt-blocks-call-mail-button-icon'     => array(
 					'fill' => $text_color,
 				),
 				' .skt-blocks-call-mail-button-icon svg' => array(
@@ -9853,14 +9810,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-call-mail-button-button-container' => array(
 					'width' => $button_width_css_mobile,
 				),
-				' .skt-blocks-call-mail-button-text' => array(
+				' .skt-blocks-call-mail-button-text'     => array(
 					'font-size' => self::get_css_value( $attr['textFontSizeMobile'], 'px' ) . ' !important',
 				),
 				' .skt-blocks-call-mail-button-icon svg' => array(
 					'height' => self::get_css_value( $attr['iconSizeMobile'], 'px' ) . ' !important',
 					'width'  => self::get_css_value( $attr['iconSizeMobile'], 'px' ) . ' !important',
 				),
-				' ' => array(
+				' '                                      => array(
 					'margin'  => self::get_css_value( $attr['blockTopMarginMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightMarginMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomMarginMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftMarginMobile'], 'px' ) . ' !important',
 					'padding' => self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightPaddingMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomPaddingMobile'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ) . ' !important',
 				),
@@ -9876,14 +9833,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-call-mail-button-button-container' => array(
 					'width' => $button_width_css_tablet,
 				),
-				' .skt-blocks-call-mail-button-text' => array(
+				' .skt-blocks-call-mail-button-text'     => array(
 					'font-size' => self::get_css_value( $attr['textFontSizeTablet'], 'px' ) . ' !important',
 				),
 				' .skt-blocks-call-mail-button-icon svg' => array(
 					'height' => self::get_css_value( $attr['iconSizeTablet'], 'px' ) . ' !important',
 					'width'  => self::get_css_value( $attr['iconSizeTablet'], 'px' ) . ' !important',
 				),
-				' ' => array(
+				' '                                      => array(
 					'margin'  => self::get_css_value( $attr['blockTopMarginTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightMarginTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomMarginTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftMarginTablet'], 'px' ) . ' !important',
 					'padding' => self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockRightPaddingTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockBottomPaddingTablet'], 'px' ) . ' ' . self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ) . ' !important',
 				),
@@ -10514,7 +10471,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$newopacity = $attr['opacity'] / 100;
 
 			$selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'margin-top'       => self::get_css_value( $attr['blockTopMargin'], 'px' ) . '!important',
 					'margin-bottom'    => self::get_css_value( $attr['blockBottomMargin'], 'px' ) . '!important',
 					'margin-left'      => self::get_css_value( $attr['blockLeftMargin'], 'px' ) . '!important',
@@ -10544,7 +10501,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'min-width'        => 'fit-content',
 					'max-width'        => '100%',
 				),
-				' .skt-blocks-share-icon' => array(
+				' .skt-blocks-share-icon'                 => array(
 					'border-radius'    => $icon_shape_radius,
 					'fill'             => 'custom' === $attr['iconColorType'] ? $attr['iconPrimaryColor'] : '',
 					'background-color' => 'custom' === $attr['iconColorType'] && 'flat' === $attr['skin'] ? $attr['iconSecondaryColor'] : '',
@@ -10561,15 +10518,15 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding'          => 'boxed' === $attr['skin'] || 'minimal' === $attr['skin'] ? '0 10px 0 10px' : '',
 					'background-color' => ( 'boxed' === $attr['skin'] || 'minimal' === $attr['skin'] ) ? $attr['iconSecondaryColor'] : '',
 				),
-				' .skt-blocks-share-icon > a:last-child' => array(
+				' .skt-blocks-share-icon > a:last-child'  => array(
 					'padding' => ( 'boxed' === $attr['skin'] || 'minimal' === $attr['skin'] ) ? '0 10px 0 0' : '',
 				),
-				' .skt-blocks-share-icon-svg svg' => array(
+				' .skt-blocks-share-icon-svg svg'         => array(
 					'height' => self::get_css_value( $attr['iconSize'], 'px' ),
 					'width'  => self::get_css_value( $attr['iconSize'], 'px' ),
 					'fill'   => 'custom' === $attr['iconColorType'] ? $attr['iconPrimaryColor'] : '',
 				),
-				' .skt-blocks-share-icons-container' => array(
+				' .skt-blocks-share-icons-container'      => array(
 					'display'               => 'inline-grid',
 					'grid-template-columns' =>
 					'auto' !== $attr['iconColumns'] ? 'repeat(' . $attr['iconColumns'] . ' , auto)' : '',
@@ -10578,7 +10535,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'grid-column-gap'       => self::get_css_value( $attr['iconColumnsGap'], 'px' ),
 					'grid-row-gap'          => self::get_css_value( $attr['iconRowsGap'], 'px' ),
 				),
-				' .skt-blocks-share-icon-label' => array(
+				' .skt-blocks-share-icon-label'           => array(
 					'font-size'   => self::get_css_value( $attr['labelFontSize'], 'px' ),
 					'font-family' => $attr['labelFontFamily'],
 					'font-weight' => $attr['labelFontWeight'],
@@ -10601,7 +10558,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-icon-pinterest, .skt-blocks-icon-pinterest-p, .skt-blocks-icon-pinterest-square' => array(
 					'fill' => '#bb0000',
 				),
-				' .skt-blocks-icon-instagram' => array(
+				' .skt-blocks-icon-instagram'             => array(
 					'fill' => '#e95950',
 				),
 				' .skt-blocks-icon-snapchat, .skt-blocks-icon-snapchat-ghost,  .skt-blocks-icon-snapchat-square' => array(
@@ -10613,7 +10570,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-icon-vimeo, .skt-blocks-icon-vimeo-v, .skt-blocks-icon-vimeo-square' => array(
 					'fill' => '#aad450',
 				),
-				' .skt-blocks-icon-quora' => array(
+				' .skt-blocks-icon-quora'                 => array(
 					'fill' => '#a82400',
 				),
 				' .skt-blocks-icon-google-plus, .skt-blocks-icon-google-plus-g, .skt-blocks-icon-google-plus-square' => array(
@@ -10622,7 +10579,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-icon-reddit, .skt-blocks-icon-reddit-alien, .skt-blocks-icon-reddit-square' => array(
 					'fill' => '#FF5700',
 				),
-				' .skt-blocks-icon-skype' => array(
+				' .skt-blocks-icon-skype'                 => array(
 					'fill' => '#00aff0',
 				),
 				' .skt-blocks-icon-telegram, .skt-blocks-icon-telegram-plane' => array(
@@ -10631,13 +10588,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-icon-whatsapp, .skt-blocks-icon-whatsapp-square' => array(
 					'fill' => '#34B7F1',
 				),
-				' .skt-blocks-icon-envelope' => array(
+				' .skt-blocks-icon-envelope'              => array(
 					'fill' => '#BB001B',
 				),
 			);
 
 			$mobile_selectors = array(
-				' ' => array(
+				' '                                  => array(
 					'margin-top'     => self::get_css_value( $attr['blockTopMarginMobile'], 'px' ) . '!important',
 					'margin-bottom'  => self::get_css_value( $attr['blockBottomMarginMobile'], 'px' ) . '!important',
 					'margin-left'    => self::get_css_value( $attr['blockLeftMarginMobile'], 'px' ) . '!important',
@@ -10647,7 +10604,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ) . '!important',
 					'padding-right'  => self::get_css_value( $attr['blockRightPaddingMobile'], 'px' ) . '!important',
 				),
-				' .skt-blocks-share-icon-label' => array(
+				' .skt-blocks-share-icon-label'      => array(
 					'font-size' => self::get_css_value( $attr['labelFontSizeMobile'], 'px' ),
 				),
 				' .skt-blocks-share-icons-container' => array(
@@ -10659,7 +10616,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                                  => array(
 					'margin-top'     => self::get_css_value( $attr['blockTopMarginTablet'], 'px' ) . '!important',
 					'margin-bottom'  => self::get_css_value( $attr['blockBottomMarginTablet'], 'px' ) . '!important',
 					'margin-left'    => self::get_css_value( $attr['blockLeftMarginTablet'], 'px' ) . '!important',
@@ -10669,7 +10626,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ) . '!important',
 					'padding-right'  => self::get_css_value( $attr['blockRightPaddingTablet'], 'px' ) . '!important',
 				),
-				' .skt-blocks-share-icon-label' => array(
+				' .skt-blocks-share-icon-label'      => array(
 					'font-size' => self::get_css_value( $attr['labelFontSizeTablet'], 'px' ),
 				),
 				' .skt-blocks-share-icons-container' => array(
@@ -10795,7 +10752,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				$box_shadow_position_css = '';
 			}
 			$selectors          = array(
-				' '      => array(
+				' '                               => array(
 					'padding-top'               => self::get_css_value( $attr['tabsTopPadding'], 'px' ) . '!important',
 					'padding-bottom'            => self::get_css_value( $attr['tabsBottomPadding'], 'px' ) . '!important',
 					'padding-left'              => self::get_css_value( $attr['tabsLeftPadding'], 'px' ) . '!important',
@@ -10824,7 +10781,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'animation-iteration-count' => 'once' === $attr['animationRepeat'] ? 1 : 'infinite',
 					'box-shadow'                => $attr['boxShadowHOffset'] . 'px ' . $attr['boxShadowVOffset'] . 'px ' . $attr['boxShadowBlur'] . 'px ' . $attr['boxShadowSpread'] . 'px ' . $attr['boxShadowColor'] . ' ' . $box_shadow_position_css,
 				),
-				':hover' => array(
+				':hover'                          => array(
 					'background-color' => 'color' === $attr['backgroundType'] ? self::hex_to_rgb( $attr['backgroundHoverColor'] ? $attr['backgroundHoverColor'] : '#fff', $img_opacity ) : '',
 					'background-image' => 'gradient' === $attr['backgroundType'] ? self::generate_background_image_effect(
 						self::hex_to_rgb( $attr['hoverbackgroundColor1'], $img_opacity ),
@@ -10881,7 +10838,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'   => self::get_css_value( $attr['tabContentFontSize'], 'px' ),
 					'line-height' => self::get_css_value( $attr['tabContentLineHeight'], 'px' ),
 				),
-				'.skt-blocks-vstyle8-right' => array(
+				'.skt-blocks-vstyle8-right'       => array(
 					'flex-direction' => 'row-reverse',
 				),
 			);
@@ -10942,7 +10899,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'tabHeaderOptions'         => '',
 				'activeTab'                => 0,
 				'tabActiveFrontend'        => 0,
-				'alignTabs'                => 'left',
+				'alignTabs'                => '',
 				'tabsStyleD'               => 'hstyle3',
 				'tabsStyleT'               => 'hstyle3',
 				'tabsStyleM'               => 'hstyle3',
@@ -10964,7 +10921,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'tabContentFontSizeTablet' => '',
 				'tabContentFontWeight'     => '',
 				'tabContentLineHeight'     => '',
-				'alignTabs'                => '',
 				'tabsZindex'               => 0,
 				'tabsTopPadding'           => 0,
 				'tabsBottomPadding'        => 0,
@@ -11085,13 +11041,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$box_shadow = self::get_css_value( $attr['boxShadowHOffset'], 'px' ) . ' ' . self::get_css_value( $attr['boxShadowVOffset'], 'px' ) . ' ' . self::get_css_value( $attr['boxShadowBlur'], 'px' ) . ' ' . self::get_css_value( $attr['boxShadowSpread'], 'px' ) . ' ' . $attr['boxShadowColor'] . ' ' . $box_shadow_position_css;
 
 			$selectors = array(
-				' .skt-blocks-block-grid'      => array(
+				' .skt-blocks-block-grid'            => array(
 					'display'               => 'grid',
 					'grid-template-columns' => 'repeat(' . $attr['columns'] . ', 1fr)',
 					'grid-column-gap'       => self::get_css_value( $attr['columnGap'], 'px' ),
 					'grid-row-gap'          => self::get_css_value( $attr['rowGap'], 'px' ),
 				),
-				' .skt-blocks-block-box'       => array(
+				' .skt-blocks-block-box'             => array(
 					'border'           => $border_grid,
 					'border-radius'    => $border_radius_grid,
 					'padding'          => self::get_css_value( $attr['contentPadding'], 'px' ),
@@ -11099,7 +11055,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'text-align'       => $attr['alignment'],
 					'box-shadow'       => $box_shadow,
 				),
-				' .skt-blocks-block-title'     => array(
+				' .skt-blocks-block-title'           => array(
 					'color'         => $attr['titleColor'],
 					'margin-bottom' => self::get_css_value( $attr['titleBottomSpace'], 'px' ),
 					'margin-top'    => 0,
@@ -11108,14 +11064,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight'   => $attr['titleFontWeight'],
 					'line-height'   => $attr['titleLineHeight'],
 				),
-				' .skt-blocks-block-count'     => array(
+				' .skt-blocks-block-count'           => array(
 					'color'       => $attr['countColor'],
 					'font-family' => $attr['countFontFamily'],
 					'font-size'   => self::get_css_value( $attr['countFontSize'], 'px' ),
 					'font-weight' => $attr['countFontWeight'],
 					'line-height' => $attr['countLineHeight'],
 				),
-				' .skt-blocks-block-list-item' => array(
+				' .skt-blocks-block-list-item'       => array(
 					'list-style'  => $attr['listStyle'],
 					'color'       => $attr['listStyleColor'],
 					'font-family' => $attr['listFontFamily'],
@@ -11126,18 +11082,18 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-block-list-item:hover' => array(
 					'color' => $attr['listStyleColorHover'],
 				),
-				' .skt-blocks-block-link-name' => array(
+				' .skt-blocks-block-link-name'       => array(
 					'color'   => $attr['listTextColor'],
 					'display' => 'inline',
 				),
 				' .skt-blocks-block-link-name:hover' => array(
 					'color' => $attr['listTextColorHover'],
 				),
-				' .skt-blocks-block-link-wrap' => array(
+				' .skt-blocks-block-link-wrap'       => array(
 					'margin-bottom' => self::get_css_value( $attr['listBottomMargin'], 'px' ),
 					'margin-top'    => self::get_css_value( $attr['listTopMargin'], 'px' ),
 				),
-				' .skt-blocks-block-separator' => array(
+				' .skt-blocks-block-separator'       => array(
 					'border-bottom-style' => $attr['separatorStyle'],
 					'border-bottom-width' => self::get_css_value( $border_bottom_width, 'px' ),
 					'border-bottom-color' => $border_bottom_color,
@@ -11228,7 +11184,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'orderBy'                => 'date',
 				'postsToShow'            => '8',
 				'noTaxDisplaytext'       => __( 'Taxonomy Not Available.', 'skt-blocks' ),
-				'showEmptyTaxonomy'      => false,
 				'titleTag'               => 'div',
 				'alignment'              => 'center',
 				'listStyle'              => 'disc',
@@ -11358,13 +11313,13 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$tablet_selectors = array();
 
 			$selectors = array(
-				' ' => array(
+				' '                                     => array(
 					'width'         => $width,
 					'border-radius' => $border_radius,
 					'padding'       => '0 !important',
 					'max-width'     => '100%',
 				),
-				' .skt-blocks-search-form__input' => array(
+				' .skt-blocks-search-form__input'       => array(
 					'border-top'       => $input_border_top . ' !important',
 					'border-right'     => $input_border_right . ' !important',
 					'border-bottom'    => $input_border_bottom . ' !important',
@@ -11382,7 +11337,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'color'   => $attr['inputTextColor'],
 					'opacity' => 0.6,
 				),
-				' .skt-blocks-search-submit' => array(
+				' .skt-blocks-search-submit'            => array(
 					'border-top'       => $border . ' !important',
 					'border-bottom'    => $border . ' !important',
 					'border-left'      => 0 . ' !important',
@@ -11395,10 +11350,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'width'            => self::get_css_value( $button_size, 'px' ),
 					'background-color' => $attr['buttonBackgroundColor'],
 				),
-				' .skt-blocks-search-submit:hover' => array(
+				' .skt-blocks-search-submit:hover'      => array(
 					'background-color' => $attr['buttonBackgroundHoverColor'],
 				),
-				' .skt-blocks-search-icon-wrap' => array(
+				' .skt-blocks-search-icon-wrap'         => array(
 					'border-top'       => $icon_border_top . ' !important',
 					'border-bottom'    => $icon_border_bottom . ' !important',
 					'border-left'      => $icon_border_left . ' !important',
@@ -11411,7 +11366,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'width'            => 'fit-content',
 					'padding'          => $icon_and_text_padding,
 				),
-				' .skt-blocks-search-icon-wrap svg' => array(
+				' .skt-blocks-search-icon-wrap svg'     => array(
 					'width'  => self::get_css_value( $attr['iconSize'], 'px' ),
 					'height' => self::get_css_value( $attr['iconSize'], 'px' ),
 					'fill'   => $icon_color,
@@ -11419,7 +11374,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'  .skt-blocks-search-submit:hover .skt-blocks-search-icon-wrap svg' => array(
 					'fill' => $attr['iconHoverColor'],
 				),
-				' .skt-blocks-search-button-text' => array(
+				' .skt-blocks-search-button-text'       => array(
 					'color'       => $attr['buttonTextColor'],
 					'font-family' => $attr['buttonFontFamily'],
 					'font-size'   => self::get_css_value( $attr['buttonFontSize'], 'px' ),
@@ -11443,14 +11398,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size' => self::get_css_value( $attr['inputFontSizeMobile'], 'px' ),
 					'padding'   => $input_box_padding_mobile,
 				),
-				' .skt-blocks-search-icon-wrap' => array(
+				' .skt-blocks-search-icon-wrap'   => array(
 					'padding' => $icon_and_text_padding_mobile,
 				),
 				' .skt-blocks-search-button-text' => array(
 					'font-size' => self::get_css_value( $attr['buttonFontSizeMobile'], 'px' ),
 					'padding'   => $icon_and_text_padding_mobile,
 				),
-				' .skt-blocks-search-submit' => array(
+				' .skt-blocks-search-submit'      => array(
 					'padding' => $button_padding_mobile,
 				),
 			);
@@ -11460,14 +11415,14 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size' => self::get_css_value( $attr['inputFontSizeTablet'], 'px' ),
 					'padding'   => $input_box_padding_tablet,
 				),
-				' .skt-blocks-search-icon-wrap' => array(
+				' .skt-blocks-search-icon-wrap'   => array(
 					'padding' => $icon_and_text_padding_tablet,
 				),
 				' .skt-blocks-search-button-text' => array(
 					'font-size' => self::get_css_value( $attr['buttonFontSizeTablet'], 'px' ),
 					'padding'   => $icon_and_text_padding_tablet,
 				),
-				' .skt-blocks-search-submit' => array(
+				' .skt-blocks-search-submit'      => array(
 					'padding' => $button_padding_tablet,
 				),
 			);
@@ -11500,8 +11455,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'blockBorderStyle'           => 'none',
 				'blockBorderWidth'           => 0,
 				'inputTopPadding'            => 15,
-				'inputRightPadding'          => 15,
-				'inputRightPadding'          => 15,
 				'inputRightPadding'          => 15,
 				'inputBottomPadding'         => 15,
 				'inputLeftPadding'           => 15,
@@ -11558,7 +11511,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$tablet_selectors = array();
 
 			$selectors = array(
-				' ' => array(
+				' '                                      => array(
 					'padding-top'    => self::get_css_value( $attr['instaTopPadding'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['instaBottomPadding'], 'px' ) . '!important',
 					'padding-left'   => self::get_css_value( $attr['instaLeftPadding'], 'px' ) . '!important',
@@ -11568,27 +11521,27 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'margin-left'    => self::get_css_value( $attr['instaLeftMargin'], 'px' ),
 					'margin-right'   => self::get_css_value( $attr['instaRightMargin'], 'px' ),
 				),
-				' .skt-blocks-intro-page' => array(
+				' .skt-blocks-intro-page'                => array(
 					'border'  => '1px solid black',
 					'padding' => '0 20px',
 				),
-				' .skt-blocks-intro-page p > a' => array(
+				' .skt-blocks-intro-page p > a'          => array(
 					'color' => 'blue',
 				),
 				' .skt-blocks-instagram-posts-container' => array(
 					'grid-template-columns' => 'repeat(' . $attr['columns'] . ', 1fr)',
 					'grid-gap'              => self::get_css_value( $attr['imagesGap'], 'px' ),
 				),
-				' .skt-blocks-instagram-image' => array(
+				' .skt-blocks-instagram-image'           => array(
 					'border-radius' => self::get_css_value( $attr['borderRadius'], '%' ),
 				),
-				' .skt-blocks-instagram-wrapper' => array(
+				' .skt-blocks-instagram-wrapper'         => array(
 					'width' => self::get_css_value( 100, '%' ),
 				),
 			);
 
 			$mobile_selectors = array(
-				' ' => array(
+				' '                                      => array(
 					'padding-top'    => self::get_css_value( $attr['instaTopPaddingMobile'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['instaBottomPaddingMobile'], 'px' ) . '!important',
 					'padding-left'   => self::get_css_value( $attr['instaLeftPaddingMobile'], 'px' ) . '!important',
@@ -11604,7 +11557,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                                      => array(
 					'padding-top'    => self::get_css_value( $attr['instaTopPaddingTablet'], 'px' ) . '!important',
 					'padding-bottom' => self::get_css_value( $attr['instaBottomPaddingTablet'], 'px' ) . '!important',
 					'padding-left'   => self::get_css_value( $attr['instaLeftPaddingTablet'], 'px' ) . '!important',
@@ -11790,7 +11743,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			$block_opacity = $attr['blockOpacity'] / 100;
 
 			$selectors = array(
-				' '                                      => array(
+				' '                           => array(
 					'opacity'        => $block_opacity,
 					'z-index'        => $attr['zIndex'],
 					'max-width'      => self::get_css_value( $attr['containerWidth'], 'px' ),
@@ -11807,12 +11760,12 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-text-container' => array(
 					'padding' => self::get_css_value( $attr['contentPadding'], 'px' ),
 				),
-				' .skt-blocks-separator' => array(
+				' .skt-blocks-separator'      => array(
 					'height'           => self::get_css_value( $attr['columnDividerHeight'], 'px' ),
 					'width'            => self::get_css_value( $attr['columnDividerWidth'], 'px' ),
 					'background-color' => $attr['dividerColor'],
 				),
-				' .skt-blocks-title' => array(
+				' .skt-blocks-title'          => array(
 					'margin-bottom' => self::get_css_value( $attr['titleBottomMargin'], 'px' ),
 					'margin-left'   => 'right' !== $attr['contentAlign'] || ( 'right' === $attr['contentAlign'] && '' !== $attr['titleAlign'] ) ? 'right' !== $attr['titleAlign'] ? self::get_css_value( $attr['titleLeftMargin'], 'px' ) : '' : '',
 					'margin-right'  => 'left' !== $attr['contentAlign'] || ( 'left' === $attr['contentAlign'] && '' !== $attr['titleAlign'] ) ? 'left' !== $attr['titleAlign'] ? self::get_css_value( $attr['titleRightMargin'], 'px' ) : '' : '',
@@ -11823,7 +11776,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight'   => $attr['titleFontWeight'],
 					'line-height'   => $attr['titleLineHeight'],
 				),
-				' .skt-blocks-subtitle' => array(
+				' .skt-blocks-subtitle'       => array(
 					'margin-bottom' => self::get_css_value( $attr['subtitleBottomMargin'], 'px' ),
 					'margin-left'   => 'right' !== $attr['contentAlign'] || ( 'right' === $attr['contentAlign'] && '' !== $attr['subtitleAlign'] ) ? 'right' !== $attr['subtitleAlign'] ? self::get_css_value( $attr['subtitleLeftMargin'], 'px' ) : '' : '',
 					'margin-right'  => 'left' !== $attr['contentAlign'] || ( 'left' === $attr['contentAlign'] && '' !== $attr['subtitleAlign'] ) ? 'left' !== $attr['subtitleAlign'] ? self::get_css_value( $attr['subtitleRightMargin'], 'px' ) : '' : '',
@@ -11834,7 +11787,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-weight'   => $attr['subtitleFontWeight'],
 					'line-height'   => $attr['subtitleLineHeight'],
 				),
-				' .skt-blocks-text-content' => array(
+				' .skt-blocks-text-content'   => array(
 					'margin-bottom' => self::get_css_value( $attr['textBottomMargin'], 'px' ),
 					'text-align'    => $attr['textAlign'],
 					'color'         => $attr['textColor'],
@@ -11846,7 +11799,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' '                                      => array(
+				' '                           => array(
 					'max-width'      => self::get_css_value( $attr['containerWidthMobile'], 'px' ),
 					'margin-top'     => self::get_css_value( $attr['containerTopMarginMobile'], 'px!important' ),
 					'margin-right'   => self::get_css_value( $attr['containerRightMarginMobile'], 'px!important' ),
@@ -11863,30 +11816,30 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'grid-template-columns' => '1fr',
 					'grid-row-gap'          => '10px',
 				),
-				' .skt-blocks-separator' => array(
+				' .skt-blocks-separator'      => array(
 					'height' => $attr['columnDividerHeightMobile'] . 'px',
 					'width'  => self::get_css_value( $attr['columnDividerWidthMobile'], 'px' ),
 				),
-				' .skt-blocks-title' => array(
+				' .skt-blocks-title'          => array(
 					'margin-bottom' => self::get_css_value( $attr['titleBottomMarginMobile'], 'px' ),
 					'margin-left'   => 'right' !== $attr['titleAlign'] ? self::get_css_value( $attr['titleLeftMarginMobile'], 'px' ) : '',
 					'margin-right'  => 'left' !== $attr['titleAlign'] ? self::get_css_value( $attr['titleRightMarginMobile'], 'px' ) : '',
 					'font-size'     => self::get_css_value( $attr['titleFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-subtitle' => array(
+				' .skt-blocks-subtitle'       => array(
 					'margin-bottom' => self::get_css_value( $attr['subtitleBottomMarginMobile'], 'px' ),
 					'margin-left'   => 'right' !== $attr['subtitleAlign'] ? self::get_css_value( $attr['subtitleLeftMarginMobile'], 'px' ) : '',
 					'margin-right'  => 'left' !== $attr['subtitleAlign'] ? self::get_css_value( $attr['subtitleRightMarginMobile'], 'px' ) : '',
 					'font-size'     => self::get_css_value( $attr['subtitleFontSizeMobile'], 'px' ),
 				),
-				' .skt-blocks-text-content' => array(
+				' .skt-blocks-text-content'   => array(
 					'margin-bottom' => self::get_css_value( $attr['textBottomMarginMobile'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['textFontSizeMobile'], 'px' ),
 				),
 			);
 
 			$tablet_selectors = array(
-				' '                                      => array(
+				' '                           => array(
 					'max-width'      => self::get_css_value( $attr['containerWidthTablet'], 'px' ),
 					'margin-top'     => self::get_css_value( $attr['containerTopMarginTablet'], 'px!important' ),
 					'margin-right'   => self::get_css_value( $attr['containerRightMarginTablet'], 'px!important' ),
@@ -11900,23 +11853,23 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				' .skt-blocks-text-container' => array(
 					'padding' => self::get_css_value( $attr['contentPaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-title' => array(
+				' .skt-blocks-title'          => array(
 					'margin-bottom' => self::get_css_value( $attr['titleBottomMarginTablet'], 'px' ),
 					'margin-left'   => 'right' !== $attr['titleAlign'] ? self::get_css_value( $attr['titleLeftMarginTablet'], 'px' ) : '',
 					'margin-right'  => 'left' !== $attr['titleAlign'] ? self::get_css_value( $attr['titleRightMarginTablet'], 'px' ) : '',
 					'font-size'     => self::get_css_value( $attr['titleFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-subtitle' => array(
+				' .skt-blocks-subtitle'       => array(
 					'margin-bottom' => self::get_css_value( $attr['subtitleBottomMarginTablet'], 'px' ),
 					'margin-left'   => 'right' !== $attr['subtitleAlign'] ? self::get_css_value( $attr['subtitleLeftMarginTablet'], 'px' ) : '',
 					'margin-right'  => 'left' !== $attr['subtitleAlign'] ? self::get_css_value( $attr['subtitleRightMarginTablet'], 'px' ) : '',
 					'font-size'     => self::get_css_value( $attr['subtitleFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-text-content' => array(
+				' .skt-blocks-text-content'   => array(
 					'margin-bottom' => self::get_css_value( $attr['textBottomMarginTablet'], 'px' ),
 					'font-size'     => self::get_css_value( $attr['textFontSizeTablet'], 'px' ),
 				),
-				' .skt-blocks-separator' => array(
+				' .skt-blocks-separator'      => array(
 					'height' => $attr['columnDividerHeightTablet'] . 'px',
 					'width'  => self::get_css_value( $attr['columnDividerWidthTablet'], 'px' ),
 				),
@@ -12076,7 +12029,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			}
 
 			$selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'text-align'     => $attr['blockAlign'],
 					'padding-top'    => self::get_css_value( $attr['blockTopPadding'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPadding'], 'px' ),
@@ -12138,10 +12091,10 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'background-repeat'     => 'no-repeat',
 					'background-size'       => 'cover',
 				),
-				' .skt-blocks-feature-image' => array(
+				' .skt-blocks-feature-image'              => array(
 					'width' => self::get_css_value( $attr['imageWidth'], 'px' ),
 				),
-				' .skt-blocks-feature-image-wrap' => array(
+				' .skt-blocks-feature-image-wrap'         => array(
 					'margin-bottom' => self::get_css_value( $attr['imageSpace'], 'px' ),
 				),
 				' .wp-block-skt-blocks-feature-grid-item__title' => array(
@@ -12194,7 +12147,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 						$attr['buttonBoxShadowColor'] .
 						' ' .
 						$button_box_shadow_position_css,
-					'margin-bottom'    => self::get_css_value( $attr['buttonSpace'], 'px' ),
 				),
 				' .wp-block-skt-blocks-feature-grid-item__button:hover' => array(
 					'color'            => $attr['ctaHoverColor'] . '!important',
@@ -12205,7 +12157,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$mobile_selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingMobile'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingMobile'], 'px' ),
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingMobile'], 'px' ),
@@ -12217,7 +12169,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['columnLeftPaddingMobile'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['columnRightPaddingMobile'], 'px' ),
 				),
-				' .skt-blocks-feature-image-wrap' => array(
+				' .skt-blocks-feature-image-wrap'         => array(
 					'margin-bottom' => self::get_css_value( $attr['imageSpaceMobile'], 'px' ),
 				),
 				' .wp-block-skt-blocks-feature-grid-item__title' => array(
@@ -12228,7 +12180,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['descFontSizeMobile'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['descSpaceMobile'], 'px' ),
 				),
-				' .skt-blocks-feature-image' => array(
+				' .skt-blocks-feature-image'              => array(
 					'width' => self::get_css_value( $attr['imageWidthMobile'], 'px' ),
 
 				),
@@ -12244,7 +12196,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 			);
 
 			$tablet_selectors = array(
-				' ' => array(
+				' '                                       => array(
 					'padding-top'    => self::get_css_value( $attr['blockTopPaddingTablet'], 'px' ),
 					'padding-bottom' => self::get_css_value( $attr['blockBottomPaddingTablet'], 'px' ),
 					'padding-left'   => self::get_css_value( $attr['blockLeftPaddingTablet'], 'px' ),
@@ -12256,7 +12208,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'padding-left'   => self::get_css_value( $attr['columnLeftPaddingTablet'], 'px' ),
 					'padding-right'  => self::get_css_value( $attr['columnRightPaddingTablet'], 'px' ),
 				),
-				' .skt-blocks-feature-image-wrap' => array(
+				' .skt-blocks-feature-image-wrap'         => array(
 					'margin-bottom' => self::get_css_value( $attr['imageSpaceTablet'], 'px' ),
 
 				),
@@ -12268,7 +12220,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 					'font-size'     => self::get_css_value( $attr['descFontSizeTablet'], 'px' ),
 					'margin-bottom' => self::get_css_value( $attr['descSpaceTablet'], 'px' ),
 				),
-				' .skt-blocks-feature-image' => array(
+				' .skt-blocks-feature-image'              => array(
 					'width' => self::get_css_value( $attr['imageWidthTablet'], 'px' ),
 
 				),
@@ -12409,7 +12361,6 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 				'imageSpace'                => 15,
 				'titleSpace'                => 15,
 				'descSpace'                 => 20,
-				'buttonSpace'               => 15,
 				'imageSpaceMobile'          => '',
 				'titleSpaceMobile'          => '',
 				'descSpaceMobile'           => '',
@@ -12484,7 +12435,7 @@ if ( ! class_exists( 'Skt_Blocks_Frontend_Styles' ) ) {
 		 */
 		public static function get_css_value( $value = '', $unit = '' ) {
 
-			if ( '' == $value ) { // phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison
+			if ( '' == $value ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Value may be an int, a float or a string.
 				return $value;
 			}
 

@@ -1,11 +1,14 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
 /**
- * Server-side rendering for the post grid block
+ * Server-side rendering for the post timeline block
  *
  * @since   1.0.0
  * @package SKT Blocks
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Renders the post grid block on server.
@@ -62,7 +65,7 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 	if ( ! empty( $attributes['bgColor'] || $attributes['borderRadius'] ) ) {
 		$wrapper_styles .= 'background-color:' . $attributes['bgColor'] . '; border-radius: ' . $attributes['borderRadius'] . 'px;';
 	}
-	
+
 	/* Post Grid wrapper styles. */
 	if ( ! empty( $wrapper_styles ) ) {
 		$wrapper_style = $wrapper_styles;
@@ -382,6 +385,11 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 					$post_title_tag = 'h2';
 				}
 
+				// Security: this value is used as an HTML tag name, and esc_attr() does not
+				// remove spaces or "=", so restrict it to a known-safe allowlist of tags.
+				$skt_allowed_title_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div' );
+				$post_title_tag         = in_array( strtolower( (string) $post_title_tag ), $skt_allowed_title_tags, true ) ? strtolower( (string) $post_title_tag ) : 'h2';
+
 				$post_grid_markup .= sprintf(
 					'<%3$s class="skt-blocks-block-post-timeline-title" style="' . safecss_filter_attr( $heading_style ) . '"><a href="%1$s" rel="bookmark" style="' . safecss_filter_attr( $heading_color ) . '">%2$s</a></%3$s>',
 					esc_url( get_permalink( $post_id ) ),
@@ -536,7 +544,7 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 				'</section>'
 			);
 
-			$index++;
+			++$index;
 
 		}
 
@@ -614,7 +622,9 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 				$section_title_tag = 'h2';
 			}
 
-			$section_title = '<' . esc_attr( $section_title_tag ) . ' class="skt-blocks-post-grid-section-title">' . esc_html( $attributes['sectionTitle'] ) . '</' . esc_attr( $section_title_tag ) . '>';
+			// Security: used as an HTML tag name, so allow only known tags.
+			$section_title_tag = in_array( $section_title_tag, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div' ), true ) ? $section_title_tag : 'h2';
+			$section_title     = '<' . esc_attr( $section_title_tag ) . ' class="skt-blocks-post-grid-section-title">' . esc_html( $attributes['sectionTitle'] ) . '</' . esc_attr( $section_title_tag ) . '>';
 		} else {
 			$section_title = null;
 		}
@@ -622,45 +632,45 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 		/* Post grid section tag */
 		if ( isset( $attributes['sectionTag'] ) ) {
 			$allowed_tags = array( 'section', 'div', 'article', 'main' );
-		    if ( in_array( $attributes['sectionTag'], $allowed_tags, true ) ) {
-		        $section_tag = $attributes['sectionTag'];
-		    } else {
-		        $section_tag = 'section';
-		    }
+			if ( in_array( $attributes['sectionTag'], $allowed_tags, true ) ) {
+				$section_tag = $attributes['sectionTag'];
+			} else {
+				$section_tag = 'section';
+			}
 		} else {
 			$section_tag = 'section';
 		}
 
-		$boxShadowPositionCSS = $attributes['boxShadowPosition'];
+		$box_shadow_position_css = $attributes['boxShadowPosition'];
 
 		if ( 'outset' === $attributes['boxShadowPosition'] ) {
-			$boxShadowPositionCSS = '';
+			$box_shadow_position_css = '';
 		}
 
 		$styles =
 			'<style type="text/css">
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__line {
-                background-color: ' . $attributes['connectorColor'] . ';
+				background-color: ' . $attributes['connectorColor'] . ';
 				width: ' . $attributes['connectorWidth'] . 'px;
-            }
+			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__line:hover {
-                background-color: ' . $attributes['separatorFillColor'] . ';
-            }
-            .wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__out-view-icon svg{
-                fill: ' . $attributes['iconColor'] . ';
-            }
+				background-color: ' . $attributes['separatorFillColor'] . ';
+			}
+			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__out-view-icon svg{
+				fill: ' . $attributes['iconColor'] . ';
+			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__out-view-icon svg:hover{
-                fill: ' . $attributes['iconFocus'] . ';
-            }
-            .wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__marker.skt-blocks-timeline__out-view-icon{
-                background-color: ' . $attributes['separatorBg'] . ';
+				fill: ' . $attributes['iconFocus'] . ';
+			}
+			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__marker.skt-blocks-timeline__out-view-icon{
+				background-color: ' . $attributes['separatorBg'] . ';
 				border: ' . $attributes['borderWidth'] . 'px solid;
-                border-color: ' . $attributes['separatorBorder'] . ';
-            }
+				border-color: ' . $attributes['separatorBorder'] . ';
+			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__marker.skt-blocks-timeline__out-view-icon:hover{
-                background-color: ' . $attributes['iconBgFocus'] . ';
-                border-color: ' . $attributes['borderFocus'] . ';
-            }
+				background-color: ' . $attributes['iconBgFocus'] . ';
+				border-color: ' . $attributes['borderFocus'] . ';
+			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-block-post-timeline-more-link.skt-blocks-text-link {
 				color: ' . $attributes['continueColor'] . ';
 			}
@@ -669,12 +679,12 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__link_parent {
 				background-color: ' . $attributes['continuebgColor'] . ';
-                border: 1px solid ' . $attributes['borderColor'] . ';
-				box-shadow: ' . $attributes['boxShadowHOffset'] . 'px ' . $attributes['boxShadowVOffset'] . 'px ' . $attributes['boxShadowBlur'] . 'px ' . $attributes['boxShadowSpread'] . 'px ' . $attributes['boxShadowColor'] . ' ' . $boxShadowPositionCSS . ';
+				border: 1px solid ' . $attributes['borderColor'] . ';
+				box-shadow: ' . $attributes['boxShadowHOffset'] . 'px ' . $attributes['boxShadowVOffset'] . 'px ' . $attributes['boxShadowBlur'] . 'px ' . $attributes['boxShadowSpread'] . 'px ' . $attributes['boxShadowColor'] . ' ' . $box_shadow_position_css . ';
 			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__link_parent:hover {
 				background-color: ' . $attributes['continuebghColor'] . ';
-                border: 1px solid ' . $attributes['borderHColor'] . ';
+				border: 1px solid ' . $attributes['borderHColor'] . ';
 			}
 			.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'] . ' .skt-blocks-timeline__center-block .skt-blocks-timeline__marker {
 				margin-left: ' . $attributes['horSpace'] . 'px;
@@ -724,10 +734,12 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 					right: calc(' . $attributes['bgSize'] . 'px/2);
 				}
 			}
-            </style>';
+			</style>';
+			// Security: attribute values are printed inside <style>; remove every "<" from the CSS.
+			$styles = '<style type="text/css">' . str_replace( '<', '', preg_replace( '#^\s*<style type="text/css">|</style>\s*$#', '', $styles ) ) . '</style>';
 
 		/* Tablet / Mobile overrides: only output when a value is set. */
-		$skt_pt_scope = '.wp-block-skt-blocks-post-timeline-' . $attributes['block_id'];
+		$skt_pt_scope = '.wp-block-skt-blocks-post-timeline-' . preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $attributes['block_id'] );
 		$skt_pt_map   = array(
 			'contentPadding' => array( array( ' .skt-blocks-content', 'padding' ) ),
 			'blockSpace'     => array( array( ' .skt-blocks-timeline__events-new', 'margin-bottom' ) ),
@@ -765,9 +777,9 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 
 		/* Output the post markup */
 		/**
+		 * Section tag is escaped below.
 		 *
 		 * @since 2.3
-		 * @param $section_tag resolved escaping issue at $section_tag.
 		 */
 		$block_content = sprintf(
 			'<%1$s class="%2$s %3$s">%4$s %5$s' . $styles . '</%1$s>',
@@ -781,17 +793,29 @@ function skt_blocks_post_timeline_render_latest_posts( $attributes ) {
 	}
 }
 
+/**
+ * Get the alignment classes of a timeline item.
+ *
+ * @param int $index_val Position of the item.
+ * @return string
+ */
 function get_align_classes( $index_val ) {
 	$classes   = array();
 	$classes[] = 'skt-blocks-timeline__widget';
-	$classes[] = ( 0 == $index_val % 2 ) ? 'skt-blocks-timeline__right' : ' skt-blocks-timeline__left';
+	$classes[] = ( 0 === $index_val % 2 ) ? 'skt-blocks-timeline__right' : ' skt-blocks-timeline__left';
 	return implode( ' ', $classes );
 }
 
+/**
+ * Get the alignment classes of a timeline date.
+ *
+ * @param int $index_val Position of the item.
+ * @return string
+ */
 function get_day_align_classes( $index_val ) {
 	$classes   = array();
 	$classes[] = 'skt-blocks-timeline__day-new';
-	$classes[] = ( 0 == $index_val % 2 ) ? 'skt-blocks-timeline__day-right' : 'skt-blocks-timeline__day-left';
+	$classes[] = ( 0 === $index_val % 2 ) ? 'skt-blocks-timeline__day-right' : 'skt-blocks-timeline__day-left';
 	return implode( ' ', $classes );
 }
 
@@ -810,318 +834,318 @@ function skt_blocks_post_timeline_register_latest_posts() {
 		'skt-blocks/post-timeline',
 		array(
 			'attributes'      => array(
-				'categories'          => array(
+				'categories'           => array(
 					'type' => 'string',
 				),
-				'className'           => array(
+				'className'            => array(
 					'type' => 'string',
 				),
-				'postsToShow'         => array(
+				'postsToShow'          => array(
 					'type'    => 'number',
 					'default' => 6,
 				),
-				'displayPostDate'     => array(
+				'displayPostDate'      => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostExcerpt'  => array(
+				'displayPostExcerpt'   => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostAuthor'   => array(
+				'displayPostAuthor'    => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostImage'    => array(
+				'displayPostImage'     => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostLink'     => array(
+				'displayPostLink'      => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displayPostTitle'    => array(
+				'displayPostTitle'     => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'displaySectionTitle' => array(
+				'displaySectionTitle'  => array(
 					'type'    => 'boolean',
 					'default' => false,
 				),
-				'postTitleTag'        => array(
+				'postTitleTag'         => array(
 					'type'    => 'string',
 					'default' => 'h3',
 				),
-				'postLayout'          => array(
+				'postLayout'           => array(
 					'type'    => 'string',
 					'default' => 'grid',
 				),
-				'columns'             => array(
+				'columns'              => array(
 					'type'    => 'number',
 					'default' => 2,
 				),
-				'align'               => array(
+				'align'                => array(
 					'type'    => 'string',
 					'default' => 'center',
 				),
-				'timelinAlignment'    => array(
+				'timelinAlignment'     => array(
 					'type'    => 'string',
 					'default' => 'center',
 				),
-				'arrowlinAlignment'   => array(
+				'arrowlinAlignment'    => array(
 					'type'    => 'string',
 					'default' => 'center',
 				),
-				'width'               => array(
+				'width'                => array(
 					'type'    => 'string',
 					'default' => 'wide',
 				),
-				'order'               => array(
+				'order'                => array(
 					'type'    => 'string',
 					'default' => 'desc',
 				),
-				'orderBy'             => array(
+				'orderBy'              => array(
 					'type'    => 'string',
 					'default' => 'date',
 				),
-				'readMoreText'        => array(
+				'readMoreText'         => array(
 					'type'    => 'string',
 					'default' => 'Continue Reading',
 				),
-				'offset'              => array(
+				'offset'               => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'excerptLength'       => array(
+				'excerptLength'        => array(
 					'type'    => 'number',
 					'default' => 55,
 				),
-				'postType'            => array(
+				'postType'             => array(
 					'type'    => 'string',
 					'default' => 'post',
 				),
-				'sectionTag'          => array(
+				'sectionTag'           => array(
 					'type'    => 'string',
 					'default' => 'section',
 				),
-				'sectionTitle'        => array(
+				'sectionTitle'         => array(
 					'type' => 'string',
 				),
-				'sectionTitleTag'     => array(
+				'sectionTitleTag'      => array(
 					'type'    => 'string',
 					'default' => 'h2',
 				),
-				'imageSize'           => array(
+				'imageSize'            => array(
 					'type'    => 'string',
 					'default' => 'full',
 				),
-				'url'                 => array(
+				'url'                  => array(
 					'type'      => 'string',
 					'source'    => 'attribute',
 					'selector'  => 'img',
 					'attribute' => 'src',
 				),
-				'id'                  => array(
+				'id'                   => array(
 					'type' => 'number',
 				),
-				'bgColor'             => array(
+				'bgColor'              => array(
 					'type'    => 'string',
 					'default' => '#e4e4e4',
 				),
-				'textColor'           => array(
+				'textColor'            => array(
 					'type'    => 'string',
 					'default' => '#333',
 				),
-				'contentPadding'      => array(
+				'contentPadding'       => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-				'authorSpace'         => array(
+				'authorSpace'          => array(
 					'type' => 'number',
 				),
-				'blockSpace'          => array(
+				'blockSpace'           => array(
 					'type' => 'number',
 				),
-				'headingSpace'        => array(
+				'headingSpace'         => array(
 					'type' => 'number',
 				),
-				'headingColor'        => array(
+				'headingColor'         => array(
 					'type'    => 'string',
 					'default' => '#333',
 				),
-				'authorColor'         => array(
+				'authorColor'          => array(
 					'type'    => 'string',
 					'default' => '#626e81',
 				),
-				'continueColor'       => array(
+				'continueColor'        => array(
 					'type'    => 'string',
 					'default' => '#333',
 				),
-				'dateFontFamily'      => array(
+				'dateFontFamily'       => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'headingFontFamily'      => array(
+				'headingFontFamily'    => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'authorFontFamily'      => array(
+				'authorFontFamily'     => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'contentFontFamily'      => array(
+				'contentFontFamily'    => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'continueFontFamily'      => array(
+				'continueFontFamily'   => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'connectorColor'      => array(
+				'connectorColor'       => array(
 					'type'    => 'string',
 					'default' => '#eeeeee',
 				),
-				'dateFontSize'        => array(
+				'dateFontSize'         => array(
 					'type'    => 'number',
 					'default' => 16,
 				),
-				'dateFontWeight'      => array(
+				'dateFontWeight'       => array(
 					'type'    => 'string',
 					'default' => 400,
 				),
-				'dateLineHeight'      => array(
+				'dateLineHeight'       => array(
 					'type'    => 'number',
 					'default' => 1.75,
 				),
-				'headingFontSize'     => array(
+				'headingFontSize'      => array(
 					'type'    => 'number',
 					'default' => 20,
 				),
-				'headingFontWeight'   => array(
+				'headingFontWeight'    => array(
 					'type'    => 'string',
 					'default' => 700,
 				),
-				'headingLineHeight'   => array(
+				'headingLineHeight'    => array(
 					'type'    => 'number',
 					'default' => 1.5,
 				),
-				'authorFontSize'      => array(
+				'authorFontSize'       => array(
 					'type'    => 'number',
 					'default' => 14,
 				),
-				'authorFontWeight'    => array(
+				'authorFontWeight'     => array(
 					'type'    => 'string',
 					'default' => 400,
 				),
-				'authorLineHeight'    => array(
+				'authorLineHeight'     => array(
 					'type'    => 'number',
 					'default' => 1.5,
 				),
-				'contentFontSize'     => array(
+				'contentFontSize'      => array(
 					'type'    => 'number',
 					'default' => 16,
 				),
-				'contentFontWeight'   => array(
+				'contentFontWeight'    => array(
 					'type'    => 'string',
 					'default' => 400,
 				),
-				'contentLineHeight'   => array(
+				'contentLineHeight'    => array(
 					'type'    => 'number',
 					'default' => 1.75,
 				),
-				'continueFontSize'    => array(
+				'continueFontSize'     => array(
 					'type'    => 'number',
 					'default' => 16,
 				),
-				'continueFontWeight'  => array(
+				'continueFontWeight'   => array(
 					'type'    => 'string',
 					'default' => 700,
 				),
-				'continueLineHeight'  => array(
+				'continueLineHeight'   => array(
 					'type'    => 'number',
 					'default' => 1.75,
 				),
-				'icon'                => array(
+				'icon'                 => array(
 					'type'    => 'string',
 					'default' => 'calendar-alt',
 				),
-				'iconSize'            => array(
+				'iconSize'             => array(
 					'type'    => 'number',
 					'default' => 16,
 				),
-				'bgSize'              => array(
+				'bgSize'               => array(
 					'type'    => 'number',
 					'default' => 35,
 				),
-				'borderWidth'         => array(
+				'borderWidth'          => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'connectorWidth'      => array(
+				'connectorWidth'       => array(
 					'type'    => 'number',
 					'default' => 3,
 				),
-				'iconColor'           => array(
+				'iconColor'            => array(
 					'type'    => 'string',
 					'default' => '#333',
 				),
-				'separatorBg'         => array(
+				'separatorBg'          => array(
 					'type'    => 'string',
 					'default' => '#eee',
 				),
-				'separatorBorder'     => array(
+				'separatorBorder'      => array(
 					'type'    => 'string',
 					'default' => '#eee',
 				),
-				'separatorFillColor'  => array(
+				'separatorFillColor'   => array(
 					'type'    => 'string',
 					'default' => '#61ce70',
 				),
-				'iconFocus'           => array(
+				'iconFocus'            => array(
 					'type'    => 'string',
 					'default' => '#fff',
 				),
-				'iconBgFocus'         => array(
+				'iconBgFocus'          => array(
 					'type'    => 'string',
 					'default' => '#61ce70',
 				),
-				'borderFocus'         => array(
+				'borderFocus'          => array(
 					'type'    => 'string',
 					'default' => '#5cb85c',
 				),
-				'continuebgColor'     => array(
+				'continuebgColor'      => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'borderColor'         => array(
+				'borderColor'          => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'hColor'              => array(
+				'hColor'               => array(
 					'type'    => 'string',
 					'default' => '#333',
 				),
-				'continuebghColor'    => array(
+				'continuebghColor'     => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'borderHColor'        => array(
+				'borderHColor'         => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'target'              => array(
+				'target'               => array(
 					'type'    => 'boolean',
 					'default' => true,
 				),
-				'borderRadius'        => array(
+				'borderRadius'         => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'verSpace'            => array(
+				'verSpace'             => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'horSpace'            => array(
+				'horSpace'             => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
@@ -1131,89 +1155,89 @@ function skt_blocks_post_timeline_register_latest_posts() {
 				'contentPaddingMobile' => array(
 					'type' => 'number',
 				),
-				'blockSpaceTablet' => array(
+				'blockSpaceTablet'     => array(
 					'type' => 'number',
 				),
-				'blockSpaceMobile' => array(
+				'blockSpaceMobile'     => array(
 					'type' => 'number',
 				),
-				'headingSpaceTablet' => array(
+				'headingSpaceTablet'   => array(
 					'type' => 'number',
 				),
-				'headingSpaceMobile' => array(
+				'headingSpaceMobile'   => array(
 					'type' => 'number',
 				),
-				'authorSpaceTablet' => array(
+				'authorSpaceTablet'    => array(
 					'type' => 'number',
 				),
-				'authorSpaceMobile' => array(
+				'authorSpaceMobile'    => array(
 					'type' => 'number',
 				),
-				'verSpaceTablet' => array(
+				'verSpaceTablet'       => array(
 					'type' => 'number',
 				),
-				'verSpaceMobile' => array(
+				'verSpaceMobile'       => array(
 					'type' => 'number',
 				),
-				'horSpaceTablet' => array(
+				'horSpaceTablet'       => array(
 					'type' => 'number',
 				),
-				'horSpaceMobile' => array(
+				'horSpaceMobile'       => array(
 					'type' => 'number',
 				),
-				'hideDesktop' => array(
+				'hideDesktop'          => array(
 					'type'    => 'boolean',
 					'default' => false,
 				),
-				'hideTablet' => array(
+				'hideTablet'           => array(
 					'type'    => 'boolean',
 					'default' => false,
 				),
-				'hideMobile' => array(
+				'hideMobile'           => array(
 					'type'    => 'boolean',
 					'default' => false,
 				),
-				'hideLoggedIn' => array(
+				'hideLoggedIn'         => array(
 					'type'    => 'boolean',
 					'default' => false,
 				),
-				'hideLoggedOut' => array(
+				'hideLoggedOut'        => array(
 					'type'    => 'boolean',
 					'default' => false,
 				),
-				'stack'               => array(
+				'stack'                => array(
 					'type'    => 'string',
 					'default' => 'mobile',
 				),
-				'boxShadowColor'      => array(
+				'boxShadowColor'       => array(
 					'type'    => 'string',
 					'default' => '',
 				),
-				'boxShadowPosition'   => array(
+				'boxShadowPosition'    => array(
 					'type'    => 'string',
 					'default' => 'outset',
 				),
-				'boxShadowHOffset'    => array(
+				'boxShadowHOffset'     => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'boxShadowVOffset'    => array(
+				'boxShadowVOffset'     => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'boxShadowBlur'       => array(
+				'boxShadowBlur'        => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'boxShadowSpread'     => array(
+				'boxShadowSpread'      => array(
 					'type'    => 'number',
 					'default' => 0,
 				),
-				'taxonomyType'        => array(
+				'taxonomyType'         => array(
 					'type'    => 'string',
 					'default' => 'category',
 				),
-				'block_id'            => array(
+				'block_id'             => array(
 					'type'    => 'string',
 					'default' => 'not_set',
 				),
@@ -1268,54 +1292,50 @@ add_action( 'rest_api_init', 'skt_blocks_post_timeline_register_rest_fields' );
 /**
  * Get landscape featured image source for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_post_timeline_get_image_src_landscape( $object, $field_name, $request ) {
+function skt_blocks_post_timeline_get_image_src_landscape( $post_data ) {
 	$feat_img_array = wp_get_attachment_image_src(
-		$object['featured_media'],
+		$post_data['featured_media'],
 		'skt-blocks-block-post-timeline-landscape',
 		false
 	);
-	if($feat_img_array)
-	return $feat_img_array[0];
-	else
-	    return false;
+	if ( $feat_img_array ) {
+		return $feat_img_array[0];
+	} else {
+		return false;
+	}
 }
 
 /**
  * Get square featured image source for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_post_timeline_get_image_src_square( $object, $field_name, $request ) {
+function skt_blocks_post_timeline_get_image_src_square( $post_data ) {
 	$feat_img_array = wp_get_attachment_image_src(
-		$object['featured_media'],
+		$post_data['featured_media'],
 		'skt-blocks-block-post-timeline-square',
 		false
 	);
-    if($feat_img_array)
-        return $feat_img_array[0];
-    else
-        return false;
+	if ( $feat_img_array ) {
+		return $feat_img_array[0];
+	} else {
+		return false;
+	}
 }
 
 /**
  * Get author info for the rest field
  *
- * @param String $object  The object type.
- * @param String $field_name  Name of the field to retrieve.
- * @param String $request  The current request object.
+ * @param array $post_data The prepared post data.
  */
-function skt_blocks_post_timeline_get_author_info( $object, $field_name, $request ) {
+function skt_blocks_post_timeline_get_author_info( $post_data ) {
 	/* Get the author name */
-	$author_data['display_name'] = get_the_author_meta( 'display_name', $object['author'] );
+	$author_data['display_name'] = get_the_author_meta( 'display_name', $post_data['author'] );
 
 	/* Get the author link */
-	$author_data['author_link'] = get_author_posts_url( $object['author'] );
+	$author_data['author_link'] = get_author_posts_url( $post_data['author'] );
 
 	/* Return the author data */
 	return $author_data;
@@ -1323,20 +1343,20 @@ function skt_blocks_post_timeline_get_author_info( $object, $field_name, $reques
 
 if ( ! function_exists( 'skt_blocks_add_custom_orderby_params' ) ) {
 	/**
-	 The callback to add `rand` as an option for orderby param in REST API.
-	 Hook to `rest_{$this->post_type}_collection_params` filter.
-
-	 @param array $query_params Accepted parameters.
-	 @return array
-
-	 @see https://felipeelia.dev/wordpress-rest-api-enable-random-order-of-posts-list/
-	 @see https://www.timrosswebdevelopment.com/wordpress-rest-api-post-order/
+	 * The callback to add `rand` as an option for orderby param in REST API.
+	 * Hook to `rest_{$this->post_type}_collection_params` filter.
+	 *
+	 * @param array $query_params Accepted parameters.
+	 * @return array
+	 *
+	 * @see https://felipeelia.dev/wordpress-rest-api-enable-random-order-of-posts-list/
+	 * @see https://www.timrosswebdevelopment.com/wordpress-rest-api-post-order/
 	 */
 	function skt_blocks_add_custom_orderby_params( $query_params ) {
-		if ( ! in_array( 'rand', $query_params['orderby']['enum'] ) ) {
+		if ( ! in_array( 'rand', $query_params['orderby']['enum'], true ) ) {
 			$query_params['orderby']['enum'][] = 'rand';
 		}
-		if ( ! in_array( 'menu_order', $query_params['orderby']['enum'] ) ) {
+		if ( ! in_array( 'menu_order', $query_params['orderby']['enum'], true ) ) {
 			$query_params['orderby']['enum'][] = 'menu_order';
 		}
 		return $query_params;
@@ -1345,14 +1365,11 @@ if ( ! function_exists( 'skt_blocks_add_custom_orderby_params' ) ) {
 
 if ( ! function_exists( 'skt_blocks_add_custom_orderby' ) ) {
 	/**
-	 Add `rand` as an option for orderby param in REST API.
-	 Hook to `rest_{$this->post_type}_collection_params` filter.
-
-	 @param array $query_params Accepted parameters.
-	 @return array
-
-	 @see https://felipeelia.dev/wordpress-rest-api-enable-random-order-of-posts-list/
-	 @see https://www.timrosswebdevelopment.com/wordpress-rest-api-post-order/
+	 * Add `rand` as an option for orderby param in REST API.
+	 * Hook to `rest_{$this->post_type}_collection_params` filter.
+	 *
+	 * @see https://felipeelia.dev/wordpress-rest-api-enable-random-order-of-posts-list/
+	 * @see https://www.timrosswebdevelopment.com/wordpress-rest-api-post-order/
 	 */
 	function skt_blocks_add_custom_orderby() {
 		$post_types = get_post_types( array( 'public' => true ) );

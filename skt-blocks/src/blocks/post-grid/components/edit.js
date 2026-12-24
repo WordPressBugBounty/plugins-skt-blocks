@@ -678,6 +678,7 @@ export default compose([
     const latestPostsQuery = pickBy(
       {
         order,
+        context: "view",
         orderby: props.attributes.orderBy,
         per_page: props.attributes.postsToShow,
         offset: props.attributes.offset,

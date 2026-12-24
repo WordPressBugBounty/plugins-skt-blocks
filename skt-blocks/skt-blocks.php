@@ -6,18 +6,20 @@
  * Author:        SKT Themes
  * Author URI:  https://www.sktthemes.org/
  * Text Domain:   skt-blocks
- * License: 	  GPLv2 or later
- * License URI:   http://www.gnu.org/licenses/gpl-2.0.html 
- * Domain Path:   /languages
- * Version:       3.1
+ * License:       GPLv2 or later
+ * License URI:   http://www.gnu.org/licenses/gpl-2.0.html
+ * Version:       3.2
  *
  * @package       SKT Blocks
  */
-if ( ! defined( 'ABSPATH' ) ) exit;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 define( 'SKT_BLOCKS_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
 define( 'SKT_BLOCKS_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-define( 'SKT_BLOCKS_VER', '3.1' );
+define( 'SKT_BLOCKS_VER', '3.2' );
 define( 'SKT_BLOCKS_BASENAME', plugin_basename( __FILE__ ) );
 
 // Skt Blocks plugin's main file.

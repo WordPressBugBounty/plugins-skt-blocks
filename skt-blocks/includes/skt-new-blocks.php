@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function skt_new_blocks_editor_assets() {
 
 	$script_path = SKT_BLOCKS_DIR . 'dist/skt-new-blocks.js';
-	$asset_path  = SKT_BLOCKS_DIR . 'dist/skt-new-blocks.asset.php';
+	$asset_path  = SKT_BLOCKS_DIR . 'dist/skt-new-blocks-asset.php';
 
 	if ( ! file_exists( $script_path ) || ! file_exists( $asset_path ) ) {
 		return;
@@ -77,6 +77,9 @@ add_action( 'enqueue_block_assets', 'skt_new_blocks_block_assets' );
 
 /**
  * Server-side visibility: hide the SKT Section from logged-in or logged-out users.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_section_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/skt-section' !== $block['blockName'] ) {
@@ -97,6 +100,9 @@ add_filter( 'render_block', 'skt_new_blocks_section_login_visibility', 10, 2 );
  * Shape Divider block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_shape_divider_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/shape-divider' !== $block['blockName'] ) {
@@ -117,6 +123,9 @@ add_filter( 'render_block', 'skt_new_blocks_shape_divider_login_visibility', 10,
  * Count Up block: logged-in / logged-out visibility. Device hiding is handled
  * by CSS classes (skt-hide-*). Attributes default to false, so existing
  * blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_count_up_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/count-up' !== $block['blockName'] ) {
@@ -137,6 +146,9 @@ add_filter( 'render_block', 'skt_new_blocks_count_up_login_visibility', 10, 2 );
  * Masonry block: logged-in / logged-out visibility. Device hiding is handled
  * by CSS classes (skt-hide-*). Attributes default to false, so existing
  * blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_gallery_masonry_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/gallery-masonry' !== $block['blockName'] ) {
@@ -157,6 +169,9 @@ add_filter( 'render_block', 'skt_new_blocks_gallery_masonry_login_visibility', 1
  * Multi Buttons block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_buttons_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/buttons' !== $block['blockName'] ) {
@@ -177,6 +192,9 @@ add_filter( 'render_block', 'skt_new_blocks_buttons_login_visibility', 10, 2 );
  * Icons List block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_icons_list_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/icons-list' !== $block['blockName'] ) {
@@ -197,6 +215,9 @@ add_filter( 'render_block', 'skt_new_blocks_icons_list_login_visibility', 10, 2 
  * Testimonial block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_testimonial_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/testimonial' !== $block['blockName'] ) {
@@ -217,6 +238,9 @@ add_filter( 'render_block', 'skt_new_blocks_testimonial_login_visibility', 10, 2
  * Divider block: logged-in / logged-out visibility. Device hiding is handled
  * by CSS classes (skt-hide-*). Attributes default to false, so existing
  * blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_divider_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/divider' !== $block['blockName'] ) {
@@ -238,6 +262,9 @@ add_filter( 'render_block', 'skt_new_blocks_divider_login_visibility', 10, 2 );
  * the front end based on the viewer's login state. Device hiding is handled by
  * CSS classes (skt-hide-*). Attributes default to false, so existing blocks are
  * unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_team_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/team' !== $block['blockName'] ) {
@@ -260,6 +287,9 @@ add_filter( 'render_block', 'skt_new_blocks_team_login_visibility', 10, 2 );
  * here at render time as a scoped <style> with media queries, so the saved
  * block output is never changed (no validation errors). Breakpoints match the
  * editor: tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_team_responsive_spacing( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/team' !== $block['blockName'] ) {
@@ -276,7 +306,7 @@ function skt_new_blocks_team_responsive_spacing( $block_content, $block ) {
 			$key = $k . $suffix;
 			return ( isset( $attrs[ $key ] ) && is_numeric( $attrs[ $key ] ) ) ? floatval( $attrs[ $key ] ) : null;
 		};
-		$ts = $num( 'titleSpacing' );
+		$ts  = $num( 'titleSpacing' );
 		if ( null !== $ts ) {
 			$css .= $sel . ' .skt-blocks-team-name{margin-bottom:' . $ts . 'px!important}';
 		}
@@ -341,6 +371,9 @@ add_filter( 'render_block', 'skt_new_blocks_team_responsive_spacing', 10, 2 );
  * the front end based on the viewer's login state. Device hiding is handled by
  * CSS classes (skt-hide-*). Attributes default to false, so existing blocks are
  * unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_info_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/info-block' !== $block['blockName'] ) {
@@ -365,6 +398,9 @@ add_filter( 'render_block', 'skt_new_blocks_info_login_visibility', 10, 2 );
  * errors). Scoped by the block's own per-instance class (.skt-blocks-block-<counterId>),
  * which is already present in the saved markup. Breakpoints match the editor:
  * tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_info_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/info-block' !== $block['blockName'] ) {
@@ -381,7 +417,7 @@ function skt_new_blocks_info_responsive( $block_content, $block ) {
 	// Outer wrapper is the parent of the scoped content wrap. :has() lets us
 	// target it per-instance without changing the saved markup (matches the
 	// editor). Used for Content Padding + box Border Width/Radius.
-	$outer     = '.skt-blocks-infobox__outer-wrap:has(> ' . $sel . ')';
+	$outer      = '.skt-blocks-infobox__outer-wrap:has(> ' . $sel . ')';
 	$width_type = isset( $attrs['resseparatorWidthType'] ) ? $attrs['resseparatorWidthType'] : '%';
 
 	$build = function ( $suffix ) use ( $attrs, $sel, $outer, $width_type ) {
@@ -456,19 +492,19 @@ function skt_new_blocks_info_responsive( $block_content, $block ) {
 			$cp  = $num( 'contentPadding' );
 			$bbw = $num( 'blockBorderWidth' );
 			$bbr = $num( 'blockBorderRadius' );
-			if ( null !== $cp || null !== $bbw || null !== $bbr ) {
-				$css .= $outer . '{';
-				if ( null !== $cp ) {
-					$css .= 'padding:' . $cp . 'px!important;';
-				}
-				if ( null !== $bbw ) {
-					$css .= 'border-width:' . $bbw . 'px!important;';
-				}
-				if ( null !== $bbr ) {
-					$css .= 'border-radius:' . $bbr . 'px!important;';
-				}
-				$css .= '}';
+		if ( null !== $cp || null !== $bbw || null !== $bbr ) {
+			$css .= $outer . '{';
+			if ( null !== $cp ) {
+				$css .= 'padding:' . $cp . 'px!important;';
 			}
+			if ( null !== $bbw ) {
+				$css .= 'border-width:' . $bbw . 'px!important;';
+			}
+			if ( null !== $bbr ) {
+				$css .= 'border-radius:' . $bbr . 'px!important;';
+			}
+			$css .= '}';
+		}
 
 		return $css;
 	};
@@ -499,6 +535,9 @@ add_filter( 'render_block', 'skt_new_blocks_info_responsive', 10, 2 );
  * Scoped by the block's own per-instance class (.skt-blocks-icon-wrap-<id>),
  * already present in the saved markup. Breakpoints match the editor: tablet
  * <=976px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_icons_list_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/icons-list' !== $block['blockName'] ) {
@@ -576,6 +615,9 @@ add_filter( 'render_block', 'skt_new_blocks_icons_list_responsive', 10, 2 );
  * Flip Box block: logged-in / logged-out visibility. Device hiding is handled
  * by CSS classes (skt-hide-*). Attributes default to false, so existing
  * blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_flipbox_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/flipbox' !== $block['blockName'] ) {
@@ -599,6 +641,9 @@ add_filter( 'render_block', 'skt_new_blocks_flipbox_login_visibility', 10, 2 );
  * the block's own per-instance class (.block-<blockId>), already present in the
  * saved markup — so save.js is never changed (no validation errors). Desktop +
  * tablet (<=1024px) + mobile (<=767px).
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_flipbox_icon_size( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/flipbox' !== $block['blockName'] ) {
@@ -611,15 +656,15 @@ function skt_new_blocks_flipbox_icon_size( $block_content, $block ) {
 	}
 	$scope = '.block-' . preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $bid );
 
-	$num = function ( $k ) use ( $attrs ) {
+	$num      = function ( $k ) use ( $attrs ) {
 		return ( isset( $attrs[ $k ] ) && is_numeric( $attrs[ $k ] ) ) ? floatval( $attrs[ $k ] ) : null;
 	};
 	$icon_css = function ( $side, $size ) use ( $scope ) {
 		return $scope . ' .flip-box-' . $side . ' .dashicons{font-size:' . $size . 'px!important;width:' . $size . 'px!important;height:' . $size . 'px!important;line-height:1!important;}';
 	};
-	$rules = function ( $fsfx ) use ( $num, $icon_css ) {
+	$rules    = function ( $fsfx ) use ( $num, $icon_css ) {
 		$css = '';
-		$fi = $num( 'iconSize' . $fsfx );
+		$fi  = $num( 'iconSize' . $fsfx );
 		if ( null !== $fi ) {
 			$css .= $icon_css( 'front', $fi );
 		}
@@ -636,7 +681,7 @@ function skt_new_blocks_flipbox_icon_size( $block_content, $block ) {
 
 	// Icon color. Dashicons are a font, so they take `color`, not `fill`.
 	$color_css = '';
-	$fc = isset( $attrs['iconColor'] ) ? trim( (string) $attrs['iconColor'] ) : '';
+	$fc        = isset( $attrs['iconColor'] ) ? trim( (string) $attrs['iconColor'] ) : '';
 	if ( '' !== $fc ) {
 		$color_css .= $scope . ' .flip-box-front .dashicons{color:' . esc_attr( $fc ) . '!important;fill:' . esc_attr( $fc ) . '!important;}';
 	}
@@ -666,6 +711,9 @@ add_filter( 'render_block', 'skt_new_blocks_flipbox_icon_size', 10, 2 );
  * front end based on login state). Device hiding is handled in the responsive
  * filter below via CSS. Attributes default to false, so existing blocks are
  * unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_image_boxes_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/image-boxes-block' !== $block['blockName'] ) {
@@ -690,6 +738,9 @@ add_filter( 'render_block', 'skt_new_blocks_image_boxes_login_visibility', 10, 2
  * save.js is never changed (no validation errors). Scoped by the block's own
  * per-instance class (.block-id-<counterId>), already present in the saved
  * markup. Breakpoints: tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_image_boxes_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/image-boxes-block' !== $block['blockName'] ) {
@@ -708,12 +759,12 @@ function skt_new_blocks_image_boxes_responsive( $block_content, $block ) {
 			$key = $k . $suffix;
 			return ( isset( $attrs[ $key ] ) && is_numeric( $attrs[ $key ] ) ) ? floatval( $attrs[ $key ] ) : null;
 		};
-		$h  = $num( 'boxHeight' );
-		$pt = $num( 'boxPaddingTop' );
-		$pl = $num( 'boxPaddingLeft' );
-		$pr = $num( 'boxPaddingRight' );
-		$pb = $num( 'boxPaddingBottom' );
-		$r  = $num( 'boxRadius' );
+		$h   = $num( 'boxHeight' );
+		$pt  = $num( 'boxPaddingTop' );
+		$pl  = $num( 'boxPaddingLeft' );
+		$pr  = $num( 'boxPaddingRight' );
+		$pb  = $num( 'boxPaddingBottom' );
+		$r   = $num( 'boxRadius' );
 		if ( null !== $h || null !== $pt || null !== $pl || null !== $pr || null !== $pb || null !== $r ) {
 			$css .= $box . '{';
 			if ( null !== $h ) {
@@ -792,6 +843,9 @@ add_filter( 'render_block', 'skt_new_blocks_image_boxes_responsive', 10, 2 );
  * Call To Action: logged-in / logged-out visibility. Device hiding is handled in
  * the responsive filter below via CSS. Attributes default to false, so existing
  * blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_cta_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/skt-blocks-cta' !== $block['blockName'] ) {
@@ -816,6 +870,9 @@ add_filter( 'render_block', 'skt_new_blocks_cta_login_visibility', 10, 2 );
  * media queries, so save.js is never changed (no validation errors). Scoped by
  * the block's own per-instance class (.skt-blocks-cta-<counterId>), already
  * present in the saved markup. Breakpoints: tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_cta_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/skt-blocks-cta' !== $block['blockName'] ) {
@@ -834,11 +891,11 @@ function skt_new_blocks_cta_responsive( $block_content, $block ) {
 			$key = $k . $suffix;
 			return ( isset( $attrs[ $key ] ) && is_numeric( $attrs[ $key ] ) ) ? floatval( $attrs[ $key ] ) : null;
 		};
-		$br = $num( 'borderRadius' );
-		$tp = $num( 'topPadding' );
-		$bp = $num( 'bottomPadding' );
-		$lp = $num( 'leftPadding' );
-		$rp = $num( 'rightPadding' );
+		$br  = $num( 'borderRadius' );
+		$tp  = $num( 'topPadding' );
+		$bp  = $num( 'bottomPadding' );
+		$lp  = $num( 'leftPadding' );
+		$rp  = $num( 'rightPadding' );
 		if ( null !== $br || null !== $tp || null !== $bp || null !== $lp || null !== $rp ) {
 			$css .= $c . '{';
 			if ( null !== $br ) {
@@ -937,6 +994,9 @@ add_filter( 'render_block', 'skt_new_blocks_cta_responsive', 10, 2 );
  * Expand/Show More block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_expand_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/expand' !== $block['blockName'] ) {
@@ -957,6 +1017,9 @@ add_filter( 'render_block', 'skt_new_blocks_expand_login_visibility', 10, 2 );
  * Image Slider block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_image_slider_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/image-slider' !== $block['blockName'] ) {
@@ -977,6 +1040,9 @@ add_filter( 'render_block', 'skt_new_blocks_image_slider_login_visibility', 10, 
  * Advanced Heading block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_advanced_heading_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/advanced-heading' !== $block['blockName'] ) {
@@ -997,6 +1063,9 @@ add_filter( 'render_block', 'skt_new_blocks_advanced_heading_login_visibility', 
  * Accordion block: logged-in / logged-out visibility. Device hiding is handled
  * by CSS classes (skt-hide-*). Attributes default to false, so existing
  * blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_accordion_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/accordion' !== $block['blockName'] ) {
@@ -1017,6 +1086,9 @@ add_filter( 'render_block', 'skt_new_blocks_accordion_login_visibility', 10, 2 )
  * Pricing Table block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_pricing_table_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/pricing-table' !== $block['blockName'] ) {
@@ -1037,6 +1109,9 @@ add_filter( 'render_block', 'skt_new_blocks_pricing_table_login_visibility', 10,
  * Card block: logged-in / logged-out visibility. Device hiding is handled by
  * CSS classes (skt-hide-*). Attributes default to false, so existing blocks
  * are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_card_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/card' !== $block['blockName'] ) {
@@ -1057,6 +1132,9 @@ add_filter( 'render_block', 'skt_new_blocks_card_login_visibility', 10, 2 );
  * Blockquote block: logged-in / logged-out visibility. Device hiding is
  * handled by CSS classes (skt-hide-*). Attributes default to false, so
  * existing blocks are unaffected.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_blockquote_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/blockquote' !== $block['blockName'] ) {
@@ -1076,6 +1154,9 @@ add_filter( 'render_block', 'skt_new_blocks_blockquote_login_visibility', 10, 2 
 /**
  * Dynamic background image: pull the SKT Section background from the current
  * post's featured image or a custom field at render time. Scoped by uniqueId.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_section_dynamic_bg( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/skt-section' !== $block['blockName'] ) {
@@ -1104,6 +1185,9 @@ add_filter( 'render_block', 'skt_new_blocks_section_dynamic_bg', 10, 2 );
 /**
  * Pricing List: hide for logged-in / logged-out users. Output-only (no saved
  * markup change), so it never causes block validation errors.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_pricing_list_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/pricing-list' !== $block['blockName'] ) {
@@ -1129,6 +1213,9 @@ add_filter( 'render_block', 'skt_new_blocks_pricing_list_login_visibility', 10, 
  * validation errors). A per-render unique class is injected into the outer wrap
  * so each block instance is targeted independently. Breakpoints match the
  * editor: tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_pricing_list_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/pricing-list' !== $block['blockName'] ) {
@@ -1144,7 +1231,7 @@ function skt_new_blocks_pricing_list_responsive( $block_content, $block ) {
 	};
 
 	static $counter = 0;
-	$counter++;
+	++$counter;
 	$uid = 'skt-pl-f-' . $counter;
 	$sel = '.' . $uid;
 
@@ -1240,6 +1327,9 @@ add_filter( 'render_block', 'skt_new_blocks_pricing_list_responsive', 10, 2 );
 /**
  * Video Popup: hide for logged-in / logged-out users. Output-only (no saved
  * markup change), so it never causes block validation errors.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_video_popup_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/video-popup' !== $block['blockName'] ) {
@@ -1262,6 +1352,9 @@ add_filter( 'render_block', 'skt_new_blocks_video_popup_login_visibility', 10, 2
  * present in the saved markup. Emitted as a scoped <style> added to the rendered
  * output only, so the saved block output is never changed (no validation
  * errors). Breakpoints match the editor: tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_video_popup_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/video-popup' !== $block['blockName'] ) {
@@ -1301,6 +1394,9 @@ add_filter( 'render_block', 'skt_new_blocks_video_popup_visibility', 10, 2 );
 /**
  * Testimonial Slider: hide for logged-in / logged-out users. Output-only (no
  * saved markup change), so it never causes block validation errors.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_testimonial_slider_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/testimonial-slider' !== $block['blockName'] ) {
@@ -1319,6 +1415,9 @@ add_filter( 'render_block', 'skt_new_blocks_testimonial_slider_login_visibility'
 
 /**
  * Content Timeline: hide for logged-in / logged-out users. Output-only.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_content_timeline_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/content-timeline' !== $block['blockName'] ) {
@@ -1341,6 +1440,9 @@ add_filter( 'render_block', 'skt_new_blocks_content_timeline_login_visibility', 
  * (.wp-block-skt-blocks-content-timeline-<counterId>), already in the saved
  * markup. Output-only, so the saved block markup is never changed (no validation
  * errors). Breakpoints match the editor: tablet <=1024px, mobile <=767px.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_content_timeline_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/content-timeline' !== $block['blockName'] ) {
@@ -1354,10 +1456,10 @@ function skt_new_blocks_content_timeline_responsive( $block_content, $block ) {
 	$cid_clean = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $cid );
 	$c         = '.wp-block-skt-blocks-content-timeline-' . $cid_clean;
 
-	$num = function ( $k ) use ( $attrs ) {
+	$num    = function ( $k ) use ( $attrs ) {
 		return ( isset( $attrs[ $k ] ) && is_numeric( $attrs[ $k ] ) && '' !== $attrs[ $k ] ) ? floatval( $attrs[ $k ] ) : null;
 	};
-	$build = function ( $suffix ) use ( $num, $c ) {
+	$build  = function ( $suffix ) use ( $num, $c ) {
 		$css = '';
 		$ip  = $num( 'itemPadding' . $suffix );
 		if ( null !== $ip ) {
@@ -1411,6 +1513,9 @@ add_filter( 'render_block', 'skt_new_blocks_content_timeline_responsive', 10, 2 
 
 /**
  * Post Timeline: hide for logged-in / logged-out users. Output-only.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_post_timeline_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/post-timeline' !== $block['blockName'] ) {
@@ -1429,6 +1534,9 @@ add_filter( 'render_block', 'skt_new_blocks_post_timeline_login_visibility', 10,
 
 /**
  * Section (skt-blocks/section): hide for logged-in / logged-out users. Output-only.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_legacy_section_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/section' !== $block['blockName'] ) {
@@ -1447,6 +1555,9 @@ add_filter( 'render_block', 'skt_new_blocks_legacy_section_login_visibility', 10
 
 /**
  * Google Map (skt-blocks/googlemap): hide for logged-in / logged-out users. Output-only.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_googlemap_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/googlemap' !== $block['blockName'] ) {
@@ -1466,6 +1577,9 @@ add_filter( 'render_block', 'skt_new_blocks_googlemap_login_visibility', 10, 2 )
 /**
  * Google Map (skt-blocks/googlemap): responsive map height (tablet/mobile) +
  * device visibility. Output-only; save.js is never changed.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_googlemap_responsive( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/googlemap' !== $block['blockName'] ) {
@@ -1481,7 +1595,7 @@ function skt_new_blocks_googlemap_responsive( $block_content, $block ) {
 	};
 
 	static $counter = 0;
-	$counter++;
+	++$counter;
 	$uid = 'skt-gm-f-' . $counter;
 	$sel = '.' . $uid;
 
@@ -1528,6 +1642,9 @@ add_filter( 'render_block', 'skt_new_blocks_googlemap_responsive', 10, 2 );
 /**
  * Advance Columns (skt-blocks/advance-columns): hide for logged-in / logged-out
  * users. Output-only; save.js is never changed.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_advance_columns_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/advance-columns' !== $block['blockName'] ) {
@@ -1548,6 +1665,9 @@ add_filter( 'render_block', 'skt_new_blocks_advance_columns_login_visibility', 1
  * Advance Columns (skt-blocks/advance-columns): device visibility (hide on
  * desktop/tablet/mobile). Scoped to the block's existing .block-<blockId>
  * wrapper class via @media; output-only, no markup/save change.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_advance_columns_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/advance-columns' !== $block['blockName'] ) {
@@ -1581,6 +1701,9 @@ add_filter( 'render_block', 'skt_new_blocks_advance_columns_visibility', 10, 2 )
  * Grid Block (skt-blocks/grid): hide for logged-in / logged-out users.
  * Output-only; save.js is never changed. (Device hiding is handled by the
  * block's own scoped <style>.)
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_grid_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'skt-blocks/grid' !== $block['blockName'] ) {
@@ -1601,6 +1724,9 @@ add_filter( 'render_block', 'skt_new_blocks_grid_login_visibility', 10, 2 );
  * Site Footer Block (skt-blocks/site-footer): hide for logged-in / logged-out
  * users. Output-only; save.js is never changed. (Device hiding is handled by
  * the block's own scoped <style>.)
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
  */
 function skt_new_blocks_site_footer_login_visibility( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || ! in_array( $block['blockName'], array( 'skt-blocks/site-footer', 'skt-blocks/skt-tabs', 'skt-blocks/text-marquee', 'skt-blocks/before-after-slider', 'skt-blocks/lottie', 'skt-blocks/content-filter', 'skt-blocks/progress-bar', 'skt-blocks/star-rating' ), true ) ) {
@@ -1799,6 +1925,8 @@ add_action( 'wp_enqueue_scripts', 'skt_star_rating_frontend_script' );
  * registered its "real MIME" check sniffs JSON as text/plain and rejects it.
  * So we (a) register the json mime and (b) correct the ext/type result. Both are
  * limited to users who can already upload files.
+ *
+ * @param array $mimes Allowed mime types.
  */
 function skt_blocks_allow_json_upload( $mimes ) {
 	if ( current_user_can( 'upload_files' ) ) {
@@ -1808,7 +1936,14 @@ function skt_blocks_allow_json_upload( $mimes ) {
 }
 add_filter( 'upload_mimes', 'skt_blocks_allow_json_upload' );
 
-function skt_blocks_fix_json_filetype( $data, $file, $filename, $mimes, $real_mime = '' ) {
+/**
+ * Treat uploaded .json files as JSON for users who can upload.
+ *
+ * @param array  $data     File type data.
+ * @param string $file     Full path to the file.
+ * @param string $filename File name.
+ */
+function skt_blocks_fix_json_filetype( $data, $file, $filename ) {
 	// If WordPress already resolved the type, leave it alone.
 	if ( ! empty( $data['ext'] ) && ! empty( $data['type'] ) ) {
 		return $data;
@@ -1820,7 +1955,7 @@ function skt_blocks_fix_json_filetype( $data, $file, $filename, $mimes, $real_mi
 	}
 	return $data;
 }
-add_filter( 'wp_check_filetype_and_ext', 'skt_blocks_fix_json_filetype', 10, 5 );
+add_filter( 'wp_check_filetype_and_ext', 'skt_blocks_fix_json_filetype', 10, 3 );
 
 /**
  * Default attribute values for the Product Grid (used by the AJAX handler to
@@ -1869,9 +2004,15 @@ function skt_pg_defaults() {
 
 /**
  * Build WP_Query args for the Product Grid from block attributes + a page number.
+ *
+ * @param array $a     Block attributes.
+ * @param int   $paged Page number.
  */
 function skt_pg_query_args( $a, $paged = 1 ) {
-	$count       = max( 1, (int) $a['productsCount'] );
+	// Security: productsCount becomes posts_per_page. Cap it (and the page) so a crafted
+	// public AJAX request cannot pull an unbounded slice of the catalog.
+	$count       = max( 1, min( 100, (int) $a['productsCount'] ) );
+	$paged       = max( 1, min( 5000, (int) $paged ) );
 	$base_offset = max( 0, (int) $a['offset'] );
 	$order       = ( 'ASC' === strtoupper( $a['order'] ) ) ? 'ASC' : 'DESC';
 	$pagination  = isset( $a['paginationType'] ) ? $a['paginationType'] : 'none';
@@ -1943,6 +2084,9 @@ function skt_pg_query_args( $a, $paged = 1 ) {
  * Render the product cards (one page) for the Product Grid. Returns the
  * `.skt-pg__item` divs only, so it can be used both for the initial render and
  * for the AJAX Load More / pagination requests.
+ *
+ * @param array $a     Block attributes.
+ * @param array $posts Posts to show.
  */
 function skt_pg_render_items( $a, $posts ) {
 	if ( empty( $posts ) ) {
@@ -1958,7 +2102,7 @@ function skt_pg_render_items( $a, $posts ) {
 			continue;
 		}
 		$GLOBALS['product'] = $product; // for WooCommerce template functions.
-		$link = get_permalink( $product->get_id() );
+		$link               = get_permalink( $product->get_id() );
 
 		echo '<div class="skt-pg__item">';
 
@@ -2045,69 +2189,71 @@ function skt_pg_render_items( $a, $posts ) {
 /**
  * Product Grid — dynamic WooCommerce block, server-side render.
  * Shows live products so the grid stays current as products change.
+ *
+ * @param array $attributes Block attributes.
  */
 function skt_product_grid_render( $attributes ) {
 	$a = wp_parse_args(
 		(array) $attributes,
 		array(
-			'uniqueId'      => '',
-			'layout'        => 'grid',
-			'columns'       => 3,
-			'columnsTablet' => null,
-			'columnsMobile' => null,
-			'productsCount' => 6,
-			'itemGap'       => 24,
-			'itemGapTablet' => null,
-			'itemGapMobile' => null,
-			'orderBy'       => 'date',
-			'order'         => 'DESC',
-			'categories'    => array(),
-			'tags'          => array(),
-			'offset'        => 0,
-			'paginationType' => 'none',
-			'loadMoreText'   => 'Load More',
-			'showImage'     => true,
-			'showTitle'     => true,
-			'showPrice'     => true,
-			'showRating'        => false,
-			'showCategory'      => false,
-			'showExcerpt'       => false,
-			'excerptLength'     => 15,
-			'showSaleBadge'     => false,
-			'saleText'          => 'Sale',
-			'saleAlign'         => 'left',
-			'showAddToCart'     => false,
-			'useCustomCartText' => false,
-			'cartTextSimple'    => '',
-			'cartTextVariable'  => '',
-			'cartTextGrouped'   => '',
-			'cartTextExternal'  => '',
-			'cartTextDefault'   => '',
-			'contentAlign'      => 'left',
-			'titleColor'        => '',
-			'titleSize'         => null,
-			'titleSizeTablet'   => null,
-			'titleSizeMobile'   => null,
-			'titleWeight'       => '600',
-			'priceColor'        => '',
-			'priceSize'         => null,
-			'priceSizeTablet'   => null,
-			'priceSizeMobile'   => null,
-			'imageRatio'        => 'auto',
-			'imageHoverZoom'    => false,
-			'cardBg'            => '',
-			'cardPadding'       => null,
-			'cardPaddingTablet' => null,
-			'cardPaddingMobile' => null,
-			'cardBorderWidth'   => 0,
-			'cardBorderWidthTablet' => null,
-			'cardBorderWidthMobile' => null,
-			'cardBorderColor'   => '',
-			'cardRadius'        => 0,
-			'cardRadiusTablet'  => null,
-			'cardRadiusMobile'  => null,
-			'cardShadow'        => false,
-			'cardHoverLift'     => false,
+			'uniqueId'                => '',
+			'layout'                  => 'grid',
+			'columns'                 => 3,
+			'columnsTablet'           => null,
+			'columnsMobile'           => null,
+			'productsCount'           => 6,
+			'itemGap'                 => 24,
+			'itemGapTablet'           => null,
+			'itemGapMobile'           => null,
+			'orderBy'                 => 'date',
+			'order'                   => 'DESC',
+			'categories'              => array(),
+			'tags'                    => array(),
+			'offset'                  => 0,
+			'paginationType'          => 'none',
+			'loadMoreText'            => 'Load More',
+			'showImage'               => true,
+			'showTitle'               => true,
+			'showPrice'               => true,
+			'showRating'              => false,
+			'showCategory'            => false,
+			'showExcerpt'             => false,
+			'excerptLength'           => 15,
+			'showSaleBadge'           => false,
+			'saleText'                => 'Sale',
+			'saleAlign'               => 'left',
+			'showAddToCart'           => false,
+			'useCustomCartText'       => false,
+			'cartTextSimple'          => '',
+			'cartTextVariable'        => '',
+			'cartTextGrouped'         => '',
+			'cartTextExternal'        => '',
+			'cartTextDefault'         => '',
+			'contentAlign'            => 'left',
+			'titleColor'              => '',
+			'titleSize'               => null,
+			'titleSizeTablet'         => null,
+			'titleSizeMobile'         => null,
+			'titleWeight'             => '600',
+			'priceColor'              => '',
+			'priceSize'               => null,
+			'priceSizeTablet'         => null,
+			'priceSizeMobile'         => null,
+			'imageRatio'              => 'auto',
+			'imageHoverZoom'          => false,
+			'cardBg'                  => '',
+			'cardPadding'             => null,
+			'cardPaddingTablet'       => null,
+			'cardPaddingMobile'       => null,
+			'cardBorderWidth'         => 0,
+			'cardBorderWidthTablet'   => null,
+			'cardBorderWidthMobile'   => null,
+			'cardBorderColor'         => '',
+			'cardRadius'              => 0,
+			'cardRadiusTablet'        => null,
+			'cardRadiusMobile'        => null,
+			'cardShadow'              => false,
+			'cardHoverLift'           => false,
 			'blockBg'                 => '',
 			'blockPadding'            => null,
 			'blockPaddingTablet'      => null,
@@ -2148,7 +2294,7 @@ function skt_product_grid_render( $attributes ) {
 		return '';
 	}
 
-	$count  = max( 1, (int) $a['productsCount'] );
+	$count  = max( 1, min( 100, (int) $a['productsCount'] ) ); // Security: cap posts_per_page.
 	$layout = ( 'list' === $a['layout'] ) ? 'list' : 'grid';
 	$uid    = $a['uniqueId'] ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $a['uniqueId'] ) : 'x';
 	$offset = max( 0, (int) $a['offset'] );
@@ -2243,7 +2389,7 @@ function skt_product_grid_render( $attributes ) {
 	if ( ! empty( $a['imageHoverZoom'] ) ) {
 		$css .= $sel . ' .skt-pg__image{overflow:hidden;}';
 		$css .= $img . '{transition:transform .45s ease;}';
-		$css .= $item . ':hover ' . '.skt-pg__image img{transform:scale(1.06);}';
+		$css .= $item . ':hover .skt-pg__image img{transform:scale(1.06);}';
 	}
 
 	// Card: background, padding (responsive), border, radius, shadow, hover lift.
@@ -2276,7 +2422,10 @@ function skt_product_grid_render( $attributes ) {
 		$css .= '@media (max-width:767px){' . $item . '{padding:' . (int) $a['cardPaddingMobile'] . 'px;}}';
 	}
 	// Card border width + radius (responsive).
-	foreach ( array( 'Tablet' => '1024', 'Mobile' => '767' ) as $csfx => $cbp ) {
+	foreach ( array(
+		'Tablet' => '1024',
+		'Mobile' => '767',
+	) as $csfx => $cbp ) {
 		$cr = '';
 		if ( null !== $a[ 'cardBorderWidth' . $csfx ] && '' !== $a[ 'cardBorderWidth' . $csfx ] ) {
 			$cbw = (int) $a[ 'cardBorderWidth' . $csfx ];
@@ -2461,64 +2610,177 @@ function skt_register_product_grid_block() {
 		array(
 			'api_version'     => 3,
 			'attributes'      => array(
-				'uniqueId'      => array( 'type' => 'string', 'default' => '' ),
-				'layout'        => array( 'type' => 'string', 'default' => 'grid' ),
-				'columns'       => array( 'type' => 'number', 'default' => 3 ),
-				'columnsTablet' => array( 'type' => 'number' ),
-				'columnsMobile' => array( 'type' => 'number' ),
-				'productsCount' => array( 'type' => 'number', 'default' => 6 ),
-				'itemGap'       => array( 'type' => 'number', 'default' => 24 ),
-				'itemGapTablet' => array( 'type' => 'number' ),
-				'itemGapMobile' => array( 'type' => 'number' ),
-				'orderBy'       => array( 'type' => 'string', 'default' => 'date' ),
-				'order'         => array( 'type' => 'string', 'default' => 'DESC' ),
-				'categories'    => array( 'type' => 'array', 'default' => array(), 'items' => array( 'type' => 'number' ) ),
-				'tags'          => array( 'type' => 'array', 'default' => array(), 'items' => array( 'type' => 'number' ) ),
-				'offset'        => array( 'type' => 'number', 'default' => 0 ),
-				'paginationType' => array( 'type' => 'string', 'default' => 'none' ),
-				'loadMoreText'   => array( 'type' => 'string', 'default' => 'Load More' ),
-				'showImage'     => array( 'type' => 'boolean', 'default' => true ),
-				'showTitle'     => array( 'type' => 'boolean', 'default' => true ),
-				'showPrice'     => array( 'type' => 'boolean', 'default' => true ),
-				'showRating'        => array( 'type' => 'boolean', 'default' => false ),
-				'showCategory'      => array( 'type' => 'boolean', 'default' => false ),
-				'showExcerpt'       => array( 'type' => 'boolean', 'default' => false ),
-				'excerptLength'     => array( 'type' => 'number', 'default' => 15 ),
-				'showSaleBadge'     => array( 'type' => 'boolean', 'default' => false ),
-				'saleText'          => array( 'type' => 'string', 'default' => 'Sale' ),
-				'saleAlign'         => array( 'type' => 'string', 'default' => 'left' ),
-				'showAddToCart'     => array( 'type' => 'boolean', 'default' => false ),
-				'useCustomCartText' => array( 'type' => 'boolean', 'default' => false ),
-				'cartTextSimple'    => array( 'type' => 'string', 'default' => '' ),
-				'cartTextVariable'  => array( 'type' => 'string', 'default' => '' ),
-				'cartTextGrouped'   => array( 'type' => 'string', 'default' => '' ),
-				'cartTextExternal'  => array( 'type' => 'string', 'default' => '' ),
-				'cartTextDefault'   => array( 'type' => 'string', 'default' => '' ),
-				'contentAlign'      => array( 'type' => 'string', 'default' => 'left' ),
-				'titleColor'        => array( 'type' => 'string' ),
-				'titleSize'         => array( 'type' => 'number' ),
-				'titleSizeTablet'   => array( 'type' => 'number' ),
-				'titleSizeMobile'   => array( 'type' => 'number' ),
-				'titleWeight'       => array( 'type' => 'string', 'default' => '600' ),
-				'priceColor'        => array( 'type' => 'string' ),
-				'priceSize'         => array( 'type' => 'number' ),
-				'priceSizeTablet'   => array( 'type' => 'number' ),
-				'priceSizeMobile'   => array( 'type' => 'number' ),
-				'imageRatio'        => array( 'type' => 'string', 'default' => 'auto' ),
-				'imageHoverZoom'    => array( 'type' => 'boolean', 'default' => false ),
-				'cardBg'            => array( 'type' => 'string' ),
-				'cardPadding'       => array( 'type' => 'number' ),
-				'cardPaddingTablet' => array( 'type' => 'number' ),
-				'cardPaddingMobile' => array( 'type' => 'number' ),
-				'cardBorderWidth'   => array( 'type' => 'number', 'default' => 0 ),
-				'cardBorderWidthTablet' => array( 'type' => 'number' ),
-				'cardBorderWidthMobile' => array( 'type' => 'number' ),
-				'cardBorderColor'   => array( 'type' => 'string' ),
-				'cardRadius'        => array( 'type' => 'number', 'default' => 0 ),
-				'cardRadiusTablet'  => array( 'type' => 'number' ),
-				'cardRadiusMobile'  => array( 'type' => 'number' ),
-				'cardShadow'        => array( 'type' => 'boolean', 'default' => false ),
-				'cardHoverLift'     => array( 'type' => 'boolean', 'default' => false ),
+				'uniqueId'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'layout'                  => array(
+					'type'    => 'string',
+					'default' => 'grid',
+				),
+				'columns'                 => array(
+					'type'    => 'number',
+					'default' => 3,
+				),
+				'columnsTablet'           => array( 'type' => 'number' ),
+				'columnsMobile'           => array( 'type' => 'number' ),
+				'productsCount'           => array(
+					'type'    => 'number',
+					'default' => 6,
+				),
+				'itemGap'                 => array(
+					'type'    => 'number',
+					'default' => 24,
+				),
+				'itemGapTablet'           => array( 'type' => 'number' ),
+				'itemGapMobile'           => array( 'type' => 'number' ),
+				'orderBy'                 => array(
+					'type'    => 'string',
+					'default' => 'date',
+				),
+				'order'                   => array(
+					'type'    => 'string',
+					'default' => 'DESC',
+				),
+				'categories'              => array(
+					'type'    => 'array',
+					'default' => array(),
+					'items'   => array( 'type' => 'number' ),
+				),
+				'tags'                    => array(
+					'type'    => 'array',
+					'default' => array(),
+					'items'   => array( 'type' => 'number' ),
+				),
+				'offset'                  => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'paginationType'          => array(
+					'type'    => 'string',
+					'default' => 'none',
+				),
+				'loadMoreText'            => array(
+					'type'    => 'string',
+					'default' => 'Load More',
+				),
+				'showImage'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showTitle'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showPrice'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showRating'              => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showCategory'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showExcerpt'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'excerptLength'           => array(
+					'type'    => 'number',
+					'default' => 15,
+				),
+				'showSaleBadge'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'saleText'                => array(
+					'type'    => 'string',
+					'default' => 'Sale',
+				),
+				'saleAlign'               => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'showAddToCart'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'useCustomCartText'       => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'cartTextSimple'          => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cartTextVariable'        => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cartTextGrouped'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cartTextExternal'        => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cartTextDefault'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'contentAlign'            => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'titleColor'              => array( 'type' => 'string' ),
+				'titleSize'               => array( 'type' => 'number' ),
+				'titleSizeTablet'         => array( 'type' => 'number' ),
+				'titleSizeMobile'         => array( 'type' => 'number' ),
+				'titleWeight'             => array(
+					'type'    => 'string',
+					'default' => '600',
+				),
+				'priceColor'              => array( 'type' => 'string' ),
+				'priceSize'               => array( 'type' => 'number' ),
+				'priceSizeTablet'         => array( 'type' => 'number' ),
+				'priceSizeMobile'         => array( 'type' => 'number' ),
+				'imageRatio'              => array(
+					'type'    => 'string',
+					'default' => 'auto',
+				),
+				'imageHoverZoom'          => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'cardBg'                  => array( 'type' => 'string' ),
+				'cardPadding'             => array( 'type' => 'number' ),
+				'cardPaddingTablet'       => array( 'type' => 'number' ),
+				'cardPaddingMobile'       => array( 'type' => 'number' ),
+				'cardBorderWidth'         => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'cardBorderWidthTablet'   => array( 'type' => 'number' ),
+				'cardBorderWidthMobile'   => array( 'type' => 'number' ),
+				'cardBorderColor'         => array( 'type' => 'string' ),
+				'cardRadius'              => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'cardRadiusTablet'        => array( 'type' => 'number' ),
+				'cardRadiusMobile'        => array( 'type' => 'number' ),
+				'cardShadow'              => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'cardHoverLift'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 				'blockBg'                 => array( 'type' => 'string' ),
 				'blockPadding'            => array( 'type' => 'number' ),
 				'blockPaddingTablet'      => array( 'type' => 'number' ),
@@ -2529,11 +2791,26 @@ function skt_register_product_grid_block() {
 				'blockMarginBottom'       => array( 'type' => 'number' ),
 				'blockMarginBottomTablet' => array( 'type' => 'number' ),
 				'blockMarginBottomMobile' => array( 'type' => 'number' ),
-				'hideOnDesktop'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnTablet'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnMobile'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'           => array( 'type' => 'boolean', 'default' => false ),
+				'hideOnDesktop'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnTablet'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnMobile'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedIn'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedOut'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
 			'render_callback' => 'skt_product_grid_render',
 		)
@@ -2544,48 +2821,50 @@ add_action( 'init', 'skt_register_product_grid_block' );
 /**
  * Woo Product Details — dynamic single-product block, server-side render.
  * Uses the current product (single product page) or a selected product.
+ *
+ * @param array $attributes Block attributes.
  */
 function skt_product_details_render( $attributes ) {
 	$a = wp_parse_args(
 		(array) $attributes,
 		array(
-			'uniqueId'  => '',
-			'source'    => 'current',
-			'productId' => 0,
-			'showImage' => true,
-			'imageSize'      => 'woocommerce_single',
-			'showGallery'    => false,
-			'galleryColumns' => 4,
-			'showTitle' => true,
-			'showPrice' => true,
-			'showRating'     => true,
-			'showShortDesc'  => true,
-			'showStock'      => false,
-			'showAddToCart'  => true,
-			'showSku'        => false,
-			'showCategories' => false,
-			'showTags'       => false,
-			'showTabs'       => true,
-			'tabDescription' => true,
-			'tabAdditional'  => true,
-			'tabReviews'     => true,
-			'mediaLayout'      => 'left',
-			'stackOnMobile'    => true,
-			'imageWidth'       => 45,
-			'imageWidthTablet' => null,
-			'imageWidthMobile' => null,
-			'columnGap'        => 32,
-			'columnGapTablet'  => null,
-			'columnGapMobile'  => null,
-			'contentAlign'     => 'left',
-			'titleColor'       => '',
-			'titleSize'        => null,
-			'titleSizeTablet'  => null,
-			'titleSizeMobile'  => null,
-			'priceColor'       => '',
-			'priceSize'        => null,
-			'priceSizeTablet'  => null,
-			'priceSizeMobile'  => null,
+			'uniqueId'                => '',
+			'source'                  => 'current',
+			'productId'               => 0,
+			'showImage'               => true,
+			'imageSize'               => 'woocommerce_single',
+			'showGallery'             => false,
+			'galleryColumns'          => 4,
+			'showTitle'               => true,
+			'showPrice'               => true,
+			'showRating'              => true,
+			'showShortDesc'           => true,
+			'showStock'               => false,
+			'showAddToCart'           => true,
+			'showSku'                 => false,
+			'showCategories'          => false,
+			'showTags'                => false,
+			'showTabs'                => true,
+			'tabDescription'          => true,
+			'tabAdditional'           => true,
+			'tabReviews'              => true,
+			'mediaLayout'             => 'left',
+			'stackOnMobile'           => true,
+			'imageWidth'              => 45,
+			'imageWidthTablet'        => null,
+			'imageWidthMobile'        => null,
+			'columnGap'               => 32,
+			'columnGapTablet'         => null,
+			'columnGapMobile'         => null,
+			'contentAlign'            => 'left',
+			'titleColor'              => '',
+			'titleSize'               => null,
+			'titleSizeTablet'         => null,
+			'titleSizeMobile'         => null,
+			'priceColor'              => '',
+			'priceSize'               => null,
+			'priceSizeTablet'         => null,
+			'priceSizeMobile'         => null,
 			'blockBg'                 => '',
 			'blockPadding'            => null,
 			'blockPaddingTablet'      => null,
@@ -2627,6 +2906,19 @@ function skt_product_details_render( $attributes ) {
 	$pid = 0;
 	if ( 'select' === $a['source'] ) {
 		$pid = (int) $a['productId'];
+		// Security: a low-privileged user (or the public front end) must not be able to
+		// read an arbitrary product by ID. Only render a product that is published, or
+		// one the current user is allowed to edit; otherwise refuse to expose its data.
+		if ( $pid && 'publish' !== get_post_status( $pid ) && ! current_user_can( 'edit_post', $pid ) ) {
+			$pid = 0;
+		}
+		// A published variation can belong to an unpublished product, so check the parent too.
+		if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
+			$parent_id = wp_get_post_parent_id( $pid );
+			if ( 'publish' !== get_post_status( $parent_id ) && ! current_user_can( 'edit_post', $parent_id ) ) {
+				$pid = 0;
+			}
+		}
 	} else {
 		$pid = (int) get_the_ID();
 		if ( 'product' !== get_post_type( $pid ) ) {
@@ -2856,7 +3148,7 @@ function skt_product_details_render( $attributes ) {
 						esc_attr( $srcset ? $srcset : '' ),
 						wp_kses_post( $thumb_html )
 					);
-					$gi++;
+					++$gi;
 				}
 				echo '</div>';
 			}
@@ -2947,6 +3239,7 @@ function skt_product_details_render( $attributes ) {
 			$prev_post = isset( $GLOBALS['post'] ) ? $GLOBALS['post'] : null;
 			$the_post  = get_post( $product->get_id() );
 			if ( $the_post ) {
+				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WooCommerce templates need the product as the current post; restored below.
 				$GLOBALS['post'] = $the_post;
 				setup_postdata( $the_post );
 			}
@@ -2963,7 +3256,7 @@ function skt_product_details_render( $attributes ) {
 					esc_attr( $key ),
 					wp_kses_post( $title )
 				);
-				$i++;
+				++$i;
 			}
 			echo '</ul>';
 
@@ -2974,7 +3267,7 @@ function skt_product_details_render( $attributes ) {
 					call_user_func( $tab['callback'], $key, $tab );
 				}
 				echo '</div>';
-				$i++;
+				++$i;
 			}
 
 			echo '</div>'; // .skt-pd__tabs
@@ -2982,6 +3275,7 @@ function skt_product_details_render( $attributes ) {
 			// Restore previous post context.
 			if ( $the_post ) {
 				if ( null !== $prev_post ) {
+					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WooCommerce templates need the product as the current post; restored below.
 					$GLOBALS['post'] = $prev_post;
 					setup_postdata( $prev_post );
 				} else {
@@ -3009,44 +3303,128 @@ function skt_register_product_details_block() {
 		array(
 			'api_version'     => 3,
 			'attributes'      => array(
-				'uniqueId'  => array( 'type' => 'string', 'default' => '' ),
-				'source'    => array( 'type' => 'string', 'default' => 'current' ),
-				'productId' => array( 'type' => 'number', 'default' => 0 ),
-				'showImage' => array( 'type' => 'boolean', 'default' => true ),
-				'imageSize'      => array( 'type' => 'string', 'default' => 'woocommerce_single' ),
-				'showGallery'    => array( 'type' => 'boolean', 'default' => false ),
-				'galleryColumns' => array( 'type' => 'number', 'default' => 4 ),
-				'showTitle' => array( 'type' => 'boolean', 'default' => true ),
-				'showPrice' => array( 'type' => 'boolean', 'default' => true ),
-				'showRating'     => array( 'type' => 'boolean', 'default' => true ),
-				'showShortDesc'  => array( 'type' => 'boolean', 'default' => true ),
-				'showStock'      => array( 'type' => 'boolean', 'default' => false ),
-				'showAddToCart'  => array( 'type' => 'boolean', 'default' => true ),
-				'showSku'        => array( 'type' => 'boolean', 'default' => false ),
-				'showCategories' => array( 'type' => 'boolean', 'default' => false ),
-				'showTags'       => array( 'type' => 'boolean', 'default' => false ),
-				'showTabs'       => array( 'type' => 'boolean', 'default' => true ),
-				'tabDescription' => array( 'type' => 'boolean', 'default' => true ),
-				'tabAdditional'  => array( 'type' => 'boolean', 'default' => true ),
-				'tabReviews'     => array( 'type' => 'boolean', 'default' => true ),
-				'mediaLayout'      => array( 'type' => 'string', 'default' => 'left' ),
-				'stackOnMobile'    => array( 'type' => 'boolean', 'default' => true ),
-				'imageWidth'       => array( 'type' => 'number', 'default' => 45 ),
-				'imageWidthTablet' => array( 'type' => 'number' ),
-				'imageWidthMobile' => array( 'type' => 'number' ),
-				'columnGap'        => array( 'type' => 'number', 'default' => 32 ),
-				'columnGapTablet'  => array( 'type' => 'number' ),
-				'columnGapMobile'  => array( 'type' => 'number' ),
-				'contentAlign'     => array( 'type' => 'string', 'default' => 'left' ),
-				'titleColor'       => array( 'type' => 'string', 'default' => '' ),
-				'titleSize'        => array( 'type' => 'number' ),
-				'titleSizeTablet'  => array( 'type' => 'number' ),
-				'titleSizeMobile'  => array( 'type' => 'number' ),
-				'priceColor'       => array( 'type' => 'string', 'default' => '' ),
-				'priceSize'        => array( 'type' => 'number' ),
-				'priceSizeTablet'  => array( 'type' => 'number' ),
-				'priceSizeMobile'  => array( 'type' => 'number' ),
-				'blockBg'                 => array( 'type' => 'string', 'default' => '' ),
+				'uniqueId'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'source'                  => array(
+					'type'    => 'string',
+					'default' => 'current',
+				),
+				'productId'               => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'showImage'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'imageSize'               => array(
+					'type'    => 'string',
+					'default' => 'woocommerce_single',
+				),
+				'showGallery'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'galleryColumns'          => array(
+					'type'    => 'number',
+					'default' => 4,
+				),
+				'showTitle'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showPrice'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showRating'              => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showShortDesc'           => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showStock'               => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showAddToCart'           => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showSku'                 => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showCategories'          => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showTags'                => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showTabs'                => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'tabDescription'          => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'tabAdditional'           => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'tabReviews'              => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'mediaLayout'             => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'stackOnMobile'           => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'imageWidth'              => array(
+					'type'    => 'number',
+					'default' => 45,
+				),
+				'imageWidthTablet'        => array( 'type' => 'number' ),
+				'imageWidthMobile'        => array( 'type' => 'number' ),
+				'columnGap'               => array(
+					'type'    => 'number',
+					'default' => 32,
+				),
+				'columnGapTablet'         => array( 'type' => 'number' ),
+				'columnGapMobile'         => array( 'type' => 'number' ),
+				'contentAlign'            => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'titleColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'titleSize'               => array( 'type' => 'number' ),
+				'titleSizeTablet'         => array( 'type' => 'number' ),
+				'titleSizeMobile'         => array( 'type' => 'number' ),
+				'priceColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'priceSize'               => array( 'type' => 'number' ),
+				'priceSizeTablet'         => array( 'type' => 'number' ),
+				'priceSizeMobile'         => array( 'type' => 'number' ),
+				'blockBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 				'blockPadding'            => array( 'type' => 'number' ),
 				'blockPaddingTablet'      => array( 'type' => 'number' ),
 				'blockPaddingMobile'      => array( 'type' => 'number' ),
@@ -3056,11 +3434,26 @@ function skt_register_product_details_block() {
 				'blockMarginBottom'       => array( 'type' => 'number' ),
 				'blockMarginBottomTablet' => array( 'type' => 'number' ),
 				'blockMarginBottomMobile' => array( 'type' => 'number' ),
-				'hideOnDesktop'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnTablet'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnMobile'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'           => array( 'type' => 'boolean', 'default' => false ),
+				'hideOnDesktop'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnTablet'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnMobile'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedIn'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedOut'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
 			'render_callback' => 'skt_product_details_render',
 		)
@@ -3135,14 +3528,14 @@ function skt_woo_blocks_editor_parity_styles() {
 	$parent_uri = get_template_directory_uri() . '/style.css';
 	$child_uri  = get_stylesheet_directory_uri() . '/style.css';
 	if ( $parent_uri !== $child_uri ) {
-		wp_enqueue_style( 'skt-ed-theme-parent', $parent_uri, array(), null );
+		wp_enqueue_style( 'skt-ed-theme-parent', $parent_uri, array(), wp_get_theme( get_template() )->get( 'Version' ) );
 	}
-	wp_enqueue_style( 'skt-ed-theme', $child_uri, array(), null );
+	wp_enqueue_style( 'skt-ed-theme', $child_uri, array(), wp_get_theme()->get( 'Version' ) );
 
 	// If the theme ships a dedicated WooCommerce stylesheet, load it too.
 	$theme_woo = get_stylesheet_directory() . '/woocommerce.css';
 	if ( file_exists( $theme_woo ) ) {
-		wp_enqueue_style( 'skt-ed-theme-woo', get_stylesheet_directory_uri() . '/woocommerce.css', array( 'skt-ed-theme' ), null );
+		wp_enqueue_style( 'skt-ed-theme-woo', get_stylesheet_directory_uri() . '/woocommerce.css', array( 'skt-ed-theme' ), filemtime( $theme_woo ) );
 	}
 
 	// WooCommerce core front-end CSS (its handles aren't registered in admin, so
@@ -3153,7 +3546,7 @@ function skt_woo_blocks_editor_parity_styles() {
 		foreach ( array( 'woocommerce-layout', 'woocommerce-smallscreen', 'woocommerce' ) as $file ) {
 			$rel = 'assets/css/' . $file . '.css';
 			if ( ! $wc_dir || file_exists( $wc_dir . $rel ) ) {
-				wp_enqueue_style( 'skt-ed-wc-' . $file, trailingslashit( $wc_url ) . $rel, array(), null );
+				wp_enqueue_style( 'skt-ed-wc-' . $file, trailingslashit( $wc_url ) . $rel, array(), defined( 'WC_VERSION' ) ? WC_VERSION : SKT_BLOCKS_VER );
 			}
 		}
 	}
@@ -3161,46 +3554,53 @@ function skt_woo_blocks_editor_parity_styles() {
 add_action( 'enqueue_block_assets', 'skt_woo_blocks_editor_parity_styles' );
 
 
-/* =====================================================================
+/*
+=====================================================================
  * Woo Product Images (skt-blocks/product-images)
  * Dynamic product gallery: main image + clickable thumbnails. Same safe
  * pattern as Product Details / Product Grid (JS editor + PHP render + SSR).
- * ===================================================================== */
+ * =====================================================================
+ */
 
+/**
+ * Woo Product Images: server-side render.
+ *
+ * @param array $attributes Block attributes.
+ */
 function skt_product_images_render( $attributes ) {
 	$a = wp_parse_args(
 		(array) $attributes,
 		array(
-			'uniqueId'       => '',
-			'source'         => 'current',
-			'productId'      => 0,
-			'showThumbnails' => true,
-			'imageSize'      => 'woocommerce_single',
-			'thumbPosition'      => 'bottom',
-			'thumbColumns'       => 4,
-			'thumbColumnsTablet' => null,
-			'thumbColumnsMobile' => null,
-			'mainGap'            => 12,
-			'mainGapTablet'      => null,
-			'mainGapMobile'      => null,
-			'thumbGap'           => 8,
-			'thumbGapTablet'     => null,
-			'thumbGapMobile'     => null,
-			'imageHeightMode'    => 'auto',
-			'imageHeight'        => 450,
-			'imageHeightTablet'  => null,
-			'imageHeightMobile'  => null,
-			'imageFit'           => 'cover',
-			'showSaleBadge'      => false,
-			'saleBadgeText'      => 'Sale',
-			'mainBorderWidth'        => 0,
-			'mainBorderWidthTablet'  => null,
-			'mainBorderWidthMobile'  => null,
-			'mainBorderColor'        => '',
-			'mainBorderRadius'       => 0,
-			'mainBorderRadiusTablet' => null,
-			'mainBorderRadiusMobile' => null,
-			'mainShadow'             => false,
+			'uniqueId'                => '',
+			'source'                  => 'current',
+			'productId'               => 0,
+			'showThumbnails'          => true,
+			'imageSize'               => 'woocommerce_single',
+			'thumbPosition'           => 'bottom',
+			'thumbColumns'            => 4,
+			'thumbColumnsTablet'      => null,
+			'thumbColumnsMobile'      => null,
+			'mainGap'                 => 12,
+			'mainGapTablet'           => null,
+			'mainGapMobile'           => null,
+			'thumbGap'                => 8,
+			'thumbGapTablet'          => null,
+			'thumbGapMobile'          => null,
+			'imageHeightMode'         => 'auto',
+			'imageHeight'             => 450,
+			'imageHeightTablet'       => null,
+			'imageHeightMobile'       => null,
+			'imageFit'                => 'cover',
+			'showSaleBadge'           => false,
+			'saleBadgeText'           => 'Sale',
+			'mainBorderWidth'         => 0,
+			'mainBorderWidthTablet'   => null,
+			'mainBorderWidthMobile'   => null,
+			'mainBorderColor'         => '',
+			'mainBorderRadius'        => 0,
+			'mainBorderRadiusTablet'  => null,
+			'mainBorderRadiusMobile'  => null,
+			'mainShadow'              => false,
 			'thumbBorderWidth'        => 2,
 			'thumbBorderWidthTablet'  => null,
 			'thumbBorderWidthMobile'  => null,
@@ -3208,12 +3608,12 @@ function skt_product_images_render( $attributes ) {
 			'thumbBorderRadiusTablet' => null,
 			'thumbBorderRadiusMobile' => null,
 			'thumbActiveColor'        => '#2271b1',
-			'showArrows'         => false,
-			'arrowSize'          => 36,
-			'arrowSizeTablet'    => null,
-			'arrowSizeMobile'    => null,
-			'arrowColor'         => '#ffffff',
-			'arrowBg'            => '#000000',
+			'showArrows'              => false,
+			'arrowSize'               => 36,
+			'arrowSizeTablet'         => null,
+			'arrowSizeMobile'         => null,
+			'arrowColor'              => '#ffffff',
+			'arrowBg'                 => '#000000',
 			'blockBg'                 => '',
 			'blockPadding'            => null,
 			'blockPaddingTablet'      => null,
@@ -3255,6 +3655,19 @@ function skt_product_images_render( $attributes ) {
 	$pid = 0;
 	if ( 'select' === $a['source'] ) {
 		$pid = (int) $a['productId'];
+		// Security: a low-privileged user (or the public front end) must not be able to
+		// read an arbitrary product by ID. Only render a product that is published, or
+		// one the current user is allowed to edit; otherwise refuse to expose its data.
+		if ( $pid && 'publish' !== get_post_status( $pid ) && ! current_user_can( 'edit_post', $pid ) ) {
+			$pid = 0;
+		}
+		// A published variation can belong to an unpublished product, so check the parent too.
+		if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
+			$parent_id = wp_get_post_parent_id( $pid );
+			if ( 'publish' !== get_post_status( $parent_id ) && ! current_user_can( 'edit_post', $parent_id ) ) {
+				$pid = 0;
+			}
+		}
 	} else {
 		$pid = (int) get_the_ID();
 		if ( 'product' !== get_post_type( $pid ) ) {
@@ -3304,7 +3717,7 @@ function skt_product_images_render( $attributes ) {
 	$thumb_gap  = ( null !== $a['thumbGap'] && '' !== $a['thumbGap'] ) ? (int) $a['thumbGap'] : 8;
 	$cols_d     = max( 1, (int) $a['thumbColumns'] );
 
-	$css  = $sel . '{display:flex;flex-direction:' . $dir_map[ $position ] . ';gap:' . $main_gap . 'px;}';
+	$css = $sel . '{display:flex;flex-direction:' . $dir_map[ $position ] . ';gap:' . $main_gap . 'px;}';
 	// Side layouts: main image flexes, thumbnail strip takes only what it needs.
 	if ( 'left' === $position || 'right' === $position ) {
 		$css .= $sel . ' .skt-pi__main{flex:1 1 auto;min-width:0;}';
@@ -3344,8 +3757,8 @@ function skt_product_images_render( $attributes ) {
 	// ---- Image behaviour (Step 3): fixed height + object-fit (responsive) ----
 	$main_img_sel = $sel . ' .skt-pi__main img';
 	if ( 'fixed' === $a['imageHeightMode'] ) {
-		$fit = in_array( $a['imageFit'], array( 'cover', 'contain' ), true ) ? $a['imageFit'] : 'cover';
-		$h   = ( null !== $a['imageHeight'] && '' !== $a['imageHeight'] ) ? (int) $a['imageHeight'] : 450;
+		$fit  = in_array( $a['imageFit'], array( 'cover', 'contain' ), true ) ? $a['imageFit'] : 'cover';
+		$h    = ( null !== $a['imageHeight'] && '' !== $a['imageHeight'] ) ? (int) $a['imageHeight'] : 450;
 		$css .= $main_img_sel . '{height:' . $h . 'px;width:100%;object-fit:' . $fit . ';}';
 		if ( null !== $a['imageHeightTablet'] && '' !== $a['imageHeightTablet'] ) {
 			$css .= '@media (max-width:1024px){' . $main_img_sel . '{height:' . (int) $a['imageHeightTablet'] . 'px;}}';
@@ -3409,9 +3822,9 @@ function skt_product_images_render( $attributes ) {
 	// Thumbnails: border width + radius (per device) + active color.
 	$thumb_sel = $sel . ' .skt-pi__thumb';
 	$css      .= $thumb_sel . '{border-width:' . max( 0, (int) $a['thumbBorderWidth'] ) . 'px;border-radius:' . max( 0, (int) $a['thumbBorderRadius'] ) . 'px;}';
-	$tbw_t = $num( $a['thumbBorderWidthTablet'] );
-	$tbr_t = $num( $a['thumbBorderRadiusTablet'] );
-	$tt    = '';
+	$tbw_t     = $num( $a['thumbBorderWidthTablet'] );
+	$tbr_t     = $num( $a['thumbBorderRadiusTablet'] );
+	$tt        = '';
 	if ( null !== $tbw_t ) {
 		$tt .= 'border-width:' . $tbw_t . 'px;';
 	}
@@ -3572,7 +3985,7 @@ function skt_product_images_render( $attributes ) {
 				esc_attr( $srcset ? $srcset : '' ),
 				wp_kses_post( $thumb_html )
 			);
-			$gi++;
+			++$gi;
 		}
 		echo '</div>';
 	}
@@ -3593,50 +4006,128 @@ function skt_register_product_images_block() {
 		array(
 			'api_version'     => 3,
 			'attributes'      => array(
-				'uniqueId'       => array( 'type' => 'string', 'default' => '' ),
-				'source'         => array( 'type' => 'string', 'default' => 'current' ),
-				'productId'      => array( 'type' => 'number', 'default' => 0 ),
-				'showThumbnails' => array( 'type' => 'boolean', 'default' => true ),
-				'imageSize'      => array( 'type' => 'string', 'default' => 'woocommerce_single' ),
-				'thumbPosition'      => array( 'type' => 'string', 'default' => 'bottom' ),
-				'thumbColumns'       => array( 'type' => 'number', 'default' => 4 ),
-				'thumbColumnsTablet' => array( 'type' => 'number' ),
-				'thumbColumnsMobile' => array( 'type' => 'number' ),
-				'mainGap'            => array( 'type' => 'number', 'default' => 12 ),
-				'mainGapTablet'      => array( 'type' => 'number' ),
-				'mainGapMobile'      => array( 'type' => 'number' ),
-				'thumbGap'           => array( 'type' => 'number', 'default' => 8 ),
-				'thumbGapTablet'     => array( 'type' => 'number' ),
-				'thumbGapMobile'     => array( 'type' => 'number' ),
-				'imageHeightMode'    => array( 'type' => 'string', 'default' => 'auto' ),
-				'imageHeight'        => array( 'type' => 'number', 'default' => 450 ),
-				'imageHeightTablet'  => array( 'type' => 'number' ),
-				'imageHeightMobile'  => array( 'type' => 'number' ),
-				'imageFit'           => array( 'type' => 'string', 'default' => 'cover' ),
-				'showSaleBadge'      => array( 'type' => 'boolean', 'default' => false ),
-				'saleBadgeText'      => array( 'type' => 'string', 'default' => 'Sale' ),
-				'mainBorderWidth'        => array( 'type' => 'number', 'default' => 0 ),
-				'mainBorderWidthTablet'  => array( 'type' => 'number' ),
-				'mainBorderWidthMobile'  => array( 'type' => 'number' ),
-				'mainBorderColor'        => array( 'type' => 'string', 'default' => '' ),
-				'mainBorderRadius'       => array( 'type' => 'number', 'default' => 0 ),
-				'mainBorderRadiusTablet' => array( 'type' => 'number' ),
-				'mainBorderRadiusMobile' => array( 'type' => 'number' ),
-				'mainShadow'             => array( 'type' => 'boolean', 'default' => false ),
-				'thumbBorderWidth'        => array( 'type' => 'number', 'default' => 2 ),
+				'uniqueId'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'source'                  => array(
+					'type'    => 'string',
+					'default' => 'current',
+				),
+				'productId'               => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'showThumbnails'          => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'imageSize'               => array(
+					'type'    => 'string',
+					'default' => 'woocommerce_single',
+				),
+				'thumbPosition'           => array(
+					'type'    => 'string',
+					'default' => 'bottom',
+				),
+				'thumbColumns'            => array(
+					'type'    => 'number',
+					'default' => 4,
+				),
+				'thumbColumnsTablet'      => array( 'type' => 'number' ),
+				'thumbColumnsMobile'      => array( 'type' => 'number' ),
+				'mainGap'                 => array(
+					'type'    => 'number',
+					'default' => 12,
+				),
+				'mainGapTablet'           => array( 'type' => 'number' ),
+				'mainGapMobile'           => array( 'type' => 'number' ),
+				'thumbGap'                => array(
+					'type'    => 'number',
+					'default' => 8,
+				),
+				'thumbGapTablet'          => array( 'type' => 'number' ),
+				'thumbGapMobile'          => array( 'type' => 'number' ),
+				'imageHeightMode'         => array(
+					'type'    => 'string',
+					'default' => 'auto',
+				),
+				'imageHeight'             => array(
+					'type'    => 'number',
+					'default' => 450,
+				),
+				'imageHeightTablet'       => array( 'type' => 'number' ),
+				'imageHeightMobile'       => array( 'type' => 'number' ),
+				'imageFit'                => array(
+					'type'    => 'string',
+					'default' => 'cover',
+				),
+				'showSaleBadge'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'saleBadgeText'           => array(
+					'type'    => 'string',
+					'default' => 'Sale',
+				),
+				'mainBorderWidth'         => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'mainBorderWidthTablet'   => array( 'type' => 'number' ),
+				'mainBorderWidthMobile'   => array( 'type' => 'number' ),
+				'mainBorderColor'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'mainBorderRadius'        => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'mainBorderRadiusTablet'  => array( 'type' => 'number' ),
+				'mainBorderRadiusMobile'  => array( 'type' => 'number' ),
+				'mainShadow'              => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'thumbBorderWidth'        => array(
+					'type'    => 'number',
+					'default' => 2,
+				),
 				'thumbBorderWidthTablet'  => array( 'type' => 'number' ),
 				'thumbBorderWidthMobile'  => array( 'type' => 'number' ),
-				'thumbBorderRadius'       => array( 'type' => 'number', 'default' => 4 ),
+				'thumbBorderRadius'       => array(
+					'type'    => 'number',
+					'default' => 4,
+				),
 				'thumbBorderRadiusTablet' => array( 'type' => 'number' ),
 				'thumbBorderRadiusMobile' => array( 'type' => 'number' ),
-				'thumbActiveColor'        => array( 'type' => 'string', 'default' => '#2271b1' ),
-				'showArrows'         => array( 'type' => 'boolean', 'default' => false ),
-				'arrowSize'          => array( 'type' => 'number', 'default' => 36 ),
-				'arrowSizeTablet'    => array( 'type' => 'number' ),
-				'arrowSizeMobile'    => array( 'type' => 'number' ),
-				'arrowColor'         => array( 'type' => 'string', 'default' => '#ffffff' ),
-				'arrowBg'            => array( 'type' => 'string', 'default' => '#000000' ),
-				'blockBg'                 => array( 'type' => 'string', 'default' => '' ),
+				'thumbActiveColor'        => array(
+					'type'    => 'string',
+					'default' => '#2271b1',
+				),
+				'showArrows'              => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'arrowSize'               => array(
+					'type'    => 'number',
+					'default' => 36,
+				),
+				'arrowSizeTablet'         => array( 'type' => 'number' ),
+				'arrowSizeMobile'         => array( 'type' => 'number' ),
+				'arrowColor'              => array(
+					'type'    => 'string',
+					'default' => '#ffffff',
+				),
+				'arrowBg'                 => array(
+					'type'    => 'string',
+					'default' => '#000000',
+				),
+				'blockBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 				'blockPadding'            => array( 'type' => 'number' ),
 				'blockPaddingTablet'      => array( 'type' => 'number' ),
 				'blockPaddingMobile'      => array( 'type' => 'number' ),
@@ -3646,11 +4137,26 @@ function skt_register_product_images_block() {
 				'blockMarginBottom'       => array( 'type' => 'number' ),
 				'blockMarginBottomTablet' => array( 'type' => 'number' ),
 				'blockMarginBottomMobile' => array( 'type' => 'number' ),
-				'hideOnDesktop'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnTablet'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnMobile'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'           => array( 'type' => 'boolean', 'default' => false ),
+				'hideOnDesktop'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnTablet'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnMobile'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedIn'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedOut'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
 			'render_callback' => 'skt_product_images_render',
 		)
@@ -3684,38 +4190,45 @@ function skt_product_images_frontend_script() {
 add_action( 'wp_enqueue_scripts', 'skt_product_images_frontend_script' );
 
 
-/* =====================================================================
+/*
+=====================================================================
  * Woo Product Price (skt-blocks/product-price)
  * Dynamic block: regular + sale price via WooCommerce get_price_html().
  * Same safe pattern as the other Woo blocks (JS editor + PHP render + SSR).
- * ===================================================================== */
+ * =====================================================================
+ */
 
+/**
+ * Woo Product Price: server-side render.
+ *
+ * @param array $attributes Block attributes.
+ */
 function skt_product_price_render( $attributes ) {
 	$a = wp_parse_args(
 		(array) $attributes,
 		array(
-			'uniqueId'     => '',
-			'source'       => 'current',
-			'productId'    => 0,
-			'enablePrefix' => false,
-			'prefixText'   => '',
-			'enableSuffix' => false,
-			'suffixText'   => '',
-			'salePosition' => 'default',
-			'contentAlign'   => 'left',
-			'priceColor'     => '',
-			'oldPriceColor'  => '',
-			'salePriceColor' => '',
-			'prefixColor'    => '',
-			'suffixColor'    => '',
-			'priceBg'        => '',
-			'priceSize'           => null,
-			'priceSizeTablet'     => null,
-			'priceSizeMobile'     => null,
-			'salePriceSize'       => null,
-			'salePriceSizeTablet' => null,
-			'salePriceSizeMobile' => null,
-			'fontWeight'          => '',
+			'uniqueId'                => '',
+			'source'                  => 'current',
+			'productId'               => 0,
+			'enablePrefix'            => false,
+			'prefixText'              => '',
+			'enableSuffix'            => false,
+			'suffixText'              => '',
+			'salePosition'            => 'default',
+			'contentAlign'            => 'left',
+			'priceColor'              => '',
+			'oldPriceColor'           => '',
+			'salePriceColor'          => '',
+			'prefixColor'             => '',
+			'suffixColor'             => '',
+			'priceBg'                 => '',
+			'priceSize'               => null,
+			'priceSizeTablet'         => null,
+			'priceSizeMobile'         => null,
+			'salePriceSize'           => null,
+			'salePriceSizeTablet'     => null,
+			'salePriceSizeMobile'     => null,
+			'fontWeight'              => '',
 			'priceBorderWidth'        => 0,
 			'priceBorderWidthTablet'  => null,
 			'priceBorderWidthMobile'  => null,
@@ -3765,6 +4278,19 @@ function skt_product_price_render( $attributes ) {
 	$pid = 0;
 	if ( 'select' === $a['source'] ) {
 		$pid = (int) $a['productId'];
+		// Security: a low-privileged user (or the public front end) must not be able to
+		// read an arbitrary product by ID. Only render a product that is published, or
+		// one the current user is allowed to edit; otherwise refuse to expose its data.
+		if ( $pid && 'publish' !== get_post_status( $pid ) && ! current_user_can( 'edit_post', $pid ) ) {
+			$pid = 0;
+		}
+		// A published variation can belong to an unpublished product, so check the parent too.
+		if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
+			$parent_id = wp_get_post_parent_id( $pid );
+			if ( 'publish' !== get_post_status( $parent_id ) && ! current_user_can( 'edit_post', $parent_id ) ) {
+				$pid = 0;
+			}
+		}
 	} else {
 		$pid = (int) get_the_ID();
 		if ( 'product' !== get_post_type( $pid ) ) {
@@ -3796,8 +4322,8 @@ function skt_product_price_render( $attributes ) {
 		return '';
 	}
 
-	$uid         = $a['uniqueId'] ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $a['uniqueId'] ) : 'x';
-	$price_html  = $product->get_price_html();
+	$uid        = $a['uniqueId'] ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $a['uniqueId'] ) : 'x';
+	$price_html = $product->get_price_html();
 	if ( '' === trim( (string) $price_html ) ) {
 		if ( current_user_can( 'edit_posts' ) ) {
 			return '<div class="skt-pp__notice">' . esc_html__( 'This product has no price set.', 'skt-blocks' ) . '</div>';
@@ -3806,9 +4332,9 @@ function skt_product_price_render( $attributes ) {
 	}
 
 	// ---- Styling (Step 2/3): sale position, alignment, colors ----
-	$sel   = '.skt-pp-' . $uid;
-	$pw    = $sel . ' .skt-pp__price';
-	$css   = '';
+	$sel = '.skt-pp-' . $uid;
+	$pw  = $sel . ' .skt-pp__price';
+	$css = '';
 
 	// Sale price position: flip old/sale order via CSS when on sale.
 	if ( 'before' === $a['salePosition'] ) {
@@ -3823,8 +4349,8 @@ function skt_product_price_render( $attributes ) {
 		'center' => 'center',
 		'right'  => 'flex-end',
 	);
-	$align = isset( $align_map[ $a['contentAlign'] ] ) ? $align_map[ $a['contentAlign'] ] : 'flex-start';
-	$css  .= $sel . '{display:flex;justify-content:' . $align . ';}';
+	$align     = isset( $align_map[ $a['contentAlign'] ] ) ? $align_map[ $a['contentAlign'] ] : 'flex-start';
+	$css      .= $sel . '{display:flex;justify-content:' . $align . ';}';
 
 	// Colors.
 	if ( $a['priceColor'] && sanitize_hex_color( $a['priceColor'] ) ) {
@@ -3872,7 +4398,7 @@ function skt_product_price_render( $attributes ) {
 	}
 
 	// ---- Border & shadow (Step 5): on the price box (responsive px) ----
-	$num = function ( $v ) {
+	$num   = function ( $v ) {
 		return ( null !== $v && '' !== $v ) ? (int) $v : null;
 	};
 	$bw_d  = max( 0, (int) $a['priceBorderWidth'] );
@@ -4014,37 +4540,100 @@ function skt_register_product_price_block() {
 		array(
 			'api_version'     => 3,
 			'attributes'      => array(
-				'uniqueId'     => array( 'type' => 'string', 'default' => '' ),
-				'source'       => array( 'type' => 'string', 'default' => 'current' ),
-				'productId'    => array( 'type' => 'number', 'default' => 0 ),
-				'enablePrefix' => array( 'type' => 'boolean', 'default' => false ),
-				'prefixText'   => array( 'type' => 'string', 'default' => '' ),
-				'enableSuffix' => array( 'type' => 'boolean', 'default' => false ),
-				'suffixText'   => array( 'type' => 'string', 'default' => '' ),
-				'salePosition' => array( 'type' => 'string', 'default' => 'default' ),
-				'contentAlign'   => array( 'type' => 'string', 'default' => 'left' ),
-				'priceColor'     => array( 'type' => 'string', 'default' => '' ),
-				'oldPriceColor'  => array( 'type' => 'string', 'default' => '' ),
-				'salePriceColor' => array( 'type' => 'string', 'default' => '' ),
-				'prefixColor'    => array( 'type' => 'string', 'default' => '' ),
-				'suffixColor'    => array( 'type' => 'string', 'default' => '' ),
-				'priceBg'        => array( 'type' => 'string', 'default' => '' ),
-				'priceSize'           => array( 'type' => 'number' ),
-				'priceSizeTablet'     => array( 'type' => 'number' ),
-				'priceSizeMobile'     => array( 'type' => 'number' ),
-				'salePriceSize'       => array( 'type' => 'number' ),
-				'salePriceSizeTablet' => array( 'type' => 'number' ),
-				'salePriceSizeMobile' => array( 'type' => 'number' ),
-				'fontWeight'          => array( 'type' => 'string', 'default' => '' ),
-				'priceBorderWidth'        => array( 'type' => 'number', 'default' => 0 ),
+				'uniqueId'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'source'                  => array(
+					'type'    => 'string',
+					'default' => 'current',
+				),
+				'productId'               => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'enablePrefix'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'prefixText'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'enableSuffix'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'suffixText'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'salePosition'            => array(
+					'type'    => 'string',
+					'default' => 'default',
+				),
+				'contentAlign'            => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'priceColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'oldPriceColor'           => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'salePriceColor'          => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'prefixColor'             => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'suffixColor'             => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'priceBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'priceSize'               => array( 'type' => 'number' ),
+				'priceSizeTablet'         => array( 'type' => 'number' ),
+				'priceSizeMobile'         => array( 'type' => 'number' ),
+				'salePriceSize'           => array( 'type' => 'number' ),
+				'salePriceSizeTablet'     => array( 'type' => 'number' ),
+				'salePriceSizeMobile'     => array( 'type' => 'number' ),
+				'fontWeight'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'priceBorderWidth'        => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
 				'priceBorderWidthTablet'  => array( 'type' => 'number' ),
 				'priceBorderWidthMobile'  => array( 'type' => 'number' ),
-				'priceBorderColor'        => array( 'type' => 'string', 'default' => '' ),
-				'priceBorderRadius'       => array( 'type' => 'number', 'default' => 0 ),
+				'priceBorderColor'        => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'priceBorderRadius'       => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
 				'priceBorderRadiusTablet' => array( 'type' => 'number' ),
 				'priceBorderRadiusMobile' => array( 'type' => 'number' ),
-				'priceShadow'             => array( 'type' => 'boolean', 'default' => false ),
-				'blockBg'                 => array( 'type' => 'string', 'default' => '' ),
+				'priceShadow'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'blockBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 				'blockPadding'            => array( 'type' => 'number' ),
 				'blockPaddingTablet'      => array( 'type' => 'number' ),
 				'blockPaddingMobile'      => array( 'type' => 'number' ),
@@ -4054,11 +4643,26 @@ function skt_register_product_price_block() {
 				'blockMarginBottom'       => array( 'type' => 'number' ),
 				'blockMarginBottomTablet' => array( 'type' => 'number' ),
 				'blockMarginBottomMobile' => array( 'type' => 'number' ),
-				'hideOnDesktop'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnTablet'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnMobile'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'           => array( 'type' => 'boolean', 'default' => false ),
+				'hideOnDesktop'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnTablet'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnMobile'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedIn'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedOut'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
 			'render_callback' => 'skt_product_price_render',
 		)
@@ -4067,16 +4671,20 @@ function skt_register_product_price_block() {
 add_action( 'init', 'skt_register_product_price_block' );
 
 
-/* =====================================================================
+/*
+=====================================================================
  * Woo Product Rating (skt-blocks/product-rating)
  * Dynamic block: star rating (average) + review count. Stars are rendered
  * with our own SVG overlay (empty row + clipped filled row) so shape, color
  * and size are fully controllable in later steps. Same safe pattern.
- * ===================================================================== */
+ * =====================================================================
+ */
 
 /**
  * SVG markup for one star row (5 stars). Shape is fixed to a star in Step 1;
  * later steps swap the path per the chosen shape.
+ *
+ * @param string $shape Star shape.
  */
 function skt_pr_star_row( $shape = 'star' ) {
 	$paths = array(
@@ -4085,51 +4693,56 @@ function skt_pr_star_row( $shape = 'star' ) {
 		'thumb'  => 'M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V10z',
 		'circle' => 'M12 2a10 10 0 100 20 10 10 0 000-20z',
 	);
-	$d   = isset( $paths[ $shape ] ) ? $paths[ $shape ] : $paths['star'];
-	$svg = '<svg class="skt-pr__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="' . $d . '"/></svg>';
+	$d     = isset( $paths[ $shape ] ) ? $paths[ $shape ] : $paths['star'];
+	$svg   = '<svg class="skt-pr__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="' . $d . '"/></svg>';
 	return str_repeat( $svg, 5 );
 }
 
+/**
+ * Woo Product Rating: server-side render.
+ *
+ * @param array $attributes Block attributes.
+ */
 function skt_product_rating_render( $attributes ) {
 	$a = wp_parse_args(
 		(array) $attributes,
 		array(
-			'uniqueId'  => '',
-			'source'    => 'current',
-			'productId' => 0,
-			'editorPreviewRating' => true,
-			'displayType'         => 'stars_count',
-			'numberFormat'        => 'plain',
-			'countFormat'         => 'paren',
-			'reviewLabelSingular' => 'review',
-			'reviewLabelPlural'   => 'reviews',
-			'noReviews'           => 'show',
-			'noReviewsText'       => 'No reviews yet',
-			'enablePrefix'        => false,
-			'prefixText'          => '',
-			'enableSuffix'        => false,
-			'suffixText'          => '',
-			'starShape'         => 'star',
-			'ratingPrecision'   => 'exact',
-			'starFilledColor'   => '',
-			'starEmptyColor'    => '',
-			'starSize'          => 18,
-			'starSizeTablet'    => null,
-			'starSizeMobile'    => null,
-			'starSpacing'       => 2,
-			'starSpacingTablet' => null,
-			'starSpacingMobile' => null,
-			'contentAlign'    => 'left',
-			'orientation'     => 'horizontal',
-			'textColor'       => '',
-			'textSize'        => null,
-			'textSizeTablet'  => null,
-			'textSizeMobile'  => null,
-			'itemGap'         => 8,
-			'itemGapTablet'   => null,
-			'itemGapMobile'   => null,
-			'clickable'       => false,
-			'clickUrl'        => '#reviews',
+			'uniqueId'                 => '',
+			'source'                   => 'current',
+			'productId'                => 0,
+			'editorPreviewRating'      => true,
+			'displayType'              => 'stars_count',
+			'numberFormat'             => 'plain',
+			'countFormat'              => 'paren',
+			'reviewLabelSingular'      => 'review',
+			'reviewLabelPlural'        => 'reviews',
+			'noReviews'                => 'show',
+			'noReviewsText'            => 'No reviews yet',
+			'enablePrefix'             => false,
+			'prefixText'               => '',
+			'enableSuffix'             => false,
+			'suffixText'               => '',
+			'starShape'                => 'star',
+			'ratingPrecision'          => 'exact',
+			'starFilledColor'          => '',
+			'starEmptyColor'           => '',
+			'starSize'                 => 18,
+			'starSizeTablet'           => null,
+			'starSizeMobile'           => null,
+			'starSpacing'              => 2,
+			'starSpacingTablet'        => null,
+			'starSpacingMobile'        => null,
+			'contentAlign'             => 'left',
+			'orientation'              => 'horizontal',
+			'textColor'                => '',
+			'textSize'                 => null,
+			'textSizeTablet'           => null,
+			'textSizeMobile'           => null,
+			'itemGap'                  => 8,
+			'itemGapTablet'            => null,
+			'itemGapMobile'            => null,
+			'clickable'                => false,
+			'clickUrl'                 => '#reviews',
 			'ratingBorderWidth'        => 0,
 			'ratingBorderWidthTablet'  => null,
 			'ratingBorderWidthMobile'  => null,
@@ -4138,21 +4751,21 @@ function skt_product_rating_render( $attributes ) {
 			'ratingBorderRadiusTablet' => null,
 			'ratingBorderRadiusMobile' => null,
 			'ratingShadow'             => false,
-			'blockBg'                 => '',
-			'blockPadding'            => null,
-			'blockPaddingTablet'      => null,
-			'blockPaddingMobile'      => null,
-			'blockMarginTop'          => null,
-			'blockMarginTopTablet'    => null,
-			'blockMarginTopMobile'    => null,
-			'blockMarginBottom'       => null,
-			'blockMarginBottomTablet' => null,
-			'blockMarginBottomMobile' => null,
-			'hideOnDesktop'           => false,
-			'hideOnTablet'            => false,
-			'hideOnMobile'            => false,
-			'hideLoggedIn'            => false,
-			'hideLoggedOut'           => false,
+			'blockBg'                  => '',
+			'blockPadding'             => null,
+			'blockPaddingTablet'       => null,
+			'blockPaddingMobile'       => null,
+			'blockMarginTop'           => null,
+			'blockMarginTopTablet'     => null,
+			'blockMarginTopMobile'     => null,
+			'blockMarginBottom'        => null,
+			'blockMarginBottomTablet'  => null,
+			'blockMarginBottomMobile'  => null,
+			'hideOnDesktop'            => false,
+			'hideOnTablet'             => false,
+			'hideOnMobile'             => false,
+			'hideLoggedIn'             => false,
+			'hideLoggedOut'            => false,
 		)
 	);
 
@@ -4169,6 +4782,19 @@ function skt_product_rating_render( $attributes ) {
 	$pid = 0;
 	if ( 'select' === $a['source'] ) {
 		$pid = (int) $a['productId'];
+		// Security: a low-privileged user (or the public front end) must not be able to
+		// read an arbitrary product by ID. Only render a product that is published, or
+		// one the current user is allowed to edit; otherwise refuse to expose its data.
+		if ( $pid && 'publish' !== get_post_status( $pid ) && ! current_user_can( 'edit_post', $pid ) ) {
+			$pid = 0;
+		}
+		// A published variation can belong to an unpublished product, so check the parent too.
+		if ( $pid && 'product_variation' === get_post_type( $pid ) ) {
+			$parent_id = wp_get_post_parent_id( $pid );
+			if ( 'publish' !== get_post_status( $parent_id ) && ! current_user_can( 'edit_post', $parent_id ) ) {
+				$pid = 0;
+			}
+		}
 	} else {
 		$pid = (int) get_the_ID();
 		if ( 'product' !== get_post_type( $pid ) ) {
@@ -4241,7 +4867,7 @@ function skt_product_rating_render( $attributes ) {
 		return '<div class="skt-pr skt-pr-' . esc_attr( $uid ) . '"><span class="skt-pr__noreviews">' . esc_html( $a['noReviewsText'] ) . '</span></div>';
 	}
 
-	$display = in_array( $a['displayType'], array( 'stars', 'stars_number', 'stars_count', 'number' ), true ) ? $a['displayType'] : 'stars_count';
+	$display     = in_array( $a['displayType'], array( 'stars', 'stars_number', 'stars_count', 'number' ), true ) ? $a['displayType'] : 'stars_count';
 	$show_stars  = ( 'number' !== $display );
 	$show_number = ( 'stars_number' === $display || 'number' === $display );
 	$show_count  = ( 'stars_count' === $display );
@@ -4282,7 +4908,7 @@ function skt_product_rating_render( $attributes ) {
 	if ( $a['starEmptyColor'] && sanitize_hex_color( $a['starEmptyColor'] ) ) {
 		$css .= $sel . ' .skt-pr__stars-empty{color:' . sanitize_hex_color( $a['starEmptyColor'] ) . ';}';
 	}
-	$ssz = ( null !== $a['starSize'] && '' !== $a['starSize'] ) ? max( 8, (int) $a['starSize'] ) : 18;
+	$ssz  = ( null !== $a['starSize'] && '' !== $a['starSize'] ) ? max( 8, (int) $a['starSize'] ) : 18;
 	$css .= $star_sel . '{width:' . $ssz . 'px;height:' . $ssz . 'px;}';
 	if ( null !== $a['starSizeTablet'] && '' !== $a['starSizeTablet'] ) {
 		$st   = max( 8, (int) $a['starSizeTablet'] );
@@ -4310,8 +4936,8 @@ function skt_product_rating_render( $attributes ) {
 		'center' => 'center',
 		'right'  => 'flex-end',
 	);
-	$align = isset( $align_map[ $a['contentAlign'] ] ) ? $align_map[ $a['contentAlign'] ] : 'flex-start';
-	$css  .= $sel . '{display:flex;justify-content:' . $align . ';}';
+	$align     = isset( $align_map[ $a['contentAlign'] ] ) ? $align_map[ $a['contentAlign'] ] : 'flex-start';
+	$css      .= $sel . '{display:flex;justify-content:' . $align . ';}';
 
 	if ( 'vertical' === $a['orientation'] ) {
 		$css .= $rating_sel . '{flex-direction:column;align-items:' . $align . ';}';
@@ -4340,7 +4966,7 @@ function skt_product_rating_render( $attributes ) {
 	}
 
 	// ---- Border & shadow (Step 5): on the rating box (responsive px) ----
-	$num = function ( $v ) {
+	$num   = function ( $v ) {
 		return ( null !== $v && '' !== $v ) ? (int) $v : null;
 	};
 	$bw_d  = max( 0, (int) $a['ratingBorderWidth'] );
@@ -4391,8 +5017,8 @@ function skt_product_rating_render( $attributes ) {
 	}
 
 	// Clickable rating -> link to reviews.
-	$clickable = ! empty( $a['clickable'] );
-	$click_url = $a['clickUrl'] ? $a['clickUrl'] : '#reviews';
+	$clickable   = ! empty( $a['clickable'] );
+	$click_url   = $a['clickUrl'] ? $a['clickUrl'] : '#reviews';
 	$rating_tag  = $clickable ? 'a' : 'div';
 	$rating_attr = $clickable ? ' href="' . esc_url( $click_url ) . '"' : '';
 	$rating_cls  = 'skt-pr__rating' . ( $clickable ? ' skt-pr__rating--link' : '' );
@@ -4501,65 +5127,176 @@ function skt_register_product_rating_block() {
 		array(
 			'api_version'     => 3,
 			'attributes'      => array(
-				'uniqueId'  => array( 'type' => 'string', 'default' => '' ),
-				'source'    => array( 'type' => 'string', 'default' => 'current' ),
-				'productId' => array( 'type' => 'number', 'default' => 0 ),
-				'editorPreviewRating' => array( 'type' => 'boolean', 'default' => true ),
-				'displayType'         => array( 'type' => 'string', 'default' => 'stars_count' ),
-				'numberFormat'        => array( 'type' => 'string', 'default' => 'plain' ),
-				'countFormat'         => array( 'type' => 'string', 'default' => 'paren' ),
-				'reviewLabelSingular' => array( 'type' => 'string', 'default' => 'review' ),
-				'reviewLabelPlural'   => array( 'type' => 'string', 'default' => 'reviews' ),
-				'noReviews'           => array( 'type' => 'string', 'default' => 'show' ),
-				'noReviewsText'       => array( 'type' => 'string', 'default' => 'No reviews yet' ),
-				'enablePrefix'        => array( 'type' => 'boolean', 'default' => false ),
-				'prefixText'          => array( 'type' => 'string', 'default' => '' ),
-				'enableSuffix'        => array( 'type' => 'boolean', 'default' => false ),
-				'suffixText'          => array( 'type' => 'string', 'default' => '' ),
-				'starShape'         => array( 'type' => 'string', 'default' => 'star' ),
-				'ratingPrecision'   => array( 'type' => 'string', 'default' => 'exact' ),
-				'starFilledColor'   => array( 'type' => 'string', 'default' => '' ),
-				'starEmptyColor'    => array( 'type' => 'string', 'default' => '' ),
-				'starSize'          => array( 'type' => 'number', 'default' => 18 ),
-				'starSizeTablet'    => array( 'type' => 'number' ),
-				'starSizeMobile'    => array( 'type' => 'number' ),
-				'starSpacing'       => array( 'type' => 'number', 'default' => 2 ),
-				'starSpacingTablet' => array( 'type' => 'number' ),
-				'starSpacingMobile' => array( 'type' => 'number' ),
-				'contentAlign'    => array( 'type' => 'string', 'default' => 'left' ),
-				'orientation'     => array( 'type' => 'string', 'default' => 'horizontal' ),
-				'textColor'       => array( 'type' => 'string', 'default' => '' ),
-				'textSize'        => array( 'type' => 'number' ),
-				'textSizeTablet'  => array( 'type' => 'number' ),
-				'textSizeMobile'  => array( 'type' => 'number' ),
-				'itemGap'         => array( 'type' => 'number', 'default' => 8 ),
-				'itemGapTablet'   => array( 'type' => 'number' ),
-				'itemGapMobile'   => array( 'type' => 'number' ),
-				'clickable'       => array( 'type' => 'boolean', 'default' => false ),
-				'clickUrl'        => array( 'type' => 'string', 'default' => '#reviews' ),
-				'ratingBorderWidth'        => array( 'type' => 'number', 'default' => 0 ),
+				'uniqueId'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'source'                   => array(
+					'type'    => 'string',
+					'default' => 'current',
+				),
+				'productId'                => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'editorPreviewRating'      => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'displayType'              => array(
+					'type'    => 'string',
+					'default' => 'stars_count',
+				),
+				'numberFormat'             => array(
+					'type'    => 'string',
+					'default' => 'plain',
+				),
+				'countFormat'              => array(
+					'type'    => 'string',
+					'default' => 'paren',
+				),
+				'reviewLabelSingular'      => array(
+					'type'    => 'string',
+					'default' => 'review',
+				),
+				'reviewLabelPlural'        => array(
+					'type'    => 'string',
+					'default' => 'reviews',
+				),
+				'noReviews'                => array(
+					'type'    => 'string',
+					'default' => 'show',
+				),
+				'noReviewsText'            => array(
+					'type'    => 'string',
+					'default' => 'No reviews yet',
+				),
+				'enablePrefix'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'prefixText'               => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'enableSuffix'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'suffixText'               => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'starShape'                => array(
+					'type'    => 'string',
+					'default' => 'star',
+				),
+				'ratingPrecision'          => array(
+					'type'    => 'string',
+					'default' => 'exact',
+				),
+				'starFilledColor'          => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'starEmptyColor'           => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'starSize'                 => array(
+					'type'    => 'number',
+					'default' => 18,
+				),
+				'starSizeTablet'           => array( 'type' => 'number' ),
+				'starSizeMobile'           => array( 'type' => 'number' ),
+				'starSpacing'              => array(
+					'type'    => 'number',
+					'default' => 2,
+				),
+				'starSpacingTablet'        => array( 'type' => 'number' ),
+				'starSpacingMobile'        => array( 'type' => 'number' ),
+				'contentAlign'             => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'orientation'              => array(
+					'type'    => 'string',
+					'default' => 'horizontal',
+				),
+				'textColor'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'textSize'                 => array( 'type' => 'number' ),
+				'textSizeTablet'           => array( 'type' => 'number' ),
+				'textSizeMobile'           => array( 'type' => 'number' ),
+				'itemGap'                  => array(
+					'type'    => 'number',
+					'default' => 8,
+				),
+				'itemGapTablet'            => array( 'type' => 'number' ),
+				'itemGapMobile'            => array( 'type' => 'number' ),
+				'clickable'                => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'clickUrl'                 => array(
+					'type'    => 'string',
+					'default' => '#reviews',
+				),
+				'ratingBorderWidth'        => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
 				'ratingBorderWidthTablet'  => array( 'type' => 'number' ),
 				'ratingBorderWidthMobile'  => array( 'type' => 'number' ),
-				'ratingBorderColor'        => array( 'type' => 'string', 'default' => '' ),
-				'ratingBorderRadius'       => array( 'type' => 'number', 'default' => 0 ),
+				'ratingBorderColor'        => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'ratingBorderRadius'       => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
 				'ratingBorderRadiusTablet' => array( 'type' => 'number' ),
 				'ratingBorderRadiusMobile' => array( 'type' => 'number' ),
-				'ratingShadow'             => array( 'type' => 'boolean', 'default' => false ),
-				'blockBg'                 => array( 'type' => 'string', 'default' => '' ),
-				'blockPadding'            => array( 'type' => 'number' ),
-				'blockPaddingTablet'      => array( 'type' => 'number' ),
-				'blockPaddingMobile'      => array( 'type' => 'number' ),
-				'blockMarginTop'          => array( 'type' => 'number' ),
-				'blockMarginTopTablet'    => array( 'type' => 'number' ),
-				'blockMarginTopMobile'    => array( 'type' => 'number' ),
-				'blockMarginBottom'       => array( 'type' => 'number' ),
-				'blockMarginBottomTablet' => array( 'type' => 'number' ),
-				'blockMarginBottomMobile' => array( 'type' => 'number' ),
-				'hideOnDesktop'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnTablet'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnMobile'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'           => array( 'type' => 'boolean', 'default' => false ),
+				'ratingShadow'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'blockBg'                  => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'blockPadding'             => array( 'type' => 'number' ),
+				'blockPaddingTablet'       => array( 'type' => 'number' ),
+				'blockPaddingMobile'       => array( 'type' => 'number' ),
+				'blockMarginTop'           => array( 'type' => 'number' ),
+				'blockMarginTopTablet'     => array( 'type' => 'number' ),
+				'blockMarginTopMobile'     => array( 'type' => 'number' ),
+				'blockMarginBottom'        => array( 'type' => 'number' ),
+				'blockMarginBottomTablet'  => array( 'type' => 'number' ),
+				'blockMarginBottomMobile'  => array( 'type' => 'number' ),
+				'hideOnDesktop'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnTablet'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnMobile'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedIn'             => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedOut'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
 			'render_callback' => 'skt_product_rating_render',
 		)
@@ -4568,12 +5305,19 @@ function skt_register_product_rating_block() {
 add_action( 'init', 'skt_register_product_rating_block' );
 
 
-/* =====================================================================
+/*
+=====================================================================
  * Woo Product Carousel (skt-blocks/product-carousel)
  * Dynamic product slider. Step 1: query + cards (image/title/price) in a
  * horizontal track. Carousel controls (arrows/dots/autoplay) come next.
- * ===================================================================== */
+ * =====================================================================
+ */
 
+/**
+ * Build WP_Query args for the Product Carousel.
+ *
+ * @param array $a Block attributes.
+ */
 function skt_pc_query_args( $a ) {
 	$count = max( 1, (int) $a['productsCount'] );
 	$order = ( 'ASC' === strtoupper( $a['order'] ) ) ? 'ASC' : 'DESC';
@@ -4643,6 +5387,9 @@ function skt_pc_query_args( $a ) {
 
 /**
  * Render the carousel slides (one card per product): image + title + price.
+ *
+ * @param array $a     Block attributes.
+ * @param array $posts Posts to show.
  */
 function skt_pc_render_slides( $a, $posts ) {
 	if ( empty( $posts ) ) {
@@ -4711,107 +5458,112 @@ function skt_pc_render_slides( $a, $posts ) {
 	return ob_get_clean();
 }
 
+/**
+ * Woo Product Carousel: server-side render.
+ *
+ * @param array $attributes Block attributes.
+ */
 function skt_product_carousel_render( $attributes ) {
 	$a = wp_parse_args(
 		(array) $attributes,
 		array(
-			'uniqueId'      => '',
-			'productsCount' => 8,
-			'offset'        => 0,
-			'orderBy'       => 'date',
-			'order'         => 'DESC',
-			'categories'    => array(),
-			'tags'          => array(),
-			'slidesToShow'       => 4,
-			'slidesToShowTablet' => 2,
-			'slidesToShowMobile' => 1,
-			'slidesToScroll'     => 1,
-			'slidesGap'          => 20,
-			'slidesGapTablet'    => null,
-			'slidesGapMobile'    => null,
-			'showArrows'         => true,
-			'showDots'           => true,
-			'autoplay'           => false,
-			'autoplaySpeed'      => 3000,
-			'loop'               => true,
-			'pauseOnHover'       => true,
-			'equalHeight'        => true,
-			'draggable'          => true,
-			'imageSize'          => 'woocommerce_thumbnail',
-			'titleLink'          => true,
-			'showPrice'          => true,
-			'showRating'         => false,
-			'showAddToCart'      => true,
-			'cartText'           => '',
-			'showSaleBadge'      => false,
-			'saleText'           => 'Sale',
-			'saleAlign'          => 'left',
-			'cardBg'                 => '',
-			'cardBgHover'            => '',
-			'cardBorderWidth'        => 1,
-			'cardBorderWidthTablet'  => null,
-			'cardBorderWidthMobile'  => null,
-			'cardBorderColor'        => '',
-			'cardBorderColorHover'   => '',
-			'cardBorderRadius'       => 8,
-			'cardBorderRadiusTablet' => null,
-			'cardBorderRadiusMobile' => null,
-			'cardShadow'             => false,
-			'cardShadowHover'        => false,
-			'contentAlign'           => 'left',
-			'contentBg'              => '',
-			'contentPadding'         => 14,
-			'contentPaddingTablet'   => null,
-			'contentPaddingMobile'   => null,
-			'titleColor'       => '',
-			'titleColorHover'  => '',
-			'titleSize'        => 16,
-			'titleSizeTablet'  => null,
-			'titleSizeMobile'  => null,
-			'priceColor'       => '',
-			'priceSize'        => 15,
-			'priceSizeTablet'  => null,
-			'priceSizeMobile'  => null,
-			'ratingStarColor'  => '',
-			'ratingSize'       => 14,
-			'ratingSizeTablet' => null,
-			'ratingSizeMobile' => null,
-			'btnTextColor'     => '',
-			'btnTextHover'     => '',
-			'btnBg'            => '',
-			'btnBgHover'       => '',
-			'btnSize'          => 14,
-			'btnSizeTablet'    => null,
-			'btnSizeMobile'    => null,
-			'btnRadius'        => 4,
-			'btnRadiusTablet'  => null,
-			'btnRadiusMobile'  => null,
-			'btnPadV'          => 10,
-			'btnPadVTablet'    => null,
-			'btnPadVMobile'    => null,
-			'btnPadH'          => 16,
-			'btnPadHTablet'    => null,
-			'btnPadHMobile'    => null,
-			'badgeColor'       => '',
-			'badgeBg'          => '',
-			'badgeSize'        => 12,
-			'badgeSizeTablet'  => null,
-			'badgeSizeMobile'  => null,
-			'badgeRadius'      => 3,
-			'badgeRadiusTablet' => null,
-			'badgeRadiusMobile' => null,
-			'arrowColor'       => '',
-			'arrowBg'          => '',
-			'arrowColorHover'  => '',
-			'arrowBgHover'     => '',
-			'arrowSize'        => 38,
-			'arrowSizeTablet'  => null,
-			'arrowSizeMobile'  => null,
-			'dotColor'         => '',
-			'dotActiveColor'   => '',
-			'dotSize'          => 9,
-			'dotSizeTablet'    => null,
-			'dotSizeMobile'    => null,
+			'uniqueId'                => '',
+			'productsCount'           => 8,
+			'offset'                  => 0,
+			'orderBy'                 => 'date',
+			'order'                   => 'DESC',
+			'categories'              => array(),
+			'tags'                    => array(),
+			'slidesToShow'            => 4,
+			'slidesToShowTablet'      => 2,
+			'slidesToShowMobile'      => 1,
+			'slidesToScroll'          => 1,
+			'slidesGap'               => 20,
+			'slidesGapTablet'         => null,
+			'slidesGapMobile'         => null,
+			'showArrows'              => true,
+			'showDots'                => true,
+			'autoplay'                => false,
+			'autoplaySpeed'           => 3000,
+			'loop'                    => true,
+			'pauseOnHover'            => true,
+			'equalHeight'             => true,
+			'draggable'               => true,
+			'imageSize'               => 'woocommerce_thumbnail',
+			'titleLink'               => true,
+			'showPrice'               => true,
+			'showRating'              => false,
+			'showAddToCart'           => true,
+			'cartText'                => '',
+			'showSaleBadge'           => false,
+			'saleText'                => 'Sale',
+			'saleAlign'               => 'left',
+			'cardBg'                  => '',
+			'cardBgHover'             => '',
+			'cardBorderWidth'         => 1,
+			'cardBorderWidthTablet'   => null,
+			'cardBorderWidthMobile'   => null,
+			'cardBorderColor'         => '',
+			'cardBorderColorHover'    => '',
+			'cardBorderRadius'        => 8,
+			'cardBorderRadiusTablet'  => null,
+			'cardBorderRadiusMobile'  => null,
+			'cardShadow'              => false,
+			'cardShadowHover'         => false,
+			'contentAlign'            => 'left',
+			'contentBg'               => '',
+			'contentPadding'          => 14,
+			'contentPaddingTablet'    => null,
+			'contentPaddingMobile'    => null,
+			'titleColor'              => '',
+			'titleColorHover'         => '',
+			'titleSize'               => 16,
+			'titleSizeTablet'         => null,
+			'titleSizeMobile'         => null,
+			'priceColor'              => '',
+			'priceSize'               => 15,
+			'priceSizeTablet'         => null,
+			'priceSizeMobile'         => null,
+			'ratingStarColor'         => '',
+			'ratingSize'              => 14,
+			'ratingSizeTablet'        => null,
+			'ratingSizeMobile'        => null,
+			'btnTextColor'            => '',
+			'btnTextHover'            => '',
+			'btnBg'                   => '',
+			'btnBgHover'              => '',
+			'btnSize'                 => 14,
+			'btnSizeTablet'           => null,
+			'btnSizeMobile'           => null,
+			'btnRadius'               => 4,
+			'btnRadiusTablet'         => null,
+			'btnRadiusMobile'         => null,
+			'btnPadV'                 => 10,
+			'btnPadVTablet'           => null,
+			'btnPadVMobile'           => null,
+			'btnPadH'                 => 16,
+			'btnPadHTablet'           => null,
+			'btnPadHMobile'           => null,
+			'badgeColor'              => '',
+			'badgeBg'                 => '',
+			'badgeSize'               => 12,
+			'badgeSizeTablet'         => null,
+			'badgeSizeMobile'         => null,
+			'badgeRadius'             => 3,
+			'badgeRadiusTablet'       => null,
+			'badgeRadiusMobile'       => null,
+			'arrowColor'              => '',
+			'arrowBg'                 => '',
+			'arrowColorHover'         => '',
+			'arrowBgHover'            => '',
+			'arrowSize'               => 38,
+			'arrowSizeTablet'         => null,
+			'arrowSizeMobile'         => null,
+			'dotColor'                => '',
+			'dotActiveColor'          => '',
+			'dotSize'                 => 9,
+			'dotSizeTablet'           => null,
+			'dotSizeMobile'           => null,
 			'blockBg'                 => '',
 			'blockPadding'            => null,
 			'blockPaddingTablet'      => null,
@@ -4886,13 +5638,13 @@ function skt_product_carousel_render( $attributes ) {
 	}
 
 	// ---- Card + content styling (Step 4): scoped <style> ----
-	$num      = function ( $v ) {
+	$num  = function ( $v ) {
 		return ( null !== $v && '' !== $v ) ? (int) $v : null;
 	};
-	$sel      = '.skt-pc-' . $uid;
-	$card     = $sel . ' .skt-pc__slide';
-	$body     = $sel . ' .skt-pc__body';
-	$css      = '';
+	$sel  = '.skt-pc-' . $uid;
+	$card = $sel . ' .skt-pc__slide';
+	$body = $sel . ' .skt-pc__body';
+	$css  = '';
 
 	// Card background + border + radius + shadow.
 	$cbw_d = max( 0, (int) $a['cardBorderWidth'] );
@@ -4975,7 +5727,7 @@ function skt_product_carousel_render( $attributes ) {
 			$css .= '@media (max-width:767px){' . $s . '{font-size:' . (int) $m . 'px;}}';
 		}
 	};
-	$sz = function ( $s, $d, $t, $m, $svg_ratio = 0 ) use ( &$css ) {
+	$sz  = function ( $s, $d, $t, $m, $svg_ratio = 0 ) use ( &$css ) {
 		$emit = function ( $sel2, $val ) use ( $svg_ratio ) {
 			$r = $sel2 . '{width:' . $val . 'px;height:' . $val . 'px;}';
 			if ( $svg_ratio > 0 ) {
@@ -5031,7 +5783,10 @@ function skt_product_carousel_render( $attributes ) {
 	$css .= $btn . '{' . $bst . '}';
 	$fs( $btn, (int) $a['btnSize'], $num( $a['btnSizeTablet'] ), $num( $a['btnSizeMobile'] ) );
 	// Button radius + padding (responsive).
-	foreach ( array( 'Tablet' => '1024', 'Mobile' => '767' ) as $csfx => $cbp ) {
+	foreach ( array(
+		'Tablet' => '1024',
+		'Mobile' => '767',
+	) as $csfx => $cbp ) {
 		$bq = '';
 		if ( null !== $num( $a[ 'btnRadius' . $csfx ] ) ) {
 			$bq .= 'border-radius:' . max( 0, (int) $a[ 'btnRadius' . $csfx ] ) . 'px;';
@@ -5072,7 +5827,10 @@ function skt_product_carousel_render( $attributes ) {
 	$css .= $bdg . '{' . $bds . '}';
 	$fs( $bdg, (int) $a['badgeSize'], $num( $a['badgeSizeTablet'] ), $num( $a['badgeSizeMobile'] ) );
 	// Badge radius (responsive).
-	foreach ( array( 'Tablet' => '1024', 'Mobile' => '767' ) as $csfx => $cbp ) {
+	foreach ( array(
+		'Tablet' => '1024',
+		'Mobile' => '767',
+	) as $csfx => $cbp ) {
 		if ( null !== $num( $a[ 'badgeRadius' . $csfx ] ) ) {
 			$css .= '@media (max-width:' . $cbp . 'px){' . $bdg . '{border-radius:' . max( 0, (int) $a[ 'badgeRadius' . $csfx ] ) . 'px;}}';
 		}
@@ -5224,104 +5982,308 @@ function skt_register_product_carousel_block() {
 		array(
 			'api_version'     => 3,
 			'attributes'      => array(
-				'uniqueId'      => array( 'type' => 'string', 'default' => '' ),
-				'productsCount' => array( 'type' => 'number', 'default' => 8 ),
-				'offset'        => array( 'type' => 'number', 'default' => 0 ),
-				'orderBy'       => array( 'type' => 'string', 'default' => 'date' ),
-				'order'         => array( 'type' => 'string', 'default' => 'DESC' ),
-				'categories'    => array( 'type' => 'array', 'default' => array() ),
-				'tags'          => array( 'type' => 'array', 'default' => array() ),
-				'slidesToShow'       => array( 'type' => 'number', 'default' => 4 ),
-				'slidesToShowTablet' => array( 'type' => 'number', 'default' => 2 ),
-				'slidesToShowMobile' => array( 'type' => 'number', 'default' => 1 ),
-				'slidesToScroll'     => array( 'type' => 'number', 'default' => 1 ),
-				'slidesGap'          => array( 'type' => 'number', 'default' => 20 ),
-				'slidesGapTablet'    => array( 'type' => 'number' ),
-				'slidesGapMobile'    => array( 'type' => 'number' ),
-				'showArrows'         => array( 'type' => 'boolean', 'default' => true ),
-				'showDots'           => array( 'type' => 'boolean', 'default' => true ),
-				'autoplay'           => array( 'type' => 'boolean', 'default' => false ),
-				'autoplaySpeed'      => array( 'type' => 'number', 'default' => 3000 ),
-				'loop'               => array( 'type' => 'boolean', 'default' => true ),
-				'pauseOnHover'       => array( 'type' => 'boolean', 'default' => true ),
-				'equalHeight'        => array( 'type' => 'boolean', 'default' => true ),
-				'draggable'          => array( 'type' => 'boolean', 'default' => true ),
-				'imageSize'          => array( 'type' => 'string', 'default' => 'woocommerce_thumbnail' ),
-				'titleLink'          => array( 'type' => 'boolean', 'default' => true ),
-				'showPrice'          => array( 'type' => 'boolean', 'default' => true ),
-				'showRating'         => array( 'type' => 'boolean', 'default' => false ),
-				'showAddToCart'      => array( 'type' => 'boolean', 'default' => true ),
-				'cartText'           => array( 'type' => 'string', 'default' => '' ),
-				'showSaleBadge'      => array( 'type' => 'boolean', 'default' => false ),
-				'saleText'           => array( 'type' => 'string', 'default' => 'Sale' ),
-				'saleAlign'          => array( 'type' => 'string', 'default' => 'left' ),
-				'cardBg'                 => array( 'type' => 'string', 'default' => '' ),
-				'cardBgHover'            => array( 'type' => 'string', 'default' => '' ),
-				'cardBorderWidth'        => array( 'type' => 'number', 'default' => 1 ),
-				'cardBorderWidthTablet'  => array( 'type' => 'number' ),
-				'cardBorderWidthMobile'  => array( 'type' => 'number' ),
-				'cardBorderColor'        => array( 'type' => 'string', 'default' => '' ),
-				'cardBorderColorHover'   => array( 'type' => 'string', 'default' => '' ),
-				'cardBorderRadius'       => array( 'type' => 'number', 'default' => 8 ),
-				'cardBorderRadiusTablet' => array( 'type' => 'number' ),
-				'cardBorderRadiusMobile' => array( 'type' => 'number' ),
-				'cardShadow'             => array( 'type' => 'boolean', 'default' => false ),
-				'cardShadowHover'        => array( 'type' => 'boolean', 'default' => false ),
-				'contentAlign'           => array( 'type' => 'string', 'default' => 'left' ),
-				'contentBg'              => array( 'type' => 'string', 'default' => '' ),
-				'contentPadding'         => array( 'type' => 'number', 'default' => 14 ),
-				'contentPaddingTablet'   => array( 'type' => 'number' ),
-				'contentPaddingMobile'   => array( 'type' => 'number' ),
-				'titleColor'       => array( 'type' => 'string', 'default' => '' ),
-				'titleColorHover'  => array( 'type' => 'string', 'default' => '' ),
-				'titleSize'        => array( 'type' => 'number', 'default' => 16 ),
-				'titleSizeTablet'  => array( 'type' => 'number' ),
-				'titleSizeMobile'  => array( 'type' => 'number' ),
-				'priceColor'       => array( 'type' => 'string', 'default' => '' ),
-				'priceSize'        => array( 'type' => 'number', 'default' => 15 ),
-				'priceSizeTablet'  => array( 'type' => 'number' ),
-				'priceSizeMobile'  => array( 'type' => 'number' ),
-				'ratingStarColor'  => array( 'type' => 'string', 'default' => '' ),
-				'ratingSize'       => array( 'type' => 'number', 'default' => 14 ),
-				'ratingSizeTablet' => array( 'type' => 'number' ),
-				'ratingSizeMobile' => array( 'type' => 'number' ),
-				'btnTextColor'     => array( 'type' => 'string', 'default' => '' ),
-				'btnTextHover'     => array( 'type' => 'string', 'default' => '' ),
-				'btnBg'            => array( 'type' => 'string', 'default' => '' ),
-				'btnBgHover'       => array( 'type' => 'string', 'default' => '' ),
-				'btnSize'          => array( 'type' => 'number', 'default' => 14 ),
-				'btnSizeTablet'    => array( 'type' => 'number' ),
-				'btnSizeMobile'    => array( 'type' => 'number' ),
-				'btnRadius'        => array( 'type' => 'number', 'default' => 4 ),
-				'btnRadiusTablet'  => array( 'type' => 'number' ),
-				'btnRadiusMobile'  => array( 'type' => 'number' ),
-				'btnPadV'          => array( 'type' => 'number', 'default' => 10 ),
-				'btnPadVTablet'    => array( 'type' => 'number' ),
-				'btnPadVMobile'    => array( 'type' => 'number' ),
-				'btnPadH'          => array( 'type' => 'number', 'default' => 16 ),
-				'btnPadHTablet'    => array( 'type' => 'number' ),
-				'btnPadHMobile'    => array( 'type' => 'number' ),
-				'badgeColor'       => array( 'type' => 'string', 'default' => '' ),
-				'badgeBg'          => array( 'type' => 'string', 'default' => '' ),
-				'badgeSize'        => array( 'type' => 'number', 'default' => 12 ),
-				'badgeSizeTablet'  => array( 'type' => 'number' ),
-				'badgeSizeMobile'  => array( 'type' => 'number' ),
-				'badgeRadius'      => array( 'type' => 'number', 'default' => 3 ),
-				'badgeRadiusTablet' => array( 'type' => 'number' ),
-				'badgeRadiusMobile' => array( 'type' => 'number' ),
-				'arrowColor'       => array( 'type' => 'string', 'default' => '' ),
-				'arrowBg'          => array( 'type' => 'string', 'default' => '' ),
-				'arrowColorHover'  => array( 'type' => 'string', 'default' => '' ),
-				'arrowBgHover'     => array( 'type' => 'string', 'default' => '' ),
-				'arrowSize'        => array( 'type' => 'number', 'default' => 38 ),
-				'arrowSizeTablet'  => array( 'type' => 'number' ),
-				'arrowSizeMobile'  => array( 'type' => 'number' ),
-				'dotColor'         => array( 'type' => 'string', 'default' => '' ),
-				'dotActiveColor'   => array( 'type' => 'string', 'default' => '' ),
-				'dotSize'          => array( 'type' => 'number', 'default' => 9 ),
-				'dotSizeTablet'    => array( 'type' => 'number' ),
-				'dotSizeMobile'    => array( 'type' => 'number' ),
-				'blockBg'                 => array( 'type' => 'string', 'default' => '' ),
+				'uniqueId'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'productsCount'           => array(
+					'type'    => 'number',
+					'default' => 8,
+				),
+				'offset'                  => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
+				'orderBy'                 => array(
+					'type'    => 'string',
+					'default' => 'date',
+				),
+				'order'                   => array(
+					'type'    => 'string',
+					'default' => 'DESC',
+				),
+				'categories'              => array(
+					'type'    => 'array',
+					'default' => array(),
+				),
+				'tags'                    => array(
+					'type'    => 'array',
+					'default' => array(),
+				),
+				'slidesToShow'            => array(
+					'type'    => 'number',
+					'default' => 4,
+				),
+				'slidesToShowTablet'      => array(
+					'type'    => 'number',
+					'default' => 2,
+				),
+				'slidesToShowMobile'      => array(
+					'type'    => 'number',
+					'default' => 1,
+				),
+				'slidesToScroll'          => array(
+					'type'    => 'number',
+					'default' => 1,
+				),
+				'slidesGap'               => array(
+					'type'    => 'number',
+					'default' => 20,
+				),
+				'slidesGapTablet'         => array( 'type' => 'number' ),
+				'slidesGapMobile'         => array( 'type' => 'number' ),
+				'showArrows'              => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showDots'                => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'autoplay'                => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'autoplaySpeed'           => array(
+					'type'    => 'number',
+					'default' => 3000,
+				),
+				'loop'                    => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'pauseOnHover'            => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'equalHeight'             => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'draggable'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'imageSize'               => array(
+					'type'    => 'string',
+					'default' => 'woocommerce_thumbnail',
+				),
+				'titleLink'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showPrice'               => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'showRating'              => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'showAddToCart'           => array(
+					'type'    => 'boolean',
+					'default' => true,
+				),
+				'cartText'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'showSaleBadge'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'saleText'                => array(
+					'type'    => 'string',
+					'default' => 'Sale',
+				),
+				'saleAlign'               => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'cardBg'                  => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cardBgHover'             => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cardBorderWidth'         => array(
+					'type'    => 'number',
+					'default' => 1,
+				),
+				'cardBorderWidthTablet'   => array( 'type' => 'number' ),
+				'cardBorderWidthMobile'   => array( 'type' => 'number' ),
+				'cardBorderColor'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cardBorderColorHover'    => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'cardBorderRadius'        => array(
+					'type'    => 'number',
+					'default' => 8,
+				),
+				'cardBorderRadiusTablet'  => array( 'type' => 'number' ),
+				'cardBorderRadiusMobile'  => array( 'type' => 'number' ),
+				'cardShadow'              => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'cardShadowHover'         => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'contentAlign'            => array(
+					'type'    => 'string',
+					'default' => 'left',
+				),
+				'contentBg'               => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'contentPadding'          => array(
+					'type'    => 'number',
+					'default' => 14,
+				),
+				'contentPaddingTablet'    => array( 'type' => 'number' ),
+				'contentPaddingMobile'    => array( 'type' => 'number' ),
+				'titleColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'titleColorHover'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'titleSize'               => array(
+					'type'    => 'number',
+					'default' => 16,
+				),
+				'titleSizeTablet'         => array( 'type' => 'number' ),
+				'titleSizeMobile'         => array( 'type' => 'number' ),
+				'priceColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'priceSize'               => array(
+					'type'    => 'number',
+					'default' => 15,
+				),
+				'priceSizeTablet'         => array( 'type' => 'number' ),
+				'priceSizeMobile'         => array( 'type' => 'number' ),
+				'ratingStarColor'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'ratingSize'              => array(
+					'type'    => 'number',
+					'default' => 14,
+				),
+				'ratingSizeTablet'        => array( 'type' => 'number' ),
+				'ratingSizeMobile'        => array( 'type' => 'number' ),
+				'btnTextColor'            => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'btnTextHover'            => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'btnBg'                   => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'btnBgHover'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'btnSize'                 => array(
+					'type'    => 'number',
+					'default' => 14,
+				),
+				'btnSizeTablet'           => array( 'type' => 'number' ),
+				'btnSizeMobile'           => array( 'type' => 'number' ),
+				'btnRadius'               => array(
+					'type'    => 'number',
+					'default' => 4,
+				),
+				'btnRadiusTablet'         => array( 'type' => 'number' ),
+				'btnRadiusMobile'         => array( 'type' => 'number' ),
+				'btnPadV'                 => array(
+					'type'    => 'number',
+					'default' => 10,
+				),
+				'btnPadVTablet'           => array( 'type' => 'number' ),
+				'btnPadVMobile'           => array( 'type' => 'number' ),
+				'btnPadH'                 => array(
+					'type'    => 'number',
+					'default' => 16,
+				),
+				'btnPadHTablet'           => array( 'type' => 'number' ),
+				'btnPadHMobile'           => array( 'type' => 'number' ),
+				'badgeColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'badgeBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'badgeSize'               => array(
+					'type'    => 'number',
+					'default' => 12,
+				),
+				'badgeSizeTablet'         => array( 'type' => 'number' ),
+				'badgeSizeMobile'         => array( 'type' => 'number' ),
+				'badgeRadius'             => array(
+					'type'    => 'number',
+					'default' => 3,
+				),
+				'badgeRadiusTablet'       => array( 'type' => 'number' ),
+				'badgeRadiusMobile'       => array( 'type' => 'number' ),
+				'arrowColor'              => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'arrowBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'arrowColorHover'         => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'arrowBgHover'            => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'arrowSize'               => array(
+					'type'    => 'number',
+					'default' => 38,
+				),
+				'arrowSizeTablet'         => array( 'type' => 'number' ),
+				'arrowSizeMobile'         => array( 'type' => 'number' ),
+				'dotColor'                => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'dotActiveColor'          => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'dotSize'                 => array(
+					'type'    => 'number',
+					'default' => 9,
+				),
+				'dotSizeTablet'           => array( 'type' => 'number' ),
+				'dotSizeMobile'           => array( 'type' => 'number' ),
+				'blockBg'                 => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 				'blockPadding'            => array( 'type' => 'number' ),
 				'blockPaddingTablet'      => array( 'type' => 'number' ),
 				'blockPaddingMobile'      => array( 'type' => 'number' ),
@@ -5331,11 +6293,26 @@ function skt_register_product_carousel_block() {
 				'blockMarginBottom'       => array( 'type' => 'number' ),
 				'blockMarginBottomTablet' => array( 'type' => 'number' ),
 				'blockMarginBottomMobile' => array( 'type' => 'number' ),
-				'hideOnDesktop'           => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnTablet'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideOnMobile'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedIn'            => array( 'type' => 'boolean', 'default' => false ),
-				'hideLoggedOut'           => array( 'type' => 'boolean', 'default' => false ),
+				'hideOnDesktop'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnTablet'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideOnMobile'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedIn'            => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
+				'hideLoggedOut'           => array(
+					'type'    => 'boolean',
+					'default' => false,
+				),
 			),
 			'render_callback' => 'skt_product_carousel_render',
 		)
@@ -5344,13 +6321,15 @@ function skt_register_product_carousel_block() {
 add_action( 'init', 'skt_register_product_carousel_block' );
 
 
-/* =====================================================================
+/*
+=====================================================================
  * Woo Add to Cart (skt-blocks/add-to-cart)
  * Product source (current / select) + native WooCommerce add-to-cart form
  * (simple / variable / grouped / external), quantity show/hide + stepper,
  * custom button text per product type, styling, advanced, visibility.
  * Same pattern as the Woo Product Details block (skt_product_details_*).
- * ===================================================================== */
+ * =====================================================================
+ */
 
 /**
  * Single source of truth for the block's attributes (used for defaults and
@@ -5358,81 +6337,90 @@ add_action( 'init', 'skt_register_product_carousel_block' );
  */
 function skt_atc_attrs() {
 	$s = function ( $d = '' ) {
-		return array( 'type' => 'string', 'default' => $d );
+		return array(
+			'type'    => 'string',
+			'default' => $d,
+		);
 	};
 	$n = function () {
 		return array( 'type' => 'number' );
 	};
 	$b = function ( $d = false ) {
-		return array( 'type' => 'boolean', 'default' => $d );
+		return array(
+			'type'    => 'boolean',
+			'default' => $d,
+		);
 	};
 
 	return array(
-		'uniqueId'          => $s(),
-		'source'     => $s( 'current' ),
-		'productId'         => array( 'type' => 'number', 'default' => 0 ),
+		'uniqueId'                => $s(),
+		'source'                  => $s( 'current' ),
+		'productId'               => array(
+			'type'    => 'number',
+			'default' => 0,
+		),
 
-		'showQuantity'      => $b( true ),
-		'quantityStyle'     => $s( 'default' ),
+		'showQuantity'            => $b( true ),
+		'quantityStyle'           => $s( 'default' ),
 
-		'useCustomText'     => $b(),
-		'btnTextSimple'     => $s(),
-		'btnTextVariable'   => $s(),
-		'btnTextGrouped'    => $s(),
-		'btnTextExternal'   => $s(),
+		'useCustomText'           => $b(),
+		'btnTextSimple'           => $s(),
+		'btnTextVariable'         => $s(),
+		'btnTextGrouped'          => $s(),
+		'btnTextExternal'         => $s(),
 
-		'align'             => $s( 'left' ),
-		'fullWidthButton'   => $b(),
+		'align'                   => $s( 'left' ),
+		'fullWidthButton'         => $b(),
 
-		'btnBg'             => $s(),
-		'btnColor'          => $s(),
-		'btnHoverBg'        => $s(),
-		'btnHoverColor'     => $s(),
-		'btnFontSize'       => $n(),
-		'btnFontSizeTablet' => $n(),
-		'btnFontSizeMobile' => $n(),
-		'btnFontWeight'     => $s(),
-		'btnRadius'         => $n(),
-		'btnRadiusTablet'   => $n(),
-		'btnRadiusMobile'   => $n(),
-		'btnPadV'           => $n(),
-		'btnPadVTablet'     => $n(),
-		'btnPadVMobile'     => $n(),
-		'btnPadH'           => $n(),
-		'btnPadHTablet'     => $n(),
-		'btnPadHMobile'     => $n(),
+		'btnBg'                   => $s(),
+		'btnColor'                => $s(),
+		'btnHoverBg'              => $s(),
+		'btnHoverColor'           => $s(),
+		'btnFontSize'             => $n(),
+		'btnFontSizeTablet'       => $n(),
+		'btnFontSizeMobile'       => $n(),
+		'btnFontWeight'           => $s(),
+		'btnRadius'               => $n(),
+		'btnRadiusTablet'         => $n(),
+		'btnRadiusMobile'         => $n(),
+		'btnPadV'                 => $n(),
+		'btnPadVTablet'           => $n(),
+		'btnPadVMobile'           => $n(),
+		'btnPadH'                 => $n(),
+		'btnPadHTablet'           => $n(),
+		'btnPadHMobile'           => $n(),
 
-		'qtyWidth'          => $n(),
-		'qtyWidthTablet'    => $n(),
-		'qtyWidthMobile'    => $n(),
-		'qtyHeight'         => $n(),
-		'qtyHeightTablet'   => $n(),
-		'qtyHeightMobile'   => $n(),
-		'qtyFontSize'       => $n(),
-		'qtyFontSizeTablet' => $n(),
-		'qtyFontSizeMobile' => $n(),
-		'qtyBg'             => $s(),
-		'qtyColor'          => $s(),
-		'qtyBorderColor'    => $s(),
-		'qtyRadius'         => $n(),
-		'qtyRadiusTablet'   => $n(),
-		'qtyRadiusMobile'   => $n(),
+		'qtyWidth'                => $n(),
+		'qtyWidthTablet'          => $n(),
+		'qtyWidthMobile'          => $n(),
+		'qtyHeight'               => $n(),
+		'qtyHeightTablet'         => $n(),
+		'qtyHeightMobile'         => $n(),
+		'qtyFontSize'             => $n(),
+		'qtyFontSizeTablet'       => $n(),
+		'qtyFontSizeMobile'       => $n(),
+		'qtyBg'                   => $s(),
+		'qtyColor'                => $s(),
+		'qtyBorderColor'          => $s(),
+		'qtyRadius'               => $n(),
+		'qtyRadiusTablet'         => $n(),
+		'qtyRadiusMobile'         => $n(),
 
-		'labelColor'        => $s(),
-		'fieldBorderColor'  => $s(),
-		'fieldRadius'       => $n(),
-		'fieldRadiusTablet' => $n(),
-		'fieldRadiusMobile' => $n(),
+		'labelColor'              => $s(),
+		'fieldBorderColor'        => $s(),
+		'fieldRadius'             => $n(),
+		'fieldRadiusTablet'       => $n(),
+		'fieldRadiusMobile'       => $n(),
 
-		'previewType'       => $s( 'auto' ),
-		'priceColor'        => $s(),
-		'priceSize'         => $n(),
-		'priceSizeTablet'   => $n(),
-		'priceSizeMobile'   => $n(),
-		'stockColor'        => $s(),
-		'labelFontSize'     => $n(),
-		'labelFontSizeTablet' => $n(),
-		'labelFontSizeMobile' => $n(),
+		'previewType'             => $s( 'auto' ),
+		'priceColor'              => $s(),
+		'priceSize'               => $n(),
+		'priceSizeTablet'         => $n(),
+		'priceSizeMobile'         => $n(),
+		'stockColor'              => $s(),
+		'labelFontSize'           => $n(),
+		'labelFontSizeTablet'     => $n(),
+		'labelFontSizeMobile'     => $n(),
 
 		'blockBg'                 => $s(),
 		'blockPadding'            => $n(),
@@ -5453,11 +6441,11 @@ function skt_atc_attrs() {
 		'borderRadiusMobile'      => $n(),
 		'boxShadow'               => $b(),
 
-		'hideOnDesktop'     => $b(),
-		'hideOnTablet'      => $b(),
-		'hideOnMobile'      => $b(),
-		'hideLoggedIn'      => $b(),
-		'hideLoggedOut'     => $b(),
+		'hideOnDesktop'           => $b(),
+		'hideOnTablet'            => $b(),
+		'hideOnMobile'            => $b(),
+		'hideLoggedIn'            => $b(),
+		'hideLoggedOut'           => $b(),
 	);
 }
 
@@ -5475,6 +6463,8 @@ function skt_atc_defaults() {
 /**
  * Safe CSS colour: hex, rgb/rgba/hsl/hsla, or a CSS variable. Anything else
  * is dropped (so no CSS can be injected through an attribute).
+ *
+ * @param string $c Colour value.
  */
 function skt_atc_color( $c ) {
 	$c = trim( (string) $c );
@@ -5495,6 +6485,9 @@ function skt_atc_color( $c ) {
 
 /**
  * Numeric attribute or null.
+ *
+ * @param array  $a Block attributes.
+ * @param string $k Attribute name.
  */
 function skt_atc_n( $a, $k ) {
 	return ( isset( $a[ $k ] ) && '' !== $a[ $k ] && is_numeric( $a[ $k ] ) ) ? (float) $a[ $k ] : null;
@@ -5502,6 +6495,8 @@ function skt_atc_n( $a, $k ) {
 
 /**
  * Number -> CSS-safe string (dot decimal, no locale).
+ *
+ * @param float $n Number.
  */
 function skt_atc_num( $n ) {
 	return str_replace( ',', '.', (string) ( (float) $n ) );
@@ -5519,7 +6514,7 @@ function skt_atc_css( $a, $sel ) {
 	$stepper = ( 'stepper' === $a['quantityStyle'] );
 
 	// Alignment (text + flex rows).
-	$map = array(
+	$map  = array(
 		'left'   => 'flex-start',
 		'center' => 'center',
 		'right'  => 'flex-end',
@@ -5600,7 +6595,7 @@ function skt_atc_css( $a, $sel ) {
 	if ( null !== skt_atc_n( $a, 'qtyRadius' ) ) {
 		$r = skt_atc_num( skt_atc_n( $a, 'qtyRadius' ) );
 		if ( $stepper ) {
-			$qd .= 'border-radius:0;';
+			$qd  .= 'border-radius:0;';
 			$css .= $sel . ' .skt-atc__stepbtn--minus{border-radius:' . $r . 'px 0 0 ' . $r . 'px;}';
 			$css .= $sel . ' .skt-atc__stepbtn--plus{border-radius:0 ' . $r . 'px ' . $r . 'px 0;}';
 		} else {
@@ -5675,7 +6670,10 @@ function skt_atc_css( $a, $sel ) {
 		$css .= $sel . '{' . $box . '}';
 	}
 	// Responsive overrides (Tablet <=1024px, Mobile <=767px) for every px control.
-	foreach ( array( 'Tablet' => '1024', 'Mobile' => '767' ) as $sfx => $bp ) {
+	foreach ( array(
+		'Tablet' => '1024',
+		'Mobile' => '767',
+	) as $sfx => $bp ) {
 		$parts = array();
 
 		// Button: font size, radius, padding.
@@ -5716,9 +6714,9 @@ function skt_atc_css( $a, $sel ) {
 		if ( null !== skt_atc_n( $a, 'qtyRadius' . $sfx ) ) {
 			$rv = skt_atc_num( skt_atc_n( $a, 'qtyRadius' . $sfx ) );
 			if ( $stepper ) {
-				$qr      .= 'border-radius:0;';
-				$parts[]  = $sel . ' .skt-atc__stepbtn--minus{border-radius:' . $rv . 'px 0 0 ' . $rv . 'px;}';
-				$parts[]  = $sel . ' .skt-atc__stepbtn--plus{border-radius:0 ' . $rv . 'px ' . $rv . 'px 0;}';
+				$qr     .= 'border-radius:0;';
+				$parts[] = $sel . ' .skt-atc__stepbtn--minus{border-radius:' . $rv . 'px 0 0 ' . $rv . 'px;}';
+				$parts[] = $sel . ' .skt-atc__stepbtn--plus{border-radius:0 ' . $rv . 'px ' . $rv . 'px 0;}';
 			} else {
 				$qr .= 'border-radius:' . $rv . 'px;';
 			}
@@ -5826,6 +6824,11 @@ function skt_atc_resolve_product( $a, $block, $is_editor ) {
 	}
 	if ( 'select' === $a['source'] ) {
 		$pid = (int) $a['productId'];
+		// Security: only expose a published product, or one the current user can edit,
+		// so a low-privileged user or the public cannot read an arbitrary product by ID.
+		if ( $pid && 'publish' !== get_post_status( $pid ) && ! current_user_can( 'edit_post', $pid ) ) {
+			$pid = 0;
+		}
 	} else {
 		if ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) {
 			$pid = (int) $block->context['postId'];
@@ -5864,6 +6867,10 @@ function skt_atc_resolve_product( $a, $block, $is_editor ) {
 
 /**
  * Woo Add to Cart — server-side render.
+ *
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Block content.
+ * @param WP_Block $block      Block instance.
  */
 function skt_atc_render( $attributes, $content = '', $block = null ) {
 	$a         = wp_parse_args( (array) $attributes, skt_atc_defaults() );
@@ -5927,7 +6934,7 @@ function skt_atc_render( $attributes, $content = '', $block = null ) {
 	$GLOBALS['product'] = $product;
 	ob_start();
 	woocommerce_template_single_add_to_cart();
-	$form = ob_get_clean();
+	$form               = ob_get_clean();
 	$GLOBALS['product'] = $prev_product;
 
 	if ( $hide_qty ) {
@@ -5978,7 +6985,12 @@ function skt_atc_render( $attributes, $content = '', $block = null ) {
 		}
 	}
 
-	$wrapper = get_block_wrapper_attributes( array( 'class' => $classes ) );
+	// get_block_wrapper_attributes() needs WordPress 5.6; older versions get the classes directly.
+	if ( function_exists( 'get_block_wrapper_attributes' ) ) {
+		$wrapper = get_block_wrapper_attributes( array( 'class' => $classes ) );
+	} else {
+		$wrapper = 'class="wp-block-skt-blocks-add-to-cart ' . esc_attr( $classes ) . '"';
+	}
 
 	return '<div ' . $wrapper . '>' // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by core.
 		. ( $css ? '<style>' . $css . '</style>' : '' ) // phpcs:ignore WordPress.Security.EscapeOutput -- values validated in skt_atc_css().

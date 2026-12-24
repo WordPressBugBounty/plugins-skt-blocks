@@ -1,10 +1,22 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+/**
+ * Frontend assets for the image slider block
+ *
+ * @package SKT Blocks
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Enqueue the slider and lightbox scripts on pages that use the block.
+ */
 function skt_blocks_image_slider_add_frontend_assets() {
 	if ( has_block( 'skt-blocks/image-slider' ) ) {
 		wp_enqueue_script(
 			'skt_blocks-image-slider-front-script',
-            SKT_BLOCKS_URL . '/dist/js/vendors/flickity.js',
+			SKT_BLOCKS_URL . '/dist/js/vendors/flickity.js',
 			array(),
 			SKT_BLOCKS_VER,
 			true

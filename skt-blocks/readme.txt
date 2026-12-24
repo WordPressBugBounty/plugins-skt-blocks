@@ -4,7 +4,7 @@ Tags: gutenberg blocks, page builder, WordPress blocks, blocks, editor
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1
+Stable tag: 3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,20 @@ Source: https://github.com/airbnb/lottie-web
 The lottie-web library is distributed under the MIT License.
 
 == Changelog ==
+= 3.2 =
+
+* Fixed a stored JavaScript injection vulnerability in the Post Carousel block by validating block IDs before generating frontend JavaScript selectors.
+* Fixed a stored JavaScript injection vulnerability in the Testimonial Slider block by validating block IDs used in frontend JavaScript selectors.
+* Fixed a stored HTML event-handler injection vulnerability in the Post Timeline block by restricting post title tags to allowed HTML heading elements.
+* Fixed a stored JavaScript injection vulnerability in generated frontend block CSS by properly sanitizing and escaping block attributes before output.
+* Fixed an information disclosure vulnerability in the Product Details block by preventing users without the required permissions from accessing unpublished or private WooCommerce product data.
+* Fixed an unbounded post query vulnerability in the block editor AJAX pagination request by validating and limiting the number of posts queried.
+* Fixed an unbounded product query vulnerability in the public Product Grid AJAX endpoint by restricting product query limits and pagination values.
+
+= 3.1 =
+
+[Keep your existing 3.1 changelog entries here.]
+
 = 3.1  =
 
 * Added seven new WooCommerce blocks ( Product Grid, Product Details, Product Images, Product Price, Product Rating, Product Carousel, Add to Cart ). All of them are dynamic blocks, require WooCommerce and are rendered live from your store data.
